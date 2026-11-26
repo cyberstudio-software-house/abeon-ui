@@ -41,6 +41,11 @@ const PAIRS: [string, string, number][] = [
   ["ring", "background", 3],
   ["foreground", "background", 4.5],
   ["sidebar-accent-foreground", "sidebar-accent", 4.5],
+  ["primary", "background", 4.5],
+  ["primary", "card", 4.5],
+  ["input", "background", 3],
+  ["sidebar-ring", "sidebar-background", 3],
+  ["destructive-foreground", "destructive", 4.5],
 ];
 
 const root = block(":root");
@@ -64,6 +69,13 @@ describe("theme profiles", () => {
     for (const [key, hsl] of Object.entries(expected)) {
       const actual = preview[key as keyof typeof preview].match(/[0-9a-f]{2}/gi)!.map((hex) => parseInt(hex, 16));
       rgb(hsl).forEach((channel, i) => expect(Math.abs(actual[i] - channel * 255), `${key} ${preview[key as keyof typeof preview]} vs ${hsl}`).toBeLessThanOrEqual(1));
+    }
+  });
+
+  it.each(themes)("%s focuses in the action colour", (_, tokens) => {
+    const hue = (hsl: string) => hsl.split(/\s+/)[0];
+    for (const token of ["ring", "border-focus", "sidebar-ring"]) {
+      expect(hue(tokens[token]), token).toBe(hue(tokens.primary));
     }
   });
 
