@@ -53,7 +53,7 @@ export function AppShell({
         id="main-content"
         tabIndex={-1}
         className={cn(
-          "min-h-screen pt-topbar transition-[margin-left,width] duration-200 motion-reduce:transition-none overflow-x-hidden focus:outline-none",
+          "min-h-screen pt-topbar transition-[margin-left,width] duration-200 motion-reduce:transition-none overflow-x-clip focus:outline-none",
           "ml-0 md:ml-sidebar w-full md:w-[calc(100%-260px)]",
           collapsed && "md:ml-sidebar-collapsed md:w-[calc(100%-72px)]"
         )}
