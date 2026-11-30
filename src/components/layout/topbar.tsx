@@ -39,6 +39,9 @@ export interface TopbarProps {
   onAppsRetry?: () => void;
   appCategories?: AppCategory[];
   notifications: NotificationItem[];
+  /** Why the list is empty, when it is empty because loading failed. */
+  notificationsError?: string | null;
+  onNotificationsRetry?: () => void;
   unreadCount: number;
   user: TopbarUser;
   sidebarCollapsed: boolean;
@@ -80,6 +83,8 @@ export function Topbar({
   appsError = null,
   onAppsRetry,
   notifications,
+  notificationsError = null,
+  onNotificationsRetry,
   unreadCount,
   user,
   sidebarCollapsed,
@@ -304,7 +309,16 @@ export function Topbar({
           <div className="max-h-[300px] overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="px-4 py-6 text-center text-sm text-muted-foreground">
-                Brak powiadomień
+                <p>{notificationsError ?? "Brak powiadomień"}</p>
+                {notificationsError && onNotificationsRetry && (
+                  <button
+                    type="button"
+                    onClick={onNotificationsRetry}
+                    className="mt-2 text-sm font-medium text-foreground underline underline-offset-4"
+                  >
+                    Spróbuj ponownie
+                  </button>
+                )}
               </div>
             ) : (
               notifications.map((notification) => {
@@ -380,7 +394,7 @@ export function Topbar({
             <DropdownMenuItem asChild>
               <a href={settingsUrl} className="flex items-center cursor-pointer">
                 <Settings className="mr-2 h-4 w-4" />
-                Ustawienia
+                Moje preferencje
               </a>
             </DropdownMenuItem>
           )}

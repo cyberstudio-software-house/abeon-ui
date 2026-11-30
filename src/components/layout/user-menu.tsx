@@ -59,7 +59,7 @@ export function UserMenu({
   align = "end",
 }: UserMenuProps) {
   const profileLabel = labels?.profile ?? "Profil";
-  const settingsLabel = labels?.settings ?? "Ustawienia";
+  const settingsLabel = labels?.settings ?? "Moje preferencje";
   const signOutLabel = labels?.signOut ?? "Wyloguj";
 
   return (

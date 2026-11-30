@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
 import { Files } from "lucide-react";
 import { Topbar } from "./topbar";
@@ -42,5 +42,24 @@ describe("Topbar", () => {
         fireEvent.click(getByLabelText("Przełącz aplikację"));
 
         expect(getByText("Nie udało się pobrać listy aplikacji.")).toBeInTheDocument();
+    });
+
+    it("offers a retry when notifications failed to load", () => {
+        const retry = vi.fn();
+        const { getByLabelText, getByText } = render(
+            <Topbar
+                apps={[]}
+                currentAppId="cms"
+                {...required}
+                notificationsError="Nie udało się wczytać powiadomień."
+                onNotificationsRetry={retry}
+            />,
+        );
+
+        fireEvent.click(getByLabelText("Notifications"));
+        fireEvent.click(getByText("Spróbuj ponownie"));
+
+        expect(getByText("Nie udało się wczytać powiadomień.")).toBeInTheDocument();
+        expect(retry).toHaveBeenCalled();
     });
 });
