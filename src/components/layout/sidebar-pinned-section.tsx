@@ -163,12 +163,12 @@ export function SidebarPinnedSection({
               <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
             </button>
             <button type="button" onClick={handleCancelEdit} className="p-0.5 hover:bg-sidebar-accent rounded" aria-label={t.cancelLabel}>
-              <X className="h-3.5 w-3.5 text-foreground-muted" aria-hidden />
+              <X className="h-3.5 w-3.5 text-sidebar-muted" aria-hidden />
             </button>
           </div>
         ) : (
           <>
-            <span className="text-xs font-medium uppercase tracking-wider text-foreground-muted flex items-center gap-1.5 px-1">
+            <span className="text-xs font-medium uppercase tracking-wider text-sidebar-muted flex items-center gap-1.5 px-1">
               <Pin className="h-3 w-3" aria-hidden />
               {section.label}
             </span>
@@ -181,7 +181,7 @@ export function SidebarPinnedSection({
                 title={t.editSectionTitle}
                 aria-label={`${t.editSectionTitle}: ${section.label}`}
               >
-                <Pencil className="h-3 w-3 text-foreground-muted" aria-hidden />
+                <Pencil className="h-3 w-3 text-sidebar-muted" aria-hidden />
               </button>
             )}
             {onRemoveSection && (
@@ -192,7 +192,7 @@ export function SidebarPinnedSection({
                 title={t.removeSectionTitle}
                 aria-label={`${t.removeSectionTitle}: ${section.label}`}
               >
-                <Trash2 className="h-3 w-3 text-foreground-muted" aria-hidden />
+                <Trash2 className="h-3 w-3 text-sidebar-muted" aria-hidden />
               </button>
             )}
           </>

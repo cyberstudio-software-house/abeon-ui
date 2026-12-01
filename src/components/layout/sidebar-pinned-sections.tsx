@@ -285,7 +285,7 @@ function PinnedSectionBlock({
           />
         ) : (
           <>
-            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-medium uppercase tracking-wider text-foreground-muted">
+            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-medium uppercase tracking-wider text-sidebar-muted">
               <Pin className="h-3 w-3 shrink-0" aria-hidden />
               <span className="truncate">{section.label}</span>
             </h2>
@@ -298,7 +298,7 @@ function PinnedSectionBlock({
                 title={t.renameSection}
                 aria-label={`${t.renameSection}: ${section.label}`}
               >
-                <Pencil className="h-3 w-3 text-foreground-muted" aria-hidden />
+                <Pencil className="h-3 w-3 text-sidebar-muted" aria-hidden />
               </button>
             )}
             {onRemoveSection && removable && (
@@ -309,7 +309,7 @@ function PinnedSectionBlock({
                 title={t.removeSection}
                 aria-label={`${t.removeSection}: ${section.label}`}
               >
-                <Trash2 className="h-3 w-3 text-foreground-muted" aria-hidden />
+                <Trash2 className="h-3 w-3 text-sidebar-muted" aria-hidden />
               </button>
             )}
           </>
@@ -336,7 +336,7 @@ function PinnedSectionBlock({
             ) : null;
           })}
           {ids.length === 0 && (
-            <p className="mx-3 rounded-lg border border-dashed border-sidebar-border px-3 py-2 text-xs text-foreground-muted">
+            <p className="mx-3 rounded-lg border border-dashed border-sidebar-border px-3 py-2 text-xs text-sidebar-muted">
               {t.emptySectionHint}
             </p>
           )}
@@ -391,7 +391,7 @@ function InlineName({ initial, label, placeholder, saveLabel, cancelLabel, onSav
         <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
       </button>
       <button type="button" onClick={onCancel} className="rounded p-0.5 hover:bg-sidebar-accent" aria-label={cancelLabel}>
-        <X className="h-3.5 w-3.5 text-foreground-muted" aria-hidden />
+        <X className="h-3.5 w-3.5 text-sidebar-muted" aria-hidden />
       </button>
     </div>
   );
@@ -423,7 +423,7 @@ function AddSection({ labels: t, onAdd }: { labels: Required<SidebarPinnedSectio
     <button
       type="button"
       onClick={() => setAdding(true)}
-      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
     >
       <Plus className="h-4 w-4" aria-hidden />
       {t.addSection}
