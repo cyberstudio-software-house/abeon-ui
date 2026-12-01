@@ -19,9 +19,9 @@ export interface InboxLayoutLabels {
 }
 
 const defaultLabels: Required<InboxLayoutLabels> = {
-  foldersTrigger: "Folders",
-  backToList: "Back",
-  emptyPreview: "Select a message to preview.",
+  foldersTrigger: "Foldery",
+  backToList: "Wróć",
+  emptyPreview: "Wybierz wiadomość, aby ją zobaczyć.",
 };
 
 export interface InboxLayoutProps {

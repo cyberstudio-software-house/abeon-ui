@@ -129,7 +129,7 @@ export function Topbar({
       <button
         className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={onMenuOpen}
-        aria-label="Open menu"
+        aria-label="Otwórz menu"
       >
         <Menu className="h-5 w-5" />
       </button>
@@ -172,7 +172,7 @@ export function Topbar({
         <PopoverTrigger asChild>
           <button
             className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Search"
+            aria-label="Szukaj"
           >
             <Search className="h-5 w-5" />
           </button>
@@ -284,11 +284,11 @@ export function Topbar({
         <PopoverTrigger asChild>
           <button
             className="relative inline-flex items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Notifications"
+            aria-label="Powiadomienia"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-2xs font-semibold text-danger-foreground">
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-2xs font-semibold text-destructive-foreground">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}

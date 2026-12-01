@@ -90,13 +90,13 @@ const FormLabel = React.forwardRef<React.ElementRef<typeof LabelPrimitive.Root>,
     return (
       <Label
         ref={ref}
-        className={cn(error && "text-destructive", className)}
+        className={cn(error && "text-danger", className)}
         htmlFor={formItemId}
         {...props}
       >
         {children}
         {isRequired && (
-          <span aria-hidden="true" className="ml-0.5 text-destructive">
+          <span aria-hidden="true" className="ml-0.5 text-danger">
             *
           </span>
         )}
@@ -143,7 +143,7 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<
     }
 
     return (
-      <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-destructive", className)} {...props}>
+      <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-danger", className)} {...props}>
         {body}
       </p>
     );

@@ -1,3 +1,3 @@
-import { useToast, toast } from "../lib/use-toast";
+import { useToast, toast, toastError } from "../lib/use-toast";
 
-export { useToast, toast };
+export { useToast, toast, toastError };

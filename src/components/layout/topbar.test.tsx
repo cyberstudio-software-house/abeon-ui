@@ -56,7 +56,7 @@ describe("Topbar", () => {
             />,
         );
 
-        fireEvent.click(getByLabelText("Notifications"));
+        fireEvent.click(getByLabelText("Powiadomienia"));
         fireEvent.click(getByText("Spróbuj ponownie"));
 
         expect(getByText("Nie udało się wczytać powiadomień.")).toBeInTheDocument();

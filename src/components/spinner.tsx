@@ -28,7 +28,7 @@ export interface SpinnerProps
 }
 
 const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
-  ({ className, size, tone, label = "Loading", ...props }, ref) => (
+  ({ className, size, tone, label = "Ładowanie", ...props }, ref) => (
     <Loader2
       ref={ref}
       role="status"

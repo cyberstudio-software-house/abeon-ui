@@ -49,15 +49,15 @@ export interface PinItemDialogLabels {
 }
 
 const defaultDialogLabels: Required<Omit<PinItemDialogLabels, "iconPicker">> = {
-  title: "Pin to menu",
-  description: "The item appears in the pinned part of the sidebar.",
-  nameLabel: "Name",
-  namePlaceholder: "Item name",
-  iconLabel: "Icon",
-  changeIconButton: "Change icon",
-  sectionLabel: "Section",
-  cancel: "Cancel",
-  confirm: "Pin",
+  title: "Przypnij do menu",
+  description: "Pozycja pojawi się w przypiętej części menu.",
+  nameLabel: "Nazwa",
+  namePlaceholder: "Nazwa pozycji",
+  iconLabel: "Ikona",
+  changeIconButton: "Zmień ikonę",
+  sectionLabel: "Sekcja",
+  cancel: "Anuluj",
+  confirm: "Przypnij",
 };
 
 const FALLBACK_ICON = "Star";
@@ -204,9 +204,9 @@ export interface NavItemActionsLabels {
 }
 
 const defaultActionLabels: Required<Omit<NavItemActionsLabels, "pinDialog">> = {
-  triggerLabel: "Item actions",
-  pinAction: "Pin to menu",
-  unpinAction: "Unpin",
+  triggerLabel: "Akcje pozycji",
+  pinAction: "Przypnij do menu",
+  unpinAction: "Odepnij",
 };
 
 export interface NavItemActionsProps {

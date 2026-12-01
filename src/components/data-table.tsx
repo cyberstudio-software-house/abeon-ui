@@ -89,20 +89,20 @@ export interface DataTableLabels {
 }
 
 const defaultLabels: Required<DataTableLabels> = {
-  selectedCount: (n) => `Selected: ${n}`,
-  columnsTooltip: "Columns",
-  densityCompact: "Compact",
-  densityNormal: "Normal",
-  densityComfortable: "Comfortable",
-  actionsHeader: "Actions",
-  emptyState: "No data to display",
-  pageSizeLabel: "Show:",
-  pageSizeSeparator: "of",
-  prevPageTooltip: "Previous page",
-  nextPageTooltip: "Next page",
-  selectAllLabel: "Select all",
-  selectRowLabel: (id) => `Select row ${id}`,
-  filterPlaceholder: "filter…",
+  selectedCount: (n) => `Zaznaczono: ${n}`,
+  columnsTooltip: "Kolumny",
+  densityCompact: "Zwarta",
+  densityNormal: "Normalna",
+  densityComfortable: "Przestronna",
+  actionsHeader: "Akcje",
+  emptyState: "Brak danych",
+  pageSizeLabel: "Pokaż:",
+  pageSizeSeparator: "z",
+  prevPageTooltip: "Poprzednia strona",
+  nextPageTooltip: "Następna strona",
+  selectAllLabel: "Zaznacz wszystkie",
+  selectRowLabel: (id) => `Zaznacz wiersz ${id}`,
+  filterPlaceholder: "filtruj…",
 };
 
 export interface DataTableProps<T> {

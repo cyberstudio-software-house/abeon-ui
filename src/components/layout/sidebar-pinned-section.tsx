@@ -45,12 +45,12 @@ export interface SidebarPinnedSectionLabels {
 }
 
 const defaultLabels: Required<SidebarPinnedSectionLabels> = {
-  unpinTitle: "Unpin",
-  editSectionTitle: "Rename section",
-  removeSectionTitle: "Remove section",
-  saveLabel: "Save",
-  cancelLabel: "Cancel",
-  dragHandle: "Drag to reorder",
+  unpinTitle: "Odepnij",
+  editSectionTitle: "Zmień nazwę sekcji",
+  removeSectionTitle: "Usuń sekcję",
+  saveLabel: "Zapisz",
+  cancelLabel: "Anuluj",
+  dragHandle: "Przeciągnij, aby zmienić kolejność",
 };
 
 export interface SidebarPinnedSectionProps {

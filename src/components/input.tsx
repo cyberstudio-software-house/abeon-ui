@@ -78,7 +78,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <button
             type="button"
             onClick={onClear}
-            aria-label="Clear input"
+            aria-label="Wyczyść"
             className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-accent transition-colors"
           >
             <X className="h-3.5 w-3.5 text-muted-foreground" />

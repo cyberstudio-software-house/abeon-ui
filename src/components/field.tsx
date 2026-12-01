@@ -30,7 +30,7 @@ function Field({ id, label, hint, error, className, children }: FieldProps) {
       </Label>
       {control}
       {error ? (
-        <p id={errorId} role="alert" className="text-xs text-destructive">
+        <p id={errorId} role="alert" className="text-xs text-danger">
           {error}
         </p>
       ) : hint ? (

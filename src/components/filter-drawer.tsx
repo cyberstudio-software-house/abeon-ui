@@ -48,12 +48,12 @@ export interface FilterDrawerLabels {
 }
 
 const defaultLabels: Required<FilterDrawerLabels> = {
-  triggerLabel: "Filters",
-  title: "Filters",
-  description: "Set filters to narrow down the results.",
-  selectPlaceholder: "Select…",
-  resetButton: "Reset",
-  applyButton: "Apply filters",
+  triggerLabel: "Filtry",
+  title: "Filtry",
+  description: "Zawęź wyniki filtrami.",
+  selectPlaceholder: "Wybierz…",
+  resetButton: "Wyczyść",
+  applyButton: "Zastosuj filtry",
 };
 
 export interface FilterDrawerProps {

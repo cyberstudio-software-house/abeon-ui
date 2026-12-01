@@ -114,15 +114,15 @@ export interface SidebarPinnedSectionsLabels {
 }
 
 const defaultLabels: Required<SidebarPinnedSectionsLabels> = {
-  unpin: "Unpin",
-  dragHandle: "Drag to reorder",
-  renameSection: "Rename section",
-  removeSection: "Remove section",
-  save: "Save",
-  cancel: "Cancel",
-  addSection: "Add section",
-  newSectionPlaceholder: "Section name",
-  emptySectionHint: "Drag a pin here",
+  unpin: "Odepnij",
+  dragHandle: "Przeciągnij, aby zmienić kolejność",
+  renameSection: "Zmień nazwę sekcji",
+  removeSection: "Usuń sekcję",
+  save: "Zapisz",
+  cancel: "Anuluj",
+  addSection: "Dodaj sekcję",
+  newSectionPlaceholder: "Nazwa sekcji",
+  emptySectionHint: "Przeciągnij tu przypięty element",
   dragInstructions:
     "To pick up a pin, press space or enter. Use the arrow keys to move it, including into another section. Press space or enter again to drop it, or escape to cancel.",
 };

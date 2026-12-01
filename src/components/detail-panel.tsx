@@ -82,7 +82,7 @@ export function DetailHeader({
   badges,
   actions,
   onClose,
-  closeLabel = "Close",
+  closeLabel = "Zamknij",
   className,
 }: DetailHeaderProps) {
   return (

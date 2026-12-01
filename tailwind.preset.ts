@@ -25,6 +25,7 @@ const preset: Config = {
       fontFamily: {
         sans: ['"Source Sans 3 Variable"', '"Source Sans 3"', "system-ui", "sans-serif"],
         display: ['"Outfit Variable"', "Outfit", '"Source Sans 3 Variable"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
         "2xs": ["12px", { lineHeight: "16px" }],
@@ -88,6 +89,8 @@ const preset: Config = {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+          hover: "hsl(var(--destructive-hover))",
+          active: "hsl(var(--destructive-active))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",

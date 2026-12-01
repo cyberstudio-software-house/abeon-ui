@@ -46,6 +46,21 @@ const PAIRS: [string, string, number][] = [
   ["input", "background", 3],
   ["sidebar-ring", "sidebar-background", 3],
   ["destructive-foreground", "destructive", 4.5],
+  ["primary-foreground", "primary-hover", 4.5],
+  ["primary-foreground", "primary-active", 4.5],
+  ["destructive-foreground", "destructive-hover", 4.5],
+  ["destructive-foreground", "destructive-active", 4.5],
+  ["primary", "muted", 4.5],
+  ["primary", "primary-muted", 4.5],
+  ["ring", "card", 3],
+  ["input", "card", 3],
+  ["foreground-placeholder", "card", 4.5],
+  ["foreground-muted", "background", 4.5],
+  ["muted-foreground", "muted", 4.5],
+  ["danger", "card", 4.5],
+  ["danger-muted-foreground", "danger-muted", 4.5],
+  ["success-muted-foreground", "success-muted", 4.5],
+  ["warning-muted-foreground", "warning-muted", 4.5],
 ];
 
 const root = block(":root");
@@ -76,6 +91,14 @@ describe("theme profiles", () => {
     const hue = (hsl: string) => hsl.split(/\s+/)[0];
     for (const token of ["ring", "border-focus", "sidebar-ring"]) {
       expect(hue(tokens[token]), token).toBe(hue(tokens.primary));
+    }
+  });
+
+  it.each(themes)("%s keeps the action hue 40° from danger and warning", (_, tokens) => {
+    const hue = (hsl: string) => Number(hsl.split(/\s+/)[0]);
+    const distance = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+    for (const token of ["danger", "warning"]) {
+      expect(distance(hue(tokens.primary), hue(tokens[token])), token).toBeGreaterThanOrEqual(40);
     }
   });
 

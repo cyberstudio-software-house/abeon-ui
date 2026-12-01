@@ -46,7 +46,7 @@ describe("notification entries", () => {
         onSignOut={() => {}}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Notifications" }));
+    fireEvent.click(screen.getByRole("button", { name: "Powiadomienia" }));
 
     const link = screen.getByRole("link", { name: /Nowy kontakt/ });
     link.addEventListener("click", (event) => event.preventDefault());

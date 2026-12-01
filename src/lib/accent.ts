@@ -6,8 +6,8 @@ export const ACCENTS = [
   { name: "blue", label: "Stal + błękit", preview: { sidebar: "#1d2530", accent: "#55c3f6", primary: "#175dcf" } },
   { name: "emerald", label: "Las + mięta", preview: { sidebar: "#122b25", accent: "#6ce0af", primary: "#0e7c5b" } },
   { name: "violet", label: "Śliwka + róż", preview: { sidebar: "#2c1b32", accent: "#f68ec2", primary: "#783bce" } },
-  { name: "rose", label: "Bordo + koral", preview: { sidebar: "#32151d", accent: "#f88d77", primary: "#bf2249" } },
-  { name: "orange", label: "Grafit + bursztyn", preview: { sidebar: "#211f1c", accent: "#faaf2e", primary: "#bd4f0f" } },
+  { name: "rose", label: "Bordo + koral", preview: { sidebar: "#32151d", accent: "#f88d77", primary: "#ad1f7e" } },
+  { name: "orange", label: "Grafit + bursztyn", preview: { sidebar: "#211f1c", accent: "#faaf2e", primary: "#1b5ebb" } },
 ] as const;
 
 export type AccentName = (typeof ACCENTS)[number]["name"];

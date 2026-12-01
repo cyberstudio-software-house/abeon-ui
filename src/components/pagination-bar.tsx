@@ -80,7 +80,7 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
             size="sm"
             disabled={isFirstPage}
             onClick={() => onPageChange(page - 1)}
-            aria-label="Previous page"
+            aria-label="Poprzednia strona"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -89,7 +89,7 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
             size="sm"
             disabled={isLastPage}
             onClick={() => onPageChange(page + 1)}
-            aria-label="Next page"
+            aria-label="Następna strona"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>

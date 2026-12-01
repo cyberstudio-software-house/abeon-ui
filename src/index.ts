@@ -87,6 +87,8 @@ export { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 export { EmptyState } from "./components/empty-state";
 export { useFormField, Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "./components/form";
 export { FormDrawer } from "./components/form-drawer";
+export { OneTimeSecret } from "./components/one-time-secret";
+export type { OneTimeSecretProps } from "./components/one-time-secret";
 export type { FormDrawerProps } from "./components/form-drawer";
 export { FilterDrawer } from "./components/filter-drawer";
 export type {
@@ -153,7 +155,7 @@ export { Toggle, toggleVariants } from "./components/toggle";
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/tooltip";
 export { Heading, Text, Code, Link, headingVariants, textVariants, linkVariants } from "./components/typography";
 export type { HeadingProps, TextProps, CodeProps, LinkProps } from "./components/typography";
-export { useToast, toast } from "./components/use-toast";
+export { useToast, toast, toastError } from "./components/use-toast";
 export { cn } from "./lib/utils";
 
 export { AppShell } from "./components/layout/app-shell";
