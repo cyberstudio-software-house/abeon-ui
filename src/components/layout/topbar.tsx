@@ -236,7 +236,7 @@ export function Topbar({
               if (categoryApps.length === 0) return null;
               return (
                 <div key={category.label} className="mb-3 last:mb-0">
-                  <p className="text-2xs font-semibold text-muted-foreground uppercase tracking-wider px-1 mb-1.5">
+                  <p className="text-2xs font-semibold text-muted-foreground px-1 mb-1.5">
                     {category.label}
                   </p>
                   <div className="grid grid-cols-2 gap-1">

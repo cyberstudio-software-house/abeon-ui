@@ -168,7 +168,7 @@ export function SidebarPinnedSection({
           </div>
         ) : (
           <>
-            <span className="text-xs font-medium uppercase tracking-wider text-sidebar-muted flex items-center gap-1.5 px-1">
+            <span className="text-xs font-medium text-sidebar-muted flex items-center gap-1.5 px-1">
               <Pin className="h-3 w-3" aria-hidden />
               {section.label}
             </span>

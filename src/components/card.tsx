@@ -3,8 +3,16 @@ import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 
 import { cn } from "../lib/utils";
 
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-lg border bg-card text-card-foreground", className)} {...props} />
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { interactive?: boolean }>(({ className, interactive, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn(
+      "rounded-lg border bg-card text-card-foreground",
+      interactive && "transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-md focus-within:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+      className,
+    )}
+    {...props}
+  />
 ));
 Card.displayName = "Card";
 

@@ -285,7 +285,7 @@ function PinnedSectionBlock({
           />
         ) : (
           <>
-            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-medium uppercase tracking-wider text-sidebar-muted">
+            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-medium text-sidebar-muted">
               <Pin className="h-3 w-3 shrink-0" aria-hidden />
               <span className="truncate">{section.label}</span>
             </h2>

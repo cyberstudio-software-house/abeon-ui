@@ -1,5 +1,5 @@
 import * as React from "react";
-import { MoreHorizontal, Pencil } from "lucide-react";
+import { MoreHorizontal } from "lucide-react";
 import { Button } from "./button";
 import { IconButton } from "./icon-button";
 import { TooltipProvider } from "./tooltip";
@@ -20,18 +20,11 @@ export interface RowAction {
 }
 
 export interface RowActionsProps {
-  /**
-   * The main action, shown as a text button and repeated first in the menu. Pass `link` to
-   * render it as your router's link (it receives the label as its child), or `onClick` for
-   * anything else. `ariaLabel` names the record for screen readers, e.g. "Edytuj „O nas”".
-   */
   edit?: { label: string; ariaLabel?: string; onClick?: () => void; link?: React.ReactElement };
-  /** Everything else, behind ⋯. A separator comes before the first `danger` entry. */
   actions?: RowAction[];
   moreLabel?: string;
 }
 
-/** The end of a record row: the main action as a text button, the rest in a menu. */
 function RowActions({
   edit,
   actions = [],
@@ -44,40 +37,28 @@ function RowActions({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex shrink-0 items-center gap-0.5">
+      <div
+        data-row-actions=""
+        className="flex shrink-0 items-center gap-0.5 transition-opacity duration-150 motion-reduce:transition-none [@media(hover:hover)]:[:is(tr,[data-row]):not(:hover):not(:focus-within)_&:not(:has([data-state=open]))]:opacity-0"
+      >
         {edit &&
           (edit.link ? (
-            <Button asChild variant="ghost" size="sm" className="px-2 text-primary hover:text-primary">
+            <Button asChild variant="ghost" size="sm" className="px-2 text-foreground-muted hover:text-foreground">
               {React.cloneElement(edit.link, { "aria-label": edit.ariaLabel } as React.HTMLAttributes<HTMLElement>, edit.label)}
             </Button>
           ) : (
-            <Button variant="ghost" size="sm" className="px-2 text-primary hover:text-primary" aria-label={edit.ariaLabel} onClick={edit.onClick}>
+            <Button variant="ghost" size="sm" className="px-2 text-foreground-muted hover:text-foreground" aria-label={edit.ariaLabel} onClick={edit.onClick}>
               {edit.label}
             </Button>
           ))}
         {visible.length > 0 && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton size="sm" className="text-primary hover:text-primary" aria-label={moreLabel}>
+              <IconButton size="sm" className="text-foreground-muted hover:text-foreground" aria-label={moreLabel}>
                 <MoreHorizontal />
               </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-44">
-              {edit && (
-                <>
-                  {edit.link ? (
-                    <DropdownMenuItem asChild>
-                      {React.cloneElement(edit.link, {}, <><span className="mr-2 flex h-4 w-4 items-center [&>svg]:h-4 [&>svg]:w-4"><Pencil /></span>{edit.label}</>)}
-                    </DropdownMenuItem>
-                  ) : (
-                    <DropdownMenuItem onSelect={edit.onClick}>
-                      <span className="mr-2 flex h-4 w-4 items-center [&>svg]:h-4 [&>svg]:w-4"><Pencil /></span>
-                      {edit.label}
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuSeparator />
-                </>
-              )}
               {visible.map((action, index) => (
                 <React.Fragment key={action.label}>
                   {index === firstDanger && index > 0 && (

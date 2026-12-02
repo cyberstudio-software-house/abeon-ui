@@ -148,7 +148,7 @@ function NavGroupComponent({ group, collapsed }: NavGroupComponentProps) {
   return (
     <div className="mb-2">
       {showLabel && !collapsed && (
-        <div className="px-3 py-2 text-xs font-medium uppercase tracking-wider text-sidebar-muted">
+        <div className="px-3 py-2 text-xs font-medium text-sidebar-muted">
           {group.label}
         </div>
       )}

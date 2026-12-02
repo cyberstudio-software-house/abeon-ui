@@ -7,7 +7,7 @@ import { Input } from "./input";
 const wrap = (node: React.ReactNode) => render(<>{node}</>);
 
 describe("RowActions", () => {
-  it("renders edit as a text link, repeats it first in the menu and keeps the rest behind it", async () => {
+  it("renders edit as a neutral text link and keeps the rest behind the menu", async () => {
     const remove = vi.fn();
     wrap(<RowActions edit={{ label: "Edytuj", ariaLabel: "Edytuj „O nas”", link: <a href="/pages/1/edit" /> }} actions={[{ label: "W górę", onClick: vi.fn() }, { label: "Usuń", variant: "danger", onClick: remove }]} />);
 
@@ -16,8 +16,8 @@ describe("RowActions", () => {
     expect(link).toHaveTextContent("Edytuj");
     fireEvent.keyDown(screen.getByRole("button", { name: "Więcej akcji" }), { key: "Enter" });
     const items = await screen.findAllByRole("menuitem");
-    expect(items[0]).toHaveTextContent("Edytuj");
-    expect(items[0]).toHaveAttribute("href", "/pages/1/edit");
+    expect(items.map((item) => item.textContent)).toEqual(["W górę", "Usuń"]);
+    expect(link).not.toHaveClass("text-primary");
     fireEvent.click(await screen.findByRole("menuitem", { name: "Usuń" }));
 
     expect(remove).toHaveBeenCalled();

@@ -71,7 +71,7 @@ export function AppSwitcher({
             if (catApps.length === 0) return null;
             return (
               <div key={cat.label} className="mb-3 last:mb-0">
-                <p className="text-xs font-medium text-foreground-muted uppercase tracking-wide px-1 mb-1.5">
+                <p className="text-xs font-medium text-foreground-muted px-1 mb-1.5">
                   {cat.label}
                 </p>
                 <div className="grid grid-cols-2 gap-1">

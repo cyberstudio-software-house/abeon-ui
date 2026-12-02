@@ -71,7 +71,10 @@ const themes = ACCENTS.flatMap(({ name }) =>
     ? [[`${name} light`, root] as const, [`${name} dark`, dark] as const]
     : [
         [`${name} light`, { ...root, ...block(`[data-accent="${name}"]`) }] as const,
-        [`${name} dark`, { ...dark, ...block(`.dark[data-accent="${name}"],\n[data-accent="${name}"] .dark`) }] as const,
+        [
+          `${name} dark`,
+          { ...dark, ...block(`[data-accent="${name}"]`), ...block(`.dark[data-accent="${name}"],\n[data-accent="${name}"] .dark`) },
+        ] as const,
       ],
 );
 
@@ -104,6 +107,28 @@ describe("theme profiles", () => {
 
   it.each(themes)("%s meets WCAG AA", (_, tokens) => {
     for (const [fg, bg, min] of PAIRS) {
+      expect(contrast(tokens[fg], tokens[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(min);
+    }
+  });
+
+  it.each(themes.filter(([label]) => label.startsWith("contrast ")))("%s meets the stricter contrast thresholds", (_, tokens) => {
+    const strict: [string, string, number][] = [
+      ["foreground", "background", 7],
+      ["foreground", "card", 7],
+      ["foreground-muted", "background", 7],
+      ["foreground-muted", "card", 7],
+      ["muted-foreground", "muted", 7],
+      ["foreground-placeholder", "card", 7],
+      ["input", "background", 4.5],
+      ["input", "card", 4.5],
+      ["primary", "background", 7],
+      ["primary", "card", 7],
+      ["primary-muted-foreground", "primary-muted", 7],
+      ["sidebar-foreground", "sidebar-background", 7],
+      ["sidebar-muted", "sidebar-background", 7],
+      ["sidebar-accent-foreground", "sidebar-accent", 7],
+    ];
+    for (const [fg, bg, min] of strict) {
       expect(contrast(tokens[fg], tokens[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(min);
     }
   });
