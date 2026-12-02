@@ -25,7 +25,7 @@ const preset: Config = {
       fontFamily: {
         sans: ['"Source Sans 3 Variable"', '"Source Sans 3"', "system-ui", "sans-serif"],
         display: ['"Outfit Variable"', "Outfit", '"Source Sans 3 Variable"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", '"DejaVu Sans Mono"', "monospace"],
       },
       fontSize: {
         "2xs": ["12px", { lineHeight: "16px" }],
@@ -36,6 +36,12 @@ const preset: Config = {
         "xl": ["19px", { lineHeight: "26px" }],
         "2xl": ["23px", { lineHeight: "30px" }],
         "3xl": ["29px", { lineHeight: "36px" }],
+        "caption": ["13px", { lineHeight: "18px" }],
+        "label": ["13px", { lineHeight: "18px", fontWeight: "500" }],
+        "body": ["14px", { lineHeight: "20px" }],
+        "title": ["17px", { lineHeight: "24px", fontWeight: "600" }],
+        "page-title": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em" }],
+        "editor-title": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em" }],
       },
       spacing: {
         "0.5": "2px",
@@ -94,6 +100,7 @@ const preset: Config = {
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
+          hover: "hsl(var(--muted-hover))",
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {

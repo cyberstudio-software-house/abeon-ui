@@ -444,7 +444,7 @@ export function DataTable<T extends { id: string | number }>({
                         value={filters[column.id] ?? ""}
                         onChange={(e) => handleFilterChange(column.id, e.target.value)}
                         placeholder={t.filterPlaceholder}
-                        className="h-7 w-full rounded-full border border-input bg-background px-3 text-xs font-normal text-foreground placeholder:text-foreground-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                        className="h-7 w-full rounded-md border border-input bg-background px-3 text-xs font-normal text-foreground placeholder:text-foreground-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                       />
                     ) : null}
                   </TableHead>

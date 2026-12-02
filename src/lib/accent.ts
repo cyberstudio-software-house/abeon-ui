@@ -1,5 +1,5 @@
 export const ACCENTS = [
-  { name: "cyberstudio", label: "Granat + turkus", preview: { sidebar: "#1a192e", accent: "#4cdbeb", primary: "#3728bd" } },
+  { name: "cyberstudio", label: "Granat + turkus", preview: { sidebar: "#1a192e", accent: "#4cdbeb", primary: "#1d41cd" } },
   { name: "graphite", label: "Grafit + turkus", preview: { sidebar: "#1c1e22", accent: "#4cdbeb", primary: "#0f758a" } },
   { name: "light", label: "Jasny + ultramaryna", preview: { sidebar: "#f6f6f9", accent: "#3728bd", primary: "#3728bd" } },
   { name: "indigo", label: "Indygo + lawenda", preview: { sidebar: "#191b34", accent: "#ad9efa", primary: "#2f32da" } },

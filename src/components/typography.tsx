@@ -56,7 +56,7 @@ const textVariants = cva("", {
       body: "text-base leading-normal",
       "body-sm": "text-sm leading-normal",
       caption: "text-xs leading-normal",
-      label: "text-sm font-medium uppercase tracking-wider",
+      label: "text-xs font-medium",
     },
     tone: {
       default: "text-foreground",

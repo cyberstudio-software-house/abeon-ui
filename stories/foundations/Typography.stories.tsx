@@ -60,7 +60,7 @@ export const TextVariants: Story = {
       <Section title="Variants">
         <Text variant="body">Body — default paragraph copy at 14px / 20px line height.</Text>
         <Text variant="body-sm">Body-sm — smaller paragraph copy at 13px / 18px.</Text>
-        <Text variant="caption">Caption — 12px helper text and metadata.</Text>
+        <Text variant="caption">Caption — 13px helper text and metadata.</Text>
         <Text variant="label">Label — uppercase form labels and section markers</Text>
       </Section>
       <Section title="Tones">
