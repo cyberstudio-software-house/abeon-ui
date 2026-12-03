@@ -5,6 +5,7 @@ import { FilterBar, resultsLabel } from "./filter-bar";
 import { SaveBar, SavedIndicator } from "./save-bar";
 import { SplitButton } from "./split-button";
 import { LocaleSwitch } from "./locale-switch";
+import { Chip } from "./chip";
 
 describe("PublishStatus", () => {
   it("shows a dot and a label, with a wash only for changes waiting in the draft", () => {
@@ -82,6 +83,27 @@ describe("SplitButton", () => {
     fireEvent.keyDown(screen.getByRole("button", { name: "Więcej opcji publikacji" }), { key: "Enter" });
     fireEvent.click(await screen.findByRole("menuitem", { name: "Wycofaj z publikacji" }));
     expect(unpublish).toHaveBeenCalled();
+  });
+});
+
+describe("SplitButton when the main action is unavailable", () => {
+  it("keeps the menu usable, so a rare action like unpublishing still works", async () => {
+    const unpublish = vi.fn();
+    render(<SplitButton disabled onClick={vi.fn()} menuLabel="Więcej opcji publikacji" actions={[{ label: "Wycofaj z publikacji", onSelect: unpublish }]}>Opublikuj PL</SplitButton>);
+    expect(screen.getByRole("button", { name: "Opublikuj PL" })).toBeDisabled();
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Więcej opcji publikacji" }), { key: "Enter" });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Wycofaj z publikacji" }));
+    expect(unpublish).toHaveBeenCalled();
+  });
+});
+
+describe("Chip", () => {
+  it("names its remove button", () => {
+    const remove = vi.fn();
+    render(<Chip onRemove={remove}>Bez wersji EN</Chip>);
+    fireEvent.click(screen.getByRole("button", { name: "Usuń filtr: Bez wersji EN" }));
+    expect(remove).toHaveBeenCalled();
   });
 });
 

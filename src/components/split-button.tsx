@@ -14,10 +14,11 @@ export interface SplitButtonAction {
 export interface SplitButtonProps extends Omit<ButtonProps, "asChild"> {
   actions: SplitButtonAction[];
   menuLabel?: string;
+  menuDisabled?: boolean;
 }
 
 const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
-  ({ actions, menuLabel = "Więcej opcji", className, size = "sm", variant = "default", disabled, children, ...props }, ref) => {
+  ({ actions, menuLabel = "Więcej opcji", menuDisabled = false, className, size = "sm", variant = "default", disabled, children, ...props }, ref) => {
     const firstDanger = actions.findIndex((action) => action.variant === "danger");
     return (
       <div className={cn("inline-flex", className)}>
@@ -30,7 +31,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
               type="button"
               size={size}
               variant={variant}
-              disabled={disabled || actions.length === 0}
+              disabled={menuDisabled || actions.every((action) => action.disabled)}
               aria-label={menuLabel}
               className="rounded-l-none border-l border-l-primary-foreground/30 px-2"
             >
