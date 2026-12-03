@@ -179,3 +179,13 @@ describe("DataTable sorting", () => {
         expect(order(container)).toEqual(["Item 10", "Item 2", "Ćma"]);
     });
 });
+
+describe("DataTable frame", () => {
+    it("sits on the page without a card unless asked for one", () => {
+        const { container, rerender } = render(<DataTable data={ROWS} columns={COLUMNS} />);
+        expect(container.querySelector("[data-framed]")).toBeNull();
+
+        rerender(<DataTable data={ROWS} columns={COLUMNS} framed />);
+        expect(container.querySelector("[data-framed]")).toHaveClass("rounded-lg", "border", "bg-card");
+    });
+});

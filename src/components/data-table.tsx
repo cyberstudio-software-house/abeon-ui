@@ -131,6 +131,7 @@ export interface DataTableProps<T> {
   onSortChange?: (columnId: string | null, direction: "asc" | "desc") => void;
   emptyState?: React.ReactNode;
   labels?: DataTableLabels;
+  framed?: boolean;
 }
 
 /**
@@ -198,6 +199,7 @@ export function DataTable<T extends { id: string | number }>({
   onSortChange,
   emptyState,
   labels,
+  framed = false,
 }: DataTableProps<T>) {
   const t = { ...defaultLabels, ...labels };
 
@@ -397,9 +399,9 @@ export function DataTable<T extends { id: string | number }>({
         </div>
       )}
 
-      <div className="rounded-lg border border-border overflow-hidden bg-card">
+      <div data-framed={framed || undefined} className={cn("overflow-hidden", framed && "rounded-lg border border-border bg-card")}>
         <Table>
-          <TableHeader className="bg-muted/50">
+          <TableHeader className={framed ? "bg-muted/50" : undefined}>
             <TableRow className="hover:bg-transparent">
               {selectable && (
                 <TableHead className="w-12">
@@ -473,7 +475,7 @@ export function DataTable<T extends { id: string | number }>({
               displayData.map((row) => (
                 <TableRow
                   key={row.id}
-                  className={cn(selectedRows.has(row.id) && "bg-primary-muted/30")}
+                  className={cn(selectedRows.has(row.id) && "bg-primary-muted")}
                 >
                   {selectable && (
                     <TableCell className={densityClasses[density]}>
