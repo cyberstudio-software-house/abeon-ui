@@ -33,8 +33,8 @@ export const Default: Story = {
               Wybierz metodę płatności na bieżący okres rozliczeniowy.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="p-4 text-sm">
-            <p className="text-foreground-muted">
+          <div className="p-4 text-body">
+            <p className="text-muted-foreground">
               Drawer (Vaul) jest preferowany dla mobilnych ekranów — animuje od dołu
               i pozwala na gesty zamykające.
             </p>
@@ -62,17 +62,17 @@ export const NestedContent: Story = {
           <DrawerHeader>
             <DrawerTitle>Zamówienie #2026-0042</DrawerTitle>
           </DrawerHeader>
-          <div className="space-y-3 p-4 text-sm">
+          <div className="space-y-3 p-4 text-body">
             <div className="flex justify-between">
-              <span className="text-foreground-muted">Klient</span>
+              <span className="text-muted-foreground">Klient</span>
               <span>Acme Sp. z o.o.</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-foreground-muted">Wartość</span>
+              <span className="text-muted-foreground">Wartość</span>
               <span className="font-medium">12 450 PLN</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-foreground-muted">Status</span>
+              <span className="text-muted-foreground">Status</span>
               <span>W realizacji</span>
             </div>
           </div>

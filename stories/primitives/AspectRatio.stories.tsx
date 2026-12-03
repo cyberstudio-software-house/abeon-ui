@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<typeof AspectRatio>;
 
 const Placeholder = ({ label }: { label: string }) => (
-  <div className="flex h-full w-full items-center justify-center rounded-md bg-muted text-sm text-foreground-muted">
+  <div className="flex h-full w-full items-center justify-center rounded-md bg-muted text-body text-muted-foreground">
     {label}
   </div>
 );
@@ -49,7 +49,7 @@ export const VideoEmbed: Story = {
   render: () => (
     <div className="w-[480px]">
       <AspectRatio ratio={16 / 9} className="bg-muted rounded-md overflow-hidden">
-        <div className="flex h-full w-full items-center justify-center text-sm text-foreground-muted">
+        <div className="flex h-full w-full items-center justify-center text-body text-muted-foreground">
           ▶︎ Wideo (16:9)
         </div>
       </AspectRatio>

@@ -84,7 +84,7 @@ export function ForgotPasswordForm({
           <AlertDescription>{t.sentBody}</AlertDescription>
         </Alert>
         {backToLoginHref && (
-          <Link href={backToLoginHref} variant="standalone" className="text-sm">
+          <Link href={backToLoginHref} variant="standalone" className="text-body">
             {t.backToLogin}
           </Link>
         )}
@@ -117,11 +117,11 @@ export function ForgotPasswordForm({
           aria-describedby={emailError ? emailErrorId : emailHintId}
         />
         {emailError ? (
-          <p id={emailErrorId} className="text-sm text-danger">
+          <p id={emailErrorId} className="text-body text-danger">
             {emailError}
           </p>
         ) : (
-          <p id={emailHintId} className="text-sm text-foreground-muted">
+          <p id={emailHintId} className="text-body text-muted-foreground">
             {t.emailHint}
           </p>
         )}

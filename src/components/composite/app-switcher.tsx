@@ -58,8 +58,8 @@ export function AppSwitcher({
         className={cn("w-[640px] p-0 shadow-dropdown border-border", className)}
       >
         <div className="px-4 py-3 border-b border-border">
-          <h4 className="font-semibold text-sm">Aplikacje</h4>
-          <p className="text-xs text-foreground-muted">
+          <h4 className="font-semibold text-body">Aplikacje</h4>
+          <p className="text-caption text-muted-foreground">
             {currentApp ? `Jesteś w: ${currentApp.name}` : "Przełącz na wybraną aplikację"}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function AppSwitcher({
             if (catApps.length === 0) return null;
             return (
               <div key={cat.label} className="mb-3 last:mb-0">
-                <p className="text-xs font-medium text-foreground-muted px-1 mb-1.5">
+                <p className="text-label font-medium text-muted-foreground px-1 mb-1.5">
                   {cat.label}
                 </p>
                 <div className="grid grid-cols-2 gap-1">
@@ -84,7 +84,7 @@ export function AppSwitcher({
                         {...prefetchHandlers(app.url, prefetchOnHover)}
                         onClick={() => setOpen(false)}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent group no-underline",
+                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group no-underline",
                           app.id === currentAppId && "bg-primary-muted ring-1 ring-primary/20"
                         )}
                       >
@@ -93,19 +93,19 @@ export function AppSwitcher({
                             "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                             app.id === currentAppId
                               ? "bg-primary text-primary-foreground"
-                              : "bg-muted group-hover:bg-accent"
+                              : "bg-muted group-hover:bg-muted-hover"
                           )}
                         >
                           <AppIcon
                             className={cn(
                               "h-5 w-5",
-                              app.id !== currentAppId && "text-foreground-muted"
+                              app.id !== currentAppId && "text-muted-foreground"
                             )}
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium leading-tight truncate">{app.name}</p>
-                          <p className="text-2xs text-foreground-muted leading-tight truncate">
+                          <p className="text-body font-medium leading-tight truncate">{app.name}</p>
+                          <p className="text-2xs text-muted-foreground leading-tight truncate">
                             {app.description}
                           </p>
                         </div>

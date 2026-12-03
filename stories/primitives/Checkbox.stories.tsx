@@ -43,7 +43,7 @@ export const WithDescription: Story = {
       <Checkbox id="newsletter" />
       <div className="grid gap-1.5 leading-none">
         <Label htmlFor="newsletter">Zapisz mnie do newslettera</Label>
-        <p className="text-sm text-foreground-muted">
+        <p className="text-body text-muted-foreground">
           Otrzymasz aktualizacje produktowe raz w miesiącu. Możesz wypisać się w każdej chwili.
         </p>
       </div>

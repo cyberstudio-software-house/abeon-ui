@@ -35,7 +35,7 @@ function SaveBar({
         className,
       )}
     >
-      <span className="min-w-0 flex-1 text-sm font-medium" role="status">
+      <span className="min-w-0 flex-1 text-body font-medium" role="status">
         {dirty ? message : ""}
       </span>
       {onDiscard && (
@@ -67,7 +67,7 @@ function SavedIndicator({ savedAt, label = "Zapisano", duration = 1500, classNam
     return () => window.clearTimeout(timer);
   }, [stamp, duration]);
   return (
-    <span role="status" className={cn("inline-flex items-center gap-1 text-xs text-success-muted-foreground transition-opacity duration-150 motion-reduce:transition-none", visible ? "opacity-100" : "opacity-0", className)}>
+    <span role="status" className={cn("inline-flex items-center gap-1 text-caption text-success-muted-foreground transition-opacity duration-150 motion-reduce:transition-none", visible ? "opacity-100" : "opacity-0", className)}>
       {visible && (
         <>
           <Check className="h-3.5 w-3.5" aria-hidden />

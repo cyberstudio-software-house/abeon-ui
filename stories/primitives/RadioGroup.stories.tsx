@@ -40,12 +40,12 @@ export const WithDescriptions: Story = {
         <Label
           key={value}
           htmlFor={`pay-${value}`}
-          className="flex items-start gap-3 rounded-md border p-3 cursor-pointer hover:bg-accent"
+          className="flex items-start gap-3 rounded-md border p-3 cursor-pointer hover:bg-muted-hover"
         >
           <RadioGroupItem value={value} id={`pay-${value}`} className="mt-0.5" />
           <div>
             <div className="font-medium">{label}</div>
-            <div className="text-sm text-foreground-muted">{desc}</div>
+            <div className="text-body text-muted-foreground">{desc}</div>
           </div>
         </Label>
       ))}

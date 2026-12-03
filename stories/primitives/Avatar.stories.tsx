@@ -37,7 +37,7 @@ export const FallbackInitials: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-end gap-3">
-      <Avatar className="h-6 w-6 text-xs">
+      <Avatar className="h-6 w-6 text-caption">
         <AvatarFallback>SM</AvatarFallback>
       </Avatar>
       <Avatar>
@@ -61,7 +61,7 @@ export const Stack: Story = {
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
       ))}
-      <div className="flex items-center justify-center h-10 w-10 rounded-full border-2 border-background bg-muted text-xs font-medium">
+      <div className="flex items-center justify-center h-10 w-10 rounded-full border-2 border-background bg-muted text-label font-medium">
         +12
       </div>
     </div>

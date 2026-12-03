@@ -20,7 +20,7 @@ export const Public: Story = {
     children: (
       <div className="mx-auto max-w-2xl px-4 py-16 text-foreground">
         <h1 className="text-3xl font-bold mb-4">Publiczna strona CMS</h1>
-        <p className="text-foreground-muted">
+        <p className="text-muted-foreground">
           Brak chrome — sam content. Wariant `public` używany dla SSR
           stron marketingowych i blogów.
         </p>

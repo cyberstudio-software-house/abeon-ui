@@ -47,7 +47,7 @@ function SidebarFrame({
           (collapsed ? "w-[72px]" : "w-[260px]")
         }
       >
-        <div className="h-14 flex items-center px-4 border-b border-sidebar-border text-sm font-semibold">
+        <div className="h-14 flex items-center px-4 border-b border-sidebar-border text-body font-semibold">
           {collapsed ? "A" : "Abeon"}
         </div>
         <div className={collapsed ? "px-2 py-2" : "px-2 py-2"}>{children}</div>
@@ -165,7 +165,7 @@ export const NavItemActionsDemo: Story = {
                 key={it.id}
                 className="group flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-sidebar-accent"
               >
-                <span className="flex-1 text-sm">{it.label}</span>
+                <span className="flex-1 text-body">{it.label}</span>
                 <NavItemActions
                   itemId={it.id}
                   itemLabel={it.label}
@@ -194,8 +194,8 @@ export const NavItemActionsDemo: Story = {
         </ul>
         {pinned.length > 0 && (
           <div className="mt-4">
-            <p className="text-sm text-foreground-muted mb-2">Aktualnie przypięte:</p>
-            <pre className="text-xs bg-muted/40 p-2 rounded">
+            <p className="text-body text-muted-foreground mb-2">Aktualnie przypięte:</p>
+            <pre className="text-caption bg-muted/40 p-2 rounded">
               {JSON.stringify(pinned, null, 2)}
             </pre>
             <Button

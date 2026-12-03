@@ -220,7 +220,7 @@ export function IconPicker({ value, onChange, trigger, labels }: IconPickerProps
       <PopoverContent className="w-72 p-0" align="start">
         <div className="p-3 border-b border-border">
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground-muted" aria-hidden />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden />
             <Input
               placeholder={t.searchPlaceholder}
               aria-label={t.searchLabel}
@@ -241,7 +241,7 @@ export function IconPicker({ value, onChange, trigger, labels }: IconPickerProps
                   key={iconOption.name}
                   onClick={() => handleSelect(iconOption.name)}
                   className={cn(
-                    "flex items-center justify-center h-9 w-9 rounded-lg hover:bg-accent transition-colors",
+                    "flex items-center justify-center h-9 w-9 rounded-lg hover:bg-muted-hover transition-colors",
                     selected && "bg-primary text-primary-foreground hover:bg-primary"
                   )}
                   title={iconOption.name}
@@ -254,7 +254,7 @@ export function IconPicker({ value, onChange, trigger, labels }: IconPickerProps
             })}
           </div>
           {filteredIcons.length === 0 && (
-            <p className="text-sm text-foreground-muted text-center py-6">{t.empty}</p>
+            <p className="text-body text-muted-foreground text-center py-6">{t.empty}</p>
           )}
         </ScrollArea>
       </PopoverContent>

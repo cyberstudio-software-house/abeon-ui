@@ -51,7 +51,7 @@ function OneTimeSecret({
 
   return (
     <div role="status" className={cn("grid gap-2 rounded-lg border border-warning/40 bg-warning-muted p-3 text-warning-muted-foreground", className)}>
-      <p className="flex items-center gap-2 text-sm font-semibold">
+      <p className="flex items-center gap-2 text-body font-semibold">
         <KeyRound aria-hidden className="h-4 w-4 shrink-0" />
         {title}
       </p>
@@ -59,7 +59,7 @@ function OneTimeSecret({
         <code
           ref={valueRef}
           onClick={selectValue}
-          className="min-w-0 flex-1 break-all rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-card-foreground"
+          className="min-w-0 flex-1 break-all rounded-md border border-border bg-card px-2.5 py-1.5 font-mono text-caption text-card-foreground"
         >
           {value}
         </code>
@@ -68,7 +68,7 @@ function OneTimeSecret({
           {copied ? copiedLabel : copyLabel}
         </Button>
       </div>
-      {hint && <p className="text-xs">{hint}</p>}
+      {hint && <p className="text-caption">{hint}</p>}
     </div>
   );
 }

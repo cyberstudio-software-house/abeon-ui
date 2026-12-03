@@ -103,8 +103,8 @@ export function ChatPanel({
           <Sparkles className="h-4 w-4 text-primary" />
         </div>
         <div>
-          <p className="font-semibold text-sm">{t.title}</p>
-          <p className="text-2xs text-foreground-muted">{t.subtitle}</p>
+          <p className="font-semibold text-body">{t.title}</p>
+          <p className="text-2xs text-muted-foreground">{t.subtitle}</p>
         </div>
       </div>
     ) : (
@@ -134,7 +134,7 @@ export function ChatPanel({
         )}
         {isGenerating && (
           <div className="flex justify-start">
-            <div className="bg-muted rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-foreground-muted">
+            <div className="bg-muted rounded-xl px-4 py-3 flex items-center gap-2 text-body text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
               {t.generating}
             </div>
@@ -148,7 +148,7 @@ export function ChatPanel({
             <button
               key={s}
               onClick={() => handleSuggestion(s)}
-              className="text-xs px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors text-foreground-muted"
+              className="text-caption px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors text-muted-foreground"
             >
               {s}
             </button>
@@ -164,7 +164,7 @@ export function ChatPanel({
             onKeyDown={handleKeyDown}
             placeholder={t.inputPlaceholder}
             rows={1}
-            className="flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={isGenerating}
           />
           <Button
@@ -193,7 +193,7 @@ function DefaultMessage({
     <div className={cn("flex", isUser ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "max-w-[85%] rounded-xl px-4 py-2.5 text-sm",
+          "max-w-[85%] rounded-xl px-4 py-2.5 text-body",
           isUser ? "bg-primary text-primary-foreground" : "bg-muted"
         )}
       >

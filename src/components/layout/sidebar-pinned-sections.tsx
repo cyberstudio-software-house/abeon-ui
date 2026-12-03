@@ -285,7 +285,7 @@ function PinnedSectionBlock({
           />
         ) : (
           <>
-            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-xs font-medium text-sidebar-muted">
+            <h2 className="flex min-w-0 items-center gap-1.5 px-1 text-label font-medium text-sidebar-muted">
               <Pin className="h-3 w-3 shrink-0" aria-hidden />
               <span className="truncate">{section.label}</span>
             </h2>
@@ -336,7 +336,7 @@ function PinnedSectionBlock({
             ) : null;
           })}
           {ids.length === 0 && (
-            <p className="mx-3 rounded-lg border border-dashed border-sidebar-border px-3 py-2 text-xs text-sidebar-muted">
+            <p className="mx-3 rounded-lg border border-dashed border-sidebar-border px-3 py-2 text-caption text-sidebar-muted">
               {t.emptySectionHint}
             </p>
           )}
@@ -369,7 +369,7 @@ function InlineName({ initial, label, placeholder, saveLabel, cancelLabel, onSav
       <Input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="h-7 px-2 text-xs"
+        className="h-7 px-2 text-caption"
         aria-label={label}
         placeholder={placeholder}
         autoFocus
@@ -423,7 +423,7 @@ function AddSection({ labels: t, onAdd }: { labels: Required<SidebarPinnedSectio
     <button
       type="button"
       onClick={() => setAdding(true)}
-      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-body text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
     >
       <Plus className="h-4 w-4" aria-hidden />
       {t.addSection}

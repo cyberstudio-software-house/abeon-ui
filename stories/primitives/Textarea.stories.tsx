@@ -31,7 +31,7 @@ export const WithLabel: Story = {
     <div className="w-80 space-y-2">
       <Label htmlFor="bio">Bio</Label>
       <Textarea id="bio" placeholder="Krótki opis o sobie..." rows={5} />
-      <p className="text-xs text-foreground-muted">Maksymalnie 500 znaków.</p>
+      <p className="text-caption text-muted-foreground">Maksymalnie 500 znaków.</p>
     </div>
   ),
 };

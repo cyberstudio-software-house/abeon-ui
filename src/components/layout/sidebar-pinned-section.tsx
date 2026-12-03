@@ -151,7 +151,7 @@ export function SidebarPinnedSection({
             <Input
               value={editLabel}
               onChange={(e) => setEditLabel(e.target.value)}
-              className="h-6 text-xs px-2"
+              className="h-6 text-caption px-2"
               aria-label={t.editSectionTitle}
               autoFocus
               onKeyDown={(e) => {
@@ -168,7 +168,7 @@ export function SidebarPinnedSection({
           </div>
         ) : (
           <>
-            <span className="text-xs font-medium text-sidebar-muted flex items-center gap-1.5 px-1">
+            <span className="text-label font-medium text-sidebar-muted flex items-center gap-1.5 px-1">
               <Pin className="h-3 w-3" aria-hidden />
               {section.label}
             </span>

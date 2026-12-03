@@ -10,7 +10,6 @@ const groups: TokenGroup[] = [
     description: "Page chrome and elevated containers. Use as backgrounds, never as text colors.",
     tokens: [
       { name: "--background", intent: "Page background — the lowest-elevation canvas." },
-      { name: "--background-subtle", intent: "Subtly tinted page sections (form blocks, alternate rows)." },
       { name: "--surface", intent: "Default raised surface (cards, panels, list items)." },
       { name: "--surface-elevated", intent: "Higher-elevation surface (modal sheets, dropdown bodies)." },
       { name: "--card", intent: "Card component background." },
@@ -25,7 +24,7 @@ const groups: TokenGroup[] = [
     tokens: [
       { name: "--foreground", intent: "Primary text color — body copy and headings." },
       { name: "--foreground-secondary", intent: "Secondary text — subheadings and supporting copy." },
-      { name: "--foreground-muted", intent: "Tertiary/muted text — captions, helper text, metadata." },
+      { name: "--muted-foreground", intent: "Tertiary/muted text — captions, helper text, metadata." },
       { name: "--foreground-placeholder", intent: "Input placeholder text only — do not use for body copy." },
     ],
   },
@@ -53,22 +52,11 @@ const groups: TokenGroup[] = [
     ],
   },
   {
-    title: "Secondary",
-    description: "Low-emphasis secondary action surface.",
+    title: "Muted",
+    description: "The only two neutral greys: resting fills and their hover. Text on them uses --foreground.",
     tokens: [
-      { name: "--secondary", intent: "Low-emphasis secondary action background." },
-      { name: "--secondary-hover", intent: "Secondary hover state." },
-      { name: "--secondary-foreground", intent: "Text/icon color on secondary fills." },
-    ],
-  },
-  {
-    title: "Muted & Accent",
-    description: "Subtle neutrals for disabled fills and hovered/selected list rows.",
-    tokens: [
-      { name: "--muted", intent: "Muted neutral background — skeletons, disabled fills." },
-      { name: "--muted-foreground", intent: "Text on muted backgrounds (typically disabled copy)." },
-      { name: "--accent", intent: "Subtle accent surface — hovered menu items, selected list rows." },
-      { name: "--accent-foreground", intent: "Text/icon color on accent surfaces." },
+      { name: "--muted", intent: "Quiet neutral fill — secondary buttons, badges, tinted sections, skeletons." },
+      { name: "--muted-hover", intent: "Hovered menu items, selected list rows, secondary button hover." },
     ],
   },
   {
@@ -230,7 +218,7 @@ const headerCellStyle: React.CSSProperties = {
   ...cellStyle,
   fontWeight: 600,
   fontSize: 12,
-  color: "hsl(var(--foreground-muted))",
+  color: "hsl(var(--muted-foreground))",
   textTransform: "uppercase",
   letterSpacing: "0.04em",
 };
@@ -249,7 +237,7 @@ function GroupTable({ group, values }: { group: TokenGroup; values: ResolvedValu
   return (
     <section style={{ marginBottom: 32 }}>
       <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 4 }}>{group.title}</h2>
-      <p style={{ color: "hsl(var(--foreground-muted))", marginBottom: 12, fontSize: 14 }}>
+      <p style={{ color: "hsl(var(--muted-foreground))", marginBottom: 12, fontSize: 14 }}>
         {group.description}
       </p>
       <table
@@ -264,7 +252,7 @@ function GroupTable({ group, values }: { group: TokenGroup; values: ResolvedValu
         }}
       >
         <thead>
-          <tr style={{ background: "hsl(var(--background-subtle))" }}>
+          <tr style={{ background: "hsl(var(--muted))" }}>
             <th style={headerCellStyle}>Token</th>
             <th style={headerCellStyle}>Light</th>
             <th style={headerCellStyle}>Light value</th>
@@ -291,7 +279,7 @@ function GroupTable({ group, values }: { group: TokenGroup; values: ResolvedValu
                 </td>
                 <td style={valueCellStyle}>
                   {inheritedInDark ? (
-                    <span style={{ color: "hsl(var(--foreground-muted))" }}>(inherited)</span>
+                    <span style={{ color: "hsl(var(--muted-foreground))" }}>(inherited)</span>
                   ) : (
                     dark || "—"
                   )}

@@ -101,7 +101,7 @@ export function LoginForm({
           aria-describedby={emailError ? emailErrorId : undefined}
         />
         {emailError && (
-          <p id={emailErrorId} className="text-sm text-danger">
+          <p id={emailErrorId} className="text-body text-danger">
             {emailError}
           </p>
         )}
@@ -111,7 +111,7 @@ export function LoginForm({
         <div className="flex items-baseline justify-between gap-4">
           <Label htmlFor={passwordId}>{t.password}</Label>
           {forgotPasswordHref && (
-            <Link href={forgotPasswordHref} variant="muted" className="text-sm">
+            <Link href={forgotPasswordHref} variant="muted" className="text-body">
               {t.forgotPassword}
             </Link>
           )}
@@ -134,13 +134,13 @@ export function LoginForm({
             onClick={() => setRevealed((r) => !r)}
             aria-label={revealed ? t.hidePassword : t.showPassword}
             aria-pressed={revealed}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-foreground-muted transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:bg-muted-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
         {passwordError && (
-          <p id={passwordErrorId} className="text-sm text-danger">
+          <p id={passwordErrorId} className="text-body text-danger">
             {passwordError}
           </p>
         )}

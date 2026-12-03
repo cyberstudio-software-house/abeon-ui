@@ -32,7 +32,7 @@ export const SixDigit: Story = {
             <InputOTPSlot index={5} />
           </InputOTPGroup>
         </InputOTP>
-        <p className="text-xs text-foreground-muted">Wpisany kod: {value || "—"}</p>
+        <p className="text-caption text-muted-foreground">Wpisany kod: {value || "—"}</p>
       </div>
     );
   },

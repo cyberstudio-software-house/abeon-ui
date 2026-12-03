@@ -15,9 +15,9 @@ const tags = Array.from({ length: 50 }, (_, i) => `Tag ${i + 1}`);
 export const Vertical: Story = {
   render: () => (
     <ScrollArea className="h-72 w-48 rounded-md border p-3">
-      <h4 className="mb-2 text-sm font-semibold">Tagi</h4>
+      <h4 className="mb-2 text-body font-semibold">Tagi</h4>
       {tags.map((t) => (
-        <div key={t} className="text-sm py-1">
+        <div key={t} className="text-body py-1">
           {t}
           <Separator className="mt-1" />
         </div>
@@ -32,10 +32,10 @@ export const Horizontal: Story = {
       <div className="flex w-max gap-3 p-3">
         {Array.from({ length: 12 }, (_, i) => (
           <figure key={i} className="shrink-0">
-            <div className="h-32 w-40 rounded-md bg-muted flex items-center justify-center text-xs text-foreground-muted">
+            <div className="h-32 w-40 rounded-md bg-muted flex items-center justify-center text-caption text-muted-foreground">
               Obraz {i + 1}
             </div>
-            <figcaption className="text-xs pt-2 text-foreground-muted">
+            <figcaption className="text-caption pt-2 text-muted-foreground">
               Galeria zdjęć — pozycja {i + 1}
             </figcaption>
           </figure>
@@ -53,7 +53,7 @@ export const ChatMessages: Story = {
         {Array.from({ length: 20 }, (_, i) => (
           <div key={i} className={i % 2 === 0 ? "text-right" : ""}>
             <div
-              className={`inline-block rounded-lg px-3 py-2 text-sm max-w-[70%] ${
+              className={`inline-block rounded-lg px-3 py-2 text-body max-w-[70%] ${
                 i % 2 === 0 ? "bg-primary text-primary-foreground" : "bg-muted"
               }`}
             >

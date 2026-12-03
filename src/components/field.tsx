@@ -25,16 +25,16 @@ function Field({ id, label, hint, error, className, children }: FieldProps) {
       : children;
   return (
     <div className={cn("grid gap-1", className)}>
-      <Label htmlFor={id} className="text-xs font-medium text-foreground-secondary">
+      <Label htmlFor={id} className="text-label font-medium text-foreground-secondary">
         {label}
       </Label>
       {control}
       {error ? (
-        <p id={errorId} role="alert" className="text-xs text-danger">
+        <p id={errorId} role="alert" className="text-caption text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p className="text-caption text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );

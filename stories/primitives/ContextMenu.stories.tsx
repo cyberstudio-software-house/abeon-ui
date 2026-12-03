@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof ContextMenu>;
 
 const TriggerArea = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex h-40 w-80 items-center justify-center rounded-md border border-dashed text-sm text-foreground-muted">
+  <div className="flex h-40 w-80 items-center justify-center rounded-md border border-dashed text-body text-muted-foreground">
     {children}
   </div>
 );

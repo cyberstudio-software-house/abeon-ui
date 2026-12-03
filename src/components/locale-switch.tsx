@@ -31,7 +31,7 @@ function LocaleSwitch({ locales, value, onValueChange, label = "Język", classNa
   if (locales.length > 4) return <div className={className}>{select}</div>;
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <span id={id} className="hidden text-sm text-foreground-muted sm:inline">
+      <span id={id} className="hidden text-body text-muted-foreground sm:inline">
         {label}:
       </span>
       <ToggleGroup

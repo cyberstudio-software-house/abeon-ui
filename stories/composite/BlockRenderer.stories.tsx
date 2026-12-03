@@ -47,7 +47,7 @@ registry.register<CalloutBlock>("callout", ({ block }) => (
 registry.register<QuoteBlock>("quote", ({ block }) => (
   <blockquote className="border-l-4 border-border px-6 py-4 my-4 italic">
     "{block.props.text}"
-    <footer className="mt-2 text-sm text-foreground-muted not-italic">
+    <footer className="mt-2 text-body text-muted-foreground not-italic">
       — {block.props.author}
     </footer>
   </blockquote>
@@ -118,7 +118,7 @@ export const UnknownBlockFallback: Story = {
         blocks={blocksWithUnknown}
         registry={registry}
         fallback={(b) => (
-          <div className="bg-danger/10 border border-danger/30 text-danger px-6 py-4 my-4 text-sm">
+          <div className="bg-danger/10 border border-danger/30 text-danger px-6 py-4 my-4 text-body">
             Niezarejestrowany typ bloku: <code>{b.type}</code>
           </div>
         )}

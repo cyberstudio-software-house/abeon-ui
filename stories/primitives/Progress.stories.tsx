@@ -42,7 +42,7 @@ export const Animated: Story = {
     return (
       <div className="w-80 space-y-2">
         <Progress value={value} />
-        <p className="text-xs text-foreground-muted text-right">{value}%</p>
+        <p className="text-caption text-muted-foreground text-right">{value}%</p>
       </div>
     );
   },
@@ -51,7 +51,7 @@ export const Animated: Story = {
 export const Indeterminate: Story = {
   render: () => (
     <div className="w-80 space-y-2">
-      <p className="text-xs text-foreground-muted">
+      <p className="text-caption text-muted-foreground">
         Brak <code>value</code> (lub <code>null</code>) traktowany jako stan nieokreślony.
       </p>
       <Progress />

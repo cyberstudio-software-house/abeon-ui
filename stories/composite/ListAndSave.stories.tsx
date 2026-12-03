@@ -39,7 +39,7 @@ export const ListToolbar: Story = {
     return (
       <div className="max-w-3xl">
         <FilterBar search={{ value: query, onChange: setQuery, placeholder: "Szukaj stron" }} count={rows.length} end={<LocaleSwitch locales={["pl", "en"]} value={locale} onValueChange={setLocale} />} />
-        <table className="w-full text-sm">
+        <table className="w-full text-body">
           <tbody>
             {rows.map((title) => (
               <tr key={title} className="border-b">

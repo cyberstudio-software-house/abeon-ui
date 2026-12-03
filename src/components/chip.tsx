@@ -13,8 +13,8 @@ function Chip({ className, children, onRemove, removeLabel, variant = "default",
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors",
-        variant === "default" && "bg-secondary text-secondary-foreground",
+        "inline-flex items-center gap-1 rounded-md px-2 py-1 text-label font-medium transition-colors",
+        variant === "default" && "bg-muted text-foreground",
         variant === "primary" && "bg-primary-muted text-primary-muted-foreground",
         className
       )}
@@ -58,7 +58,7 @@ function ChipsContainer({
         <button
           type="button"
           onClick={onClearAll}
-          className="text-xs text-foreground-muted hover:text-foreground transition-colors"
+          className="text-caption text-muted-foreground hover:text-foreground transition-colors"
         >
           {clearLabel}
         </button>

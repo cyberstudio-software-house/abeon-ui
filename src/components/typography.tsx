@@ -11,8 +11,8 @@ const headingVariants = cva("font-display font-semibold tracking-tight text-fore
       "2xl": "text-2xl",
       xl: "text-xl",
       lg: "text-lg",
-      base: "text-base",
-      sm: "text-sm",
+      base: "text-lead",
+      sm: "text-body",
     },
   },
 });
@@ -53,15 +53,15 @@ Heading.displayName = "Heading";
 const textVariants = cva("", {
   variants: {
     variant: {
-      body: "text-base leading-normal",
-      "body-sm": "text-sm leading-normal",
-      caption: "text-xs leading-normal",
-      label: "text-xs font-medium",
+      body: "text-lead leading-normal",
+      "body-sm": "text-body leading-normal",
+      caption: "text-caption leading-normal",
+      label: "text-label font-medium",
     },
     tone: {
       default: "text-foreground",
       secondary: "text-foreground-secondary",
-      muted: "text-foreground-muted",
+      muted: "text-muted-foreground",
       placeholder: "text-foreground-placeholder",
       primary: "text-primary",
       danger: "text-danger-muted-foreground",
@@ -110,7 +110,7 @@ const Code = React.forwardRef<HTMLElement, CodeProps>(
         <pre
           ref={ref as React.Ref<HTMLPreElement>}
           className={cn(
-            "font-mono text-sm rounded-md bg-muted text-foreground p-3 overflow-x-auto",
+            "font-mono text-body rounded-md bg-muted text-foreground p-3 overflow-x-auto",
             className,
           )}
           {...props}
@@ -139,8 +139,8 @@ const linkVariants = cva("transition-colors focus-visible:outline-none focus-vis
   variants: {
     variant: {
       default: "text-primary underline underline-offset-4 hover:text-primary-hover",
-      subtle: "text-foreground underline underline-offset-4 decoration-foreground-muted hover:decoration-foreground",
-      muted: "text-foreground-muted underline-offset-4 hover:text-foreground hover:underline",
+      subtle: "text-foreground underline underline-offset-4 decoration-muted-foreground hover:decoration-foreground",
+      muted: "text-muted-foreground underline-offset-4 hover:text-foreground hover:underline",
       standalone: "text-primary hover:text-primary-hover",
     },
   },

@@ -242,7 +242,7 @@ export function AIGenerateDialog<
                   <Badge
                     key={s}
                     variant="outline"
-                    className="cursor-pointer hover:bg-accent transition-colors text-xs"
+                    className="cursor-pointer hover:bg-muted-hover transition-colors text-caption"
                     onClick={() =>
                       setPrompt((prev) => (prev ? `${prev}. ${s}` : s))
                     }
@@ -255,12 +255,12 @@ export function AIGenerateDialog<
 
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs text-foreground-muted">{t.toneLabel}</Label>
+                <Label className="text-caption text-muted-foreground">{t.toneLabel}</Label>
                 <Select
                   value={tone}
                   onValueChange={(v) => setTone(v as TTone)}
                 >
-                  <SelectTrigger className="h-8 text-xs">
+                  <SelectTrigger className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -273,12 +273,12 @@ export function AIGenerateDialog<
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs text-foreground-muted">{t.lengthLabel}</Label>
+                <Label className="text-caption text-muted-foreground">{t.lengthLabel}</Label>
                 <Select
                   value={length}
                   onValueChange={(v) => setLength(v as TLength)}
                 >
-                  <SelectTrigger className="h-8 text-xs">
+                  <SelectTrigger className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -291,9 +291,9 @@ export function AIGenerateDialog<
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs text-foreground-muted">{t.languageLabel}</Label>
+                <Label className="text-caption text-muted-foreground">{t.languageLabel}</Label>
                 <Select value={language} onValueChange={setLanguage}>
-                  <SelectTrigger className="h-8 text-xs">
+                  <SelectTrigger className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -309,7 +309,7 @@ export function AIGenerateDialog<
 
             {hasExistingContent && (
               <div className="rounded-lg border border-warning/30 bg-warning/10 p-3">
-                <p className="text-xs text-warning-muted-foreground">{t.overwriteWarning}</p>
+                <p className="text-caption text-warning-muted-foreground">{t.overwriteWarning}</p>
               </div>
             )}
           </div>
@@ -317,7 +317,7 @@ export function AIGenerateDialog<
 
         {step === "outline" && (
           <div className="space-y-4 py-2">
-            <p className="text-sm text-foreground-muted">{t.outlineHelp}</p>
+            <p className="text-body text-muted-foreground">{t.outlineHelp}</p>
             <div className="space-y-2 max-h-[350px] overflow-y-auto pr-1">
               {outline.map((item, i) => (
                 <div
@@ -325,18 +325,18 @@ export function AIGenerateDialog<
                   className="rounded-lg border border-border p-3 group relative"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="text-xs font-mono text-foreground-muted mt-0.5 w-5 shrink-0">
+                    <span className="text-caption font-mono text-muted-foreground mt-0.5 w-5 shrink-0">
                       {i + 1}.
                     </span>
                     <div className="flex-1">
-                      <p className="font-medium text-sm">{item.heading}</p>
+                      <p className="font-medium text-body">{item.heading}</p>
                       <ul className="mt-1 space-y-0.5">
                         {item.bullets.map((b, bi) => (
                           <li
                             key={bi}
-                            className="text-xs text-foreground-muted flex items-center gap-1.5"
+                            className="text-caption text-muted-foreground flex items-center gap-1.5"
                           >
-                            <span className="h-1 w-1 rounded-full bg-foreground-muted/40 shrink-0" />
+                            <span className="h-1 w-1 rounded-full bg-muted-foreground/40 shrink-0" />
                             {b}
                           </li>
                         ))}
@@ -344,7 +344,7 @@ export function AIGenerateDialog<
                     </div>
                     <button
                       onClick={() => handleRemoveOutlineItem(item.id)}
-                      className="text-foreground-muted hover:text-danger text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="text-muted-foreground hover:text-danger text-caption opacity-0 group-hover:opacity-100 transition-opacity"
                       aria-label="Remove section"
                     >
                       ✕
@@ -365,7 +365,7 @@ export function AIGenerateDialog<
             </div>
             <div className="space-y-2">
               <Progress value={Math.min(progress, 100)} className="h-2" />
-              <p className="text-xs text-center text-foreground-muted">
+              <p className="text-caption text-center text-muted-foreground">
                 {progress < 30 && t.generatingPhase1}
                 {progress >= 30 && progress < 60 && t.generatingPhase2}
                 {progress >= 60 && progress < 90 && t.generatingPhase3}
@@ -476,7 +476,7 @@ export function AITextToolbar({
       role="toolbar"
     >
       {isProcessing ? (
-        <div className="flex items-center gap-2 px-3 py-1.5 text-sm text-foreground-muted">
+        <div className="flex items-center gap-2 px-3 py-1.5 text-body text-muted-foreground">
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
           {t.processing}
         </div>
@@ -484,7 +484,7 @@ export function AITextToolbar({
         <>
           <button
             onClick={() => setOpenSubmenu(null)}
-            className="p-1.5 rounded-lg hover:bg-accent text-xs"
+            className="p-1.5 rounded-lg hover:bg-muted-hover text-caption"
             aria-label="Back"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -496,7 +496,7 @@ export function AITextToolbar({
                 onAction(submenuAction.id, s.id);
                 setOpenSubmenu(null);
               }}
-              className="px-2.5 py-1.5 rounded-lg hover:bg-accent text-xs whitespace-nowrap"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover text-caption whitespace-nowrap"
             >
               {s.label}
             </button>
@@ -513,7 +513,7 @@ export function AITextToolbar({
               onClick={() =>
                 a.submenu ? setOpenSubmenu(a.id) : onAction(a.id)
               }
-              className="px-2.5 py-1.5 rounded-lg hover:bg-accent text-xs whitespace-nowrap flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover text-caption whitespace-nowrap flex items-center gap-1"
             >
               {a.icon}
               {a.label}

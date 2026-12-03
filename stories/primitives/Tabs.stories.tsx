@@ -18,13 +18,13 @@ export const Default: Story = {
         <TabsTrigger value="settings">Ustawienia</TabsTrigger>
       </TabsList>
       <TabsContent value="overview" className="rounded-md border p-4 mt-2">
-        <p className="text-sm">Statystyki, ostatnia aktywność, kluczowe metryki.</p>
+        <p className="text-body">Statystyki, ostatnia aktywność, kluczowe metryki.</p>
       </TabsContent>
       <TabsContent value="activity" className="rounded-md border p-4 mt-2">
-        <p className="text-sm">Historia wszystkich zdarzeń w projekcie.</p>
+        <p className="text-body">Historia wszystkich zdarzeń w projekcie.</p>
       </TabsContent>
       <TabsContent value="settings" className="rounded-md border p-4 mt-2">
-        <p className="text-sm">Konfiguracja powiadomień, dostępu, integracji.</p>
+        <p className="text-body">Konfiguracja powiadomień, dostępu, integracji.</p>
       </TabsContent>
     </Tabs>
   ),
@@ -40,19 +40,19 @@ export const ManyTabs: Story = {
         <TabsTrigger value="t4">Umowy</TabsTrigger>
         <TabsTrigger value="t5">Notatki</TabsTrigger>
       </TabsList>
-      <TabsContent value="t1" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="t1" className="rounded-md border p-4 mt-2 text-body">
         Acme Sp. z o.o. — kontrahent strategiczny od 2018 r.
       </TabsContent>
-      <TabsContent value="t2" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="t2" className="rounded-md border p-4 mt-2 text-body">
         12 faktur w bieżącym roku.
       </TabsContent>
-      <TabsContent value="t3" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="t3" className="rounded-md border p-4 mt-2 text-body">
         Saldo dodatnie 24 800 PLN.
       </TabsContent>
-      <TabsContent value="t4" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="t4" className="rounded-md border p-4 mt-2 text-body">
         Umowa ramowa do 2027-12-31.
       </TabsContent>
-      <TabsContent value="t5" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="t5" className="rounded-md border p-4 mt-2 text-body">
         Brak notatek wewnętrznych.
       </TabsContent>
     </Tabs>
@@ -67,10 +67,10 @@ export const WithDisabled: Story = {
         <TabsTrigger value="b" disabled>Wymaga uprawnień</TabsTrigger>
         <TabsTrigger value="c">Inna</TabsTrigger>
       </TabsList>
-      <TabsContent value="a" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="a" className="rounded-md border p-4 mt-2 text-body">
         Zawartość zakładki A.
       </TabsContent>
-      <TabsContent value="c" className="rounded-md border p-4 mt-2 text-sm">
+      <TabsContent value="c" className="rounded-md border p-4 mt-2 text-body">
         Zawartość zakładki C.
       </TabsContent>
     </Tabs>

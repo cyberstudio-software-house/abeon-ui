@@ -27,7 +27,7 @@ export const Basic: Story = {
         <CardDescription>Zobacz, co wydarzyło się od ostatniej wizyty.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-foreground-muted">
+        <p className="text-body text-muted-foreground">
           3 nowe powiadomienia, 2 oczekujące zadania.
         </p>
       </CardContent>
@@ -42,17 +42,17 @@ export const WithFooter: Story = {
         <CardTitle>Plan Pro</CardTitle>
         <CardDescription>299 PLN miesięcznie</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-2 text-sm">
+      <CardContent className="space-y-2 text-body">
         <div className="flex justify-between">
-          <span className="text-foreground-muted">Projekty</span>
+          <span className="text-muted-foreground">Projekty</span>
           <span>bez limitu</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-foreground-muted">Użytkownicy</span>
+          <span className="text-muted-foreground">Użytkownicy</span>
           <span>do 50</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-foreground-muted">Wsparcie</span>
+          <span className="text-muted-foreground">Wsparcie</span>
           <span>priorytetowe</span>
         </div>
       </CardContent>
@@ -92,7 +92,7 @@ export const NoHeader: Story = {
   render: () => (
     <Card className="w-80">
       <CardContent className="p-6">
-        <p className="text-sm">
+        <p className="text-body">
           Karta bez <code>CardHeader</code> — przydatna do prostych pojemników z paddingiem
           i ramką.
         </p>

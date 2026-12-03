@@ -29,9 +29,6 @@ const preset: Config = {
       },
       fontSize: {
         "2xs": ["12px", { lineHeight: "16px" }],
-        "xs": ["13px", { lineHeight: "18px" }],
-        "sm": ["14px", { lineHeight: "20px" }],
-        "base": ["15px", { lineHeight: "22px" }],
         "lg": ["17px", { lineHeight: "24px" }],
         "xl": ["19px", { lineHeight: "26px" }],
         "2xl": ["23px", { lineHeight: "30px" }],
@@ -39,6 +36,7 @@ const preset: Config = {
         "caption": ["13px", { lineHeight: "18px" }],
         "label": ["13px", { lineHeight: "18px", fontWeight: "500" }],
         "body": ["14px", { lineHeight: "20px" }],
+        "lead": ["15px", { lineHeight: "22px" }],
         "title": ["17px", { lineHeight: "24px", fontWeight: "600" }],
         "page-title": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em" }],
         "editor-title": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em" }],
@@ -72,10 +70,8 @@ const preset: Config = {
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
-        "background-subtle": "hsl(var(--background-subtle))",
         foreground: "hsl(var(--foreground))",
         "foreground-secondary": "hsl(var(--foreground-secondary))",
-        "foreground-muted": "hsl(var(--foreground-muted))",
         "foreground-placeholder": "hsl(var(--foreground-placeholder))",
         surface: "hsl(var(--surface))",
         "surface-elevated": "hsl(var(--surface-elevated))",
@@ -87,11 +83,6 @@ const preset: Config = {
           muted: "hsl(var(--primary-muted))",
           "muted-foreground": "hsl(var(--primary-muted-foreground))",
         },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          hover: "hsl(var(--secondary-hover))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
@@ -102,10 +93,6 @@ const preset: Config = {
           DEFAULT: "hsl(var(--muted))",
           hover: "hsl(var(--muted-hover))",
           foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
         },
         success: {
           DEFAULT: "hsl(var(--success))",

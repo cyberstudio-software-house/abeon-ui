@@ -62,7 +62,7 @@ export const WithoutDescription: Story = {
         <DialogHeader>
           <DialogTitle>Faktura FV/2026/04/0042</DialogTitle>
         </DialogHeader>
-        <div className="text-sm text-foreground-muted py-4">
+        <div className="text-body text-muted-foreground py-4">
           Zawartość bez opisu — DialogTitle pozostaje wymagany dla a11y.
         </div>
         <DialogFooter>
@@ -84,7 +84,7 @@ export const LongContent: Story = {
           <DialogTitle>Regulamin</DialogTitle>
           <DialogDescription>Zaakceptuj warunki, aby kontynuować.</DialogDescription>
         </DialogHeader>
-        <div className="space-y-3 text-sm py-4">
+        <div className="space-y-3 text-body py-4">
           {Array.from({ length: 8 }, (_, i) => (
             <p key={i}>
               §{i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do

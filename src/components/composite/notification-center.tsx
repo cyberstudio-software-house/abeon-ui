@@ -52,14 +52,14 @@ export function NotificationCenter({
         className="w-[280px] p-0"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <h4 className="font-semibold text-sm">Powiadomienia</h4>
+          <h4 className="font-semibold text-body">Powiadomienia</h4>
           {unreadCount > 0 && (
-            <span className="text-xs text-primary font-medium">{unreadCount} nowe</span>
+            <span className="text-label text-primary font-medium">{unreadCount} nowe</span>
           )}
         </div>
         <div className="max-h-[300px] overflow-y-auto">
           {notifications.length === 0 ? (
-            <div className="flex items-center justify-center py-8 text-sm text-foreground-muted">
+            <div className="flex items-center justify-center py-8 text-body text-muted-foreground">
               Brak powiadomień
             </div>
           ) : (
@@ -72,7 +72,7 @@ export function NotificationCenter({
                   {...(item.href ? { href: item.href } : { type: "button" as const })}
                   onClick={() => onRead(item.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-accent/50 transition-colors cursor-pointer border-b border-border last:border-0 no-underline text-foreground",
+                    "flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted-hover/50 transition-colors cursor-pointer border-b border-border last:border-0 no-underline text-foreground",
                     !item.read && "bg-primary-muted/30"
                   )}
                 >
@@ -85,9 +85,9 @@ export function NotificationCenter({
                     <ItemIcon className="h-4 w-4" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium">{item.title}</p>
-                    <p className="text-xs text-foreground-muted line-clamp-2">{item.message}</p>
-                    <p className="text-xs text-foreground-muted mt-0.5">{item.time}</p>
+                    <p className="text-body font-medium">{item.title}</p>
+                    <p className="text-caption text-muted-foreground line-clamp-2">{item.message}</p>
+                    <p className="text-caption text-muted-foreground mt-0.5">{item.time}</p>
                   </div>
                 </Entry>
               );
@@ -98,7 +98,7 @@ export function NotificationCenter({
           <Button
             variant="ghost"
             size="sm"
-            className="w-full justify-center text-xs"
+            className="w-full justify-center text-caption"
             disabled={unreadCount === 0}
             onClick={onReadAll}
           >
@@ -107,7 +107,7 @@ export function NotificationCenter({
           {notificationsPageUrl && (
             <a
               href={notificationsPageUrl}
-              className="flex items-center justify-center w-full rounded-lg px-3 py-2 text-xs font-medium text-primary hover:bg-primary-muted transition-colors no-underline"
+              className="flex items-center justify-center w-full rounded-lg px-3 py-2 text-label font-medium text-primary hover:bg-primary-muted transition-colors no-underline"
             >
               Zobacz wszystkie
             </a>

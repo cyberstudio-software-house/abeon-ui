@@ -25,14 +25,14 @@ CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement> & { as?: "h2" | "h3" | "h4" }>(
   ({ className, as: Tag = "h2", ...props }, ref) => (
-    <Tag ref={ref} className={cn("text-base font-semibold leading-tight", className)} {...props} />
+    <Tag ref={ref} className={cn("text-lead font-semibold leading-tight", className)} {...props} />
   ),
 );
 CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn("text-sm text-muted-foreground", className)} {...props} />
+    <p ref={ref} className={cn("text-body text-muted-foreground", className)} {...props} />
   ),
 );
 CardDescription.displayName = "CardDescription";
@@ -64,12 +64,12 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
       <Card ref={ref} className={cn("p-4", className)} {...props}>
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">{label}</p>
+            <p className="text-body text-muted-foreground">{label}</p>
             <p className="text-2xl font-semibold">{value}</p>
             {change && (
               <p
                 className={cn(
-                  "flex items-center gap-1 text-xs",
+                  "flex items-center gap-1 text-caption",
                   direction === "up" && "text-success-muted-foreground",
                   direction === "down" && "text-danger-muted-foreground",
                   direction === "flat" && "text-muted-foreground",

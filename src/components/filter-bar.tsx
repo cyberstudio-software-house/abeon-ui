@@ -34,7 +34,7 @@ function FilterBar({ search, count, countLabel = resultsLabel, end, children, cl
       )}
       {children}
       {count !== undefined && (
-        <span className="text-sm tabular-nums text-foreground-muted" aria-live="polite">
+        <span className="text-body tabular-nums text-muted-foreground" aria-live="polite">
           {countLabel(count)}
         </span>
       )}

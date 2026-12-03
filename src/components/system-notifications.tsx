@@ -159,14 +159,14 @@ function NotificationItem({
         />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium">{notification.title}</p>
+        <p className="text-body font-medium">{notification.title}</p>
         {notification.message && (
-          <p className="text-xs text-muted-foreground mt-0.5">{notification.message}</p>
+          <p className="text-caption text-muted-foreground mt-0.5">{notification.message}</p>
         )}
         {notification.progress !== undefined && (
           <div className="mt-2">
             <Progress value={notification.progress} className="h-1.5" />
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-caption text-muted-foreground mt-1">
               {Math.round(notification.progress)}% ukończone
             </p>
           </div>
@@ -175,7 +175,7 @@ function NotificationItem({
           <Button
             variant="link"
             size="sm"
-            className="h-auto p-0 mt-1 text-xs"
+            className="h-auto p-0 mt-1 text-caption"
             onClick={notification.action.onClick}
           >
             {notification.action.label}
@@ -208,7 +208,7 @@ export function SystemNotificationPanel() {
         <div className="px-4 py-3 bg-muted/50 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bell className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">
+            <span className="text-body font-medium">
               Powiadomienia ({notifications.length})
             </span>
           </div>
@@ -216,7 +216,7 @@ export function SystemNotificationPanel() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 text-xs text-muted-foreground"
+              className="h-7 text-caption text-muted-foreground"
               onClick={clearAll}
             >
               <Trash2 className="h-3.5 w-3.5 mr-1" />

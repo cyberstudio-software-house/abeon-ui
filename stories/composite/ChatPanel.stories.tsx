@@ -67,7 +67,7 @@ function FakeChat({
           withExtras
             ? (msg) =>
                 msg.meta?.blocksGenerated ? (
-                  <div className="flex items-center gap-1.5 mt-2 text-xs opacity-75">
+                  <div className="flex items-center gap-1.5 mt-2 text-caption opacity-75">
                     <Blocks className="h-3 w-3" />
                     Wygenerowano {String(msg.meta.blocksGenerated)} bloków
                   </div>

@@ -89,12 +89,12 @@ export const Sides: Story = {
 
 export const InlineHelp: Story = {
   render: () => (
-    <p className="flex items-center gap-2 text-sm">
+    <p className="flex items-center gap-2 text-body">
       <span>Identyfikator API</span>
       <Tooltip>
         <TooltipTrigger asChild>
           <button type="button" aria-label="Pomoc">
-            <Info className="h-3.5 w-3.5 text-foreground-muted hover:text-foreground" />
+            <Info className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground" />
           </button>
         </TooltipTrigger>
         <TooltipContent>

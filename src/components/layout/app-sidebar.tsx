@@ -52,7 +52,7 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
       href={item.href}
       aria-current={item.isActive ? "page" : undefined}
       className={cn(
-        "relative flex items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+        "relative flex items-center gap-3 rounded-lg px-3 text-body transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         item.isActive
           ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-sidebar-primary"
@@ -88,7 +88,7 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
         <CollapsibleTrigger asChild>
           <button
             className={cn(
-              "relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+              "relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-body transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
               "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
               item.isActive
                 ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-sidebar-primary"
@@ -148,7 +148,7 @@ function NavGroupComponent({ group, collapsed }: NavGroupComponentProps) {
   return (
     <div className="mb-2">
       {showLabel && !collapsed && (
-        <div className="px-3 py-2 text-xs font-medium text-sidebar-muted">
+        <div className="px-3 py-2 text-label font-medium text-sidebar-muted">
           {group.label}
         </div>
       )}

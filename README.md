@@ -34,6 +34,29 @@ npm install @abeon/ui
 
 ---
 
+## Migrating to 2.0
+
+2.0 removes the grey alias tokens and the preset's overrides of `text-xs`, `text-sm` and `text-base`. Those three classes still compile, but now give Tailwind's default sizes (12/16, 14/20, 16/24), so replace them everywhere. Apply the mapping to every variant and modifier (`hover:`, `dark:`, `group-hover:`, `data-[state=on]:`, `[&_x]:`, `/50` opacity and so on).
+
+| Removed (1.x) | Use in 2.0 |
+| --- | --- |
+| `bg-secondary`, `bg-background-subtle` | `bg-muted` |
+| `bg-secondary-hover`, `bg-accent` | `bg-muted-hover` |
+| `text-secondary-foreground`, `text-accent-foreground` | `text-foreground` |
+| `text-foreground-muted` (and `border-`, `bg-`, `decoration-` … `-foreground-muted`) | `text-muted-foreground` (`border-muted-foreground` …) |
+| `text-xs` with `font-medium` / `font-semibold` / `font-bold` on the element | `text-label` |
+| `text-xs` otherwise | `text-caption` |
+| `text-sm` | `text-body` |
+| `text-base` | `text-lead` (new, 15/22) |
+| `hsl(var(--secondary))`, `--background-subtle` | `hsl(var(--muted))` |
+| `hsl(var(--secondary-hover))`, `--accent` | `hsl(var(--muted-hover))` |
+| `hsl(var(--secondary-foreground))`, `--accent-foreground` | `hsl(var(--foreground))` |
+| `hsl(var(--foreground-muted))` | `hsl(var(--muted-foreground))` |
+
+Unchanged: `text-2xs`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, every `sidebar-accent*`, `primary-muted*`, `success/warning/danger-muted*` and `foreground-secondary` token, and the `secondary` variant name of `Button`, `Badge` and `IconButton`. Visible differences: text on muted fills is now `foreground` (darker than the old `secondary-foreground`), and in the dark graphite, light, indigo and violet profiles `bg-muted` is the 13% neutral where `bg-background-subtle` was 9% (dark contrast: 11% instead of 9%).
+
+---
+
 ## Setup
 
 ### 1. Import CSS tokens

@@ -75,7 +75,7 @@ function ToolbarButton({
       onPressedChange={() => onClick()}
       aria-label={title}
       title={title}
-      className="h-8 w-8 p-0 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground"
+      className="h-8 w-8 p-0 data-[state=on]:bg-muted-hover data-[state=on]:text-foreground"
     >
       {children}
     </Toggle>
@@ -89,7 +89,7 @@ function FontDropdown({ editor }: { editor: Editor }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-xs min-w-[100px] justify-between bg-background border border-input">
+        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-caption min-w-[100px] justify-between bg-background border border-input">
           <span className="truncate">{currentLabel}</span>
           <ChevronDown className="h-3 w-3 opacity-50 shrink-0" />
         </Button>
@@ -105,7 +105,7 @@ function FontDropdown({ editor }: { editor: Editor }) {
                 editor.chain().focus().unsetFontFamily().run();
               }
             }}
-            className={cn(currentFont === font.value && "bg-accent")}
+            className={cn(currentFont === font.value && "bg-muted-hover")}
           >
             <span style={{ fontFamily: font.value || "inherit" }}>{font.label}</span>
           </DropdownMenuItem>
@@ -126,18 +126,18 @@ function HeadingDropdown({ editor }: { editor: Editor }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-xs font-semibold min-w-[52px] bg-background border border-input">
+        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-label font-semibold min-w-[52px] bg-background border border-input">
           {getCurrentHeading()}
           <ChevronDown className="h-3 w-3 opacity-50" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-[160px] z-50 bg-popover">
-        <DropdownMenuItem onClick={() => editor.chain().focus().setParagraph().run()} className={cn(!editor.isActive("heading") && "bg-accent")}>
-          <span className="text-sm">Paragraf</span>
+        <DropdownMenuItem onClick={() => editor.chain().focus().setParagraph().run()} className={cn(!editor.isActive("heading") && "bg-muted-hover")}>
+          <span className="text-body">Paragraf</span>
         </DropdownMenuItem>
         {[1, 2, 3, 4].map(level => (
-          <DropdownMenuItem key={level} onClick={() => editor.chain().focus().toggleHeading({ level: level as 1|2|3|4 }).run()} className={cn(editor.isActive("heading", { level }) && "bg-accent")}>
-            <span className={cn(level === 1 && "text-lg font-bold", level === 2 && "text-base font-bold", level === 3 && "text-sm font-semibold", level === 4 && "text-xs font-semibold")}>
+          <DropdownMenuItem key={level} onClick={() => editor.chain().focus().toggleHeading({ level: level as 1|2|3|4 }).run()} className={cn(editor.isActive("heading", { level }) && "bg-muted-hover")}>
+            <span className={cn(level === 1 && "text-lg font-bold", level === 2 && "text-lead font-bold", level === 3 && "text-body font-semibold", level === 4 && "text-label font-semibold")}>
               Nagłówek {level}
             </span>
           </DropdownMenuItem>
@@ -151,19 +151,19 @@ function ListDropdown({ editor }: { editor: Editor }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-xs font-semibold min-w-[44px] bg-background border border-input">
+        <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-label font-semibold min-w-[44px] bg-background border border-input">
           ≡
           <ChevronDown className="h-3 w-3 opacity-50" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-[180px] z-50 bg-popover">
-        <DropdownMenuItem onClick={() => editor.chain().focus().toggleBulletList().run()} className={cn(editor.isActive("bulletList") && "bg-accent")}>
+        <DropdownMenuItem onClick={() => editor.chain().focus().toggleBulletList().run()} className={cn(editor.isActive("bulletList") && "bg-muted-hover")}>
           <List className="h-4 w-4 mr-2" />Lista punktowa
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => editor.chain().focus().toggleOrderedList().run()} className={cn(editor.isActive("orderedList") && "bg-accent")}>
+        <DropdownMenuItem onClick={() => editor.chain().focus().toggleOrderedList().run()} className={cn(editor.isActive("orderedList") && "bg-muted-hover")}>
           <ListOrdered className="h-4 w-4 mr-2" />Lista numerowana
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => editor.chain().focus().toggleBlockquote().run()} className={cn(editor.isActive("blockquote") && "bg-accent")}>
+        <DropdownMenuItem onClick={() => editor.chain().focus().toggleBlockquote().run()} className={cn(editor.isActive("blockquote") && "bg-muted-hover")}>
           <Quote className="h-4 w-4 mr-2" />Cytat
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => editor.chain().focus().setHorizontalRule().run()}>
@@ -184,7 +184,7 @@ function EditorToolbar({ editor, zoom, onZoomChange }: { editor: Editor; zoom: n
       <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => onZoomChange(Math.max(50, zoom - 10))}>
         <ZoomOut className="h-4 w-4" />
       </Button>
-      <span className="text-xs font-medium min-w-[40px] text-center tabular-nums">{zoom}%</span>
+      <span className="text-label font-medium min-w-[40px] text-center tabular-nums">{zoom}%</span>
       <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => onZoomChange(Math.min(200, zoom + 10))}>
         <ZoomIn className="h-4 w-4" />
       </Button>
@@ -363,7 +363,7 @@ export function RichTextEditor({
       attributes: {
         class: cn(
           "prose dark:prose-invert max-w-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm",
-          "prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-base",
+          "prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-lead",
           "prose-p:my-2 prose-li:my-0.5 prose-p:leading-relaxed",
           "prose-table:border-collapse prose-td:border prose-td:border-border prose-td:p-2 prose-th:border prose-th:border-border prose-th:p-2 prose-th:bg-muted/50",
           "prose-blockquote:border-l-2 prose-blockquote:border-primary/30 prose-blockquote:pl-4 prose-blockquote:italic",

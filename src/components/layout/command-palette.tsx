@@ -150,7 +150,7 @@ export function CommandPalette({
                     {Icon ? <Icon className="mr-2 h-4 w-4" /> : null}
                     <span className="flex-1 truncate">{cmd.title}</span>
                     {cmd.subtitle && (
-                      <span className="ml-2 text-xs text-muted-foreground truncate">
+                      <span className="ml-2 text-caption text-muted-foreground truncate">
                         {cmd.subtitle}
                       </span>
                     )}

@@ -171,7 +171,7 @@ export function PinItemDialog({
                   id={sectionFieldId}
                   value={sectionId}
                   onChange={(e) => setSectionId(e.target.value)}
-                  className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {sections.map((section) => (
                     <option key={section.id} value={section.id}>
@@ -249,7 +249,7 @@ export function NavItemActions({
             className={cn("p-1 rounded hover:bg-sidebar-accent", revealOnHover, className)}
             aria-label={`${t.triggerLabel}: ${itemLabel}`}
           >
-            <MoreHorizontal className="h-4 w-4 text-foreground-muted" aria-hidden />
+            <MoreHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">

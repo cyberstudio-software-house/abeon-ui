@@ -35,8 +35,8 @@ const DataListRow = React.forwardRef<HTMLDivElement, DataListRowProps>(
           )}
           {...props}
         >
-          <dt className="text-sm text-foreground-muted shrink-0">{label}</dt>
-          <dd className="text-sm text-foreground text-right">{children}</dd>
+          <dt className="text-body text-muted-foreground shrink-0">{label}</dt>
+          <dd className="text-body text-foreground text-right">{children}</dd>
         </div>
       );
     }
@@ -50,8 +50,8 @@ const DataListRow = React.forwardRef<HTMLDivElement, DataListRowProps>(
         {...props}
       >
         <div className="flex-1 space-y-1">
-          <dt className="text-xs text-foreground-muted">{label}</dt>
-          <dd className="text-sm text-foreground">{children}</dd>
+          <dt className="text-caption text-muted-foreground">{label}</dt>
+          <dd className="text-body text-foreground">{children}</dd>
         </div>
       </div>
     );

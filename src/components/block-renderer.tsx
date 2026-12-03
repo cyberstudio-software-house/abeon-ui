@@ -105,7 +105,7 @@ export function BlockRenderer<B extends BlockBase>({
               fallback(block)
             )}
             {showSelectionBadge && isSelected && (
-              <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs px-2 py-1 rounded-md font-medium">
+              <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-label px-2 py-1 rounded-md font-medium">
                 {block.type}
               </div>
             )}

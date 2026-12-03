@@ -24,9 +24,9 @@ export const WithStep: Story = {
     const [value, setValue] = React.useState([15]);
     return (
       <div className="w-80 space-y-2">
-        <div className="flex justify-between text-sm">
+        <div className="flex justify-between text-body">
           <Label>Czas trwania</Label>
-          <span className="text-foreground-muted">{value[0]} min</span>
+          <span className="text-muted-foreground">{value[0]} min</span>
         </div>
         <Slider value={value} onValueChange={setValue} min={5} max={60} step={5} />
       </div>
@@ -39,9 +39,9 @@ export const Range: Story = {
     const [value, setValue] = React.useState([20, 80]);
     return (
       <div className="w-80 space-y-2">
-        <div className="flex justify-between text-sm">
+        <div className="flex justify-between text-body">
           <Label>Zakres ceny</Label>
-          <span className="text-foreground-muted">{value[0]} – {value[1]} PLN</span>
+          <span className="text-muted-foreground">{value[0]} – {value[1]} PLN</span>
         </div>
         <Slider value={value} onValueChange={setValue} min={0} max={100} step={1} />
       </div>

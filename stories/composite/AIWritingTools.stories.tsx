@@ -63,7 +63,7 @@ function DialogDemo({ hasExistingContent = false }: { hasExistingContent?: boole
     <div className="space-y-3">
       <Button onClick={() => setOpen(true)}>Otwórz AI Generator</Button>
       {lastResult && (
-        <pre className="text-xs bg-muted/40 p-3 rounded-md max-w-md whitespace-pre-wrap">
+        <pre className="text-caption bg-muted/40 p-3 rounded-md max-w-md whitespace-pre-wrap">
           {lastResult}
         </pre>
       )}
@@ -156,7 +156,7 @@ function ToolbarDemo() {
 
   return (
     <div className="relative h-[300px] rounded-md border border-border bg-muted/30 p-6">
-      <p className="text-sm text-foreground-muted mb-2">
+      <p className="text-body text-muted-foreground mb-2">
         Symulowany floating toolbar (zwykle pozycjonowany przy zaznaczonym tekście).
       </p>
       <div className="flex gap-2">
@@ -164,7 +164,7 @@ function ToolbarDemo() {
           {visible ? "Ukryj" : "Pokaż"} toolbar
         </Button>
       </div>
-      {last && <pre className="mt-3 text-xs">Ostatnia akcja: {last}</pre>}
+      {last && <pre className="mt-3 text-caption">Ostatnia akcja: {last}</pre>}
       <AITextToolbar
         visible={visible}
         position={{ top: 200, left: 80 }}

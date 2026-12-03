@@ -80,7 +80,7 @@ export const ManyPagesWithEllipsis: Story = {
 
 export const HelperNote: Story = {
   render: () => (
-    <p className="text-sm text-foreground-muted max-w-md">
+    <p className="text-body text-muted-foreground max-w-md">
       Dla typowych list (page size + total + nav) użyj <code>PaginationBar</code> z
       <code> Composite/PaginationBar</code> — opakowuje on logikę pierwszej/ostatniej strony,
       zmianę rozmiaru strony i etykiety i18n.

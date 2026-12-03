@@ -71,7 +71,7 @@ export const Destructive: Story = {
 
 export const HelperNote: Story = {
   render: () => (
-    <div className="text-sm text-foreground-muted max-w-md">
+    <div className="text-body text-muted-foreground max-w-md">
       Dla typowych przypadków użyj komponentu <code>ConfirmDialog</code> z
       <code> Composite/ConfirmDialog</code> — opakowuje on AlertDialog i obsługuje
       asynchroniczne <code>onConfirm</code> ze stanem ładowania.

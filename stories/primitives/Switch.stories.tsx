@@ -47,7 +47,7 @@ export const SettingsList: Story = {
         <div key={s.id} className="flex items-start justify-between gap-4">
           <div className="space-y-0.5">
             <Label htmlFor={s.id}>{s.label}</Label>
-            <p className="text-sm text-foreground-muted">{s.desc}</p>
+            <p className="text-body text-muted-foreground">{s.desc}</p>
           </div>
           <Switch id={s.id} defaultChecked={s.on} />
         </div>

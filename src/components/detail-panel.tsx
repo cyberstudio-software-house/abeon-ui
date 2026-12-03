@@ -100,9 +100,9 @@ export function DetailHeader({
             </div>
           )}
           <div className="min-w-0">
-            <h2 className="font-semibold text-base truncate">{title}</h2>
+            <h2 className="font-semibold text-lead truncate">{title}</h2>
             {subtitle && (
-              <p className="text-xs text-foreground-muted truncate">
+              <p className="text-caption text-muted-foreground truncate">
                 {subtitle}
               </p>
             )}
@@ -149,9 +149,9 @@ export function DetailSection({
       <CardContent className="p-4 space-y-3">
         {(title || icon || actions) && (
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-medium">
+            <div className="flex items-center gap-2 text-body font-medium">
               {icon && (
-                <span className="text-foreground-muted [&_svg]:h-4 [&_svg]:w-4">
+                <span className="text-muted-foreground [&_svg]:h-4 [&_svg]:w-4">
                   {icon}
                 </span>
               )}
@@ -216,11 +216,11 @@ export function DetailMetric({
 
   return (
     <div className={className}>
-      <p className="text-xs text-foreground-muted">{label}</p>
+      <p className="text-caption text-muted-foreground">{label}</p>
       <p className={cn("text-lg font-semibold", valueClass)}>{value}</p>
-      {hint && <p className="text-2xs text-foreground-muted">{hint}</p>}
+      {hint && <p className="text-2xs text-muted-foreground">{hint}</p>}
       {trend && (
-        <div className="mt-1 text-xs">
+        <div className="mt-1 text-caption">
           {trend.direction === "up" && (
             <span className="inline-flex items-center gap-0.5 text-success-muted-foreground font-medium">
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export function DetailMetric({
             </span>
           )}
           {trend.direction === "stable" && (
-            <span className="inline-flex items-center gap-0.5 text-foreground-muted">
+            <span className="inline-flex items-center gap-0.5 text-muted-foreground">
               <Minus className="h-3.5 w-3.5" />
               {trend.value}
             </span>
@@ -263,14 +263,14 @@ export function DetailKeyValue({
   if (layout === "stacked") {
     return (
       <div className={className}>
-        <p className="text-xs text-foreground-muted">{label}</p>
-        <p className="text-sm font-medium">{value}</p>
+        <p className="text-caption text-muted-foreground">{label}</p>
+        <p className="text-body font-medium">{value}</p>
       </div>
     );
   }
   return (
-    <div className={cn("flex items-center justify-between gap-3 text-sm", className)}>
-      <span className="text-foreground-muted">{label}</span>
+    <div className={cn("flex items-center justify-between gap-3 text-body", className)}>
+      <span className="text-muted-foreground">{label}</span>
       <span className="font-medium text-right">{value}</span>
     </div>
   );

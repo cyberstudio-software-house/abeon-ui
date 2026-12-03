@@ -38,7 +38,7 @@ function PinnedLink({ item, collapsed, renderLink, resolveIcon }: PinnedLinkProp
   const IconComponent = resolveIcon(item.iconName);
 
   const className = cn(
-    "flex min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+    "flex min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-body font-medium transition-colors",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     item.isActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground",
     collapsed && "justify-center px-0 w-11 h-11"
@@ -50,7 +50,7 @@ function PinnedLink({ item, collapsed, renderLink, resolveIcon }: PinnedLinkProp
       {!collapsed && (
         <span className="min-w-0 flex-1 truncate">
           {item.label}
-          {item.caption && <span className="text-xs font-normal text-foreground-muted"> · {item.caption}</span>}
+          {item.caption && <span className="text-caption font-normal text-muted-foreground"> · {item.caption}</span>}
         </span>
       )}
     </>
@@ -136,7 +136,7 @@ export function SortablePinnedItem({
         className={cn("p-1 cursor-grab active:cursor-grabbing rounded", revealOnHover)}
         aria-label={`${dragHandleLabel}: ${item.label}`}
       >
-        <GripVertical className="h-4 w-4 text-foreground-muted" aria-hidden />
+        <GripVertical className="h-4 w-4 text-muted-foreground" aria-hidden />
       </button>
       <div className="min-w-0 flex-1">
         <PinnedLink item={item} collapsed={false} renderLink={renderLink} resolveIcon={resolveIcon} />
@@ -148,7 +148,7 @@ export function SortablePinnedItem({
         title={unpinLabel}
         aria-label={`${unpinLabel}: ${item.label}`}
       >
-        <PinOff className="h-4 w-4 text-foreground-muted" aria-hidden />
+        <PinOff className="h-4 w-4 text-muted-foreground" aria-hidden />
       </button>
     </div>
   );

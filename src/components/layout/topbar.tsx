@@ -127,7 +127,7 @@ export function Topbar({
       )}
     >
       <button
-        className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={onMenuOpen}
         aria-label="Otwórz menu"
       >
@@ -137,7 +137,7 @@ export function Topbar({
       <Popover open={searchOpen} onOpenChange={setSearchOpen}>
         <PopoverTrigger asChild>
           <button
-            className="hidden md:flex items-center gap-2 h-9 w-80 rounded-md border border-input bg-transparent px-3 text-sm text-muted-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="hidden md:flex items-center gap-2 h-9 w-80 rounded-md border border-input bg-transparent px-3 text-body text-muted-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Search className="h-4 w-4 shrink-0" />
             <span className="flex-1 text-left">Szukaj...</span>
@@ -152,7 +152,7 @@ export function Topbar({
                 placeholder="Szukaj..."
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="flex-1 bg-transparent py-3 px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
+                className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
                 autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Escape") setSearchOpen(false);
@@ -160,7 +160,7 @@ export function Topbar({
               />
             </div>
           </div>
-          <div className="p-3 text-sm text-muted-foreground text-center">
+          <div className="p-3 text-body text-muted-foreground text-center">
             Zacznij pisać, aby wyszukać...
           </div>
         </PopoverContent>
@@ -171,7 +171,7 @@ export function Topbar({
       <Popover>
         <PopoverTrigger asChild>
           <button
-            className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Szukaj"
           >
             <Search className="h-5 w-5" />
@@ -185,12 +185,12 @@ export function Topbar({
                 type="text"
                 placeholder="Szukaj..."
                 onChange={(e) => onSearch?.(e.target.value)}
-                className="flex-1 bg-transparent py-3 px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
+                className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
                 autoFocus
               />
             </div>
           </div>
-          <div className="p-3 text-sm text-muted-foreground text-center">
+          <div className="p-3 text-body text-muted-foreground text-center">
             Zacznij pisać, aby wyszukać...
           </div>
         </PopoverContent>
@@ -200,7 +200,7 @@ export function Topbar({
         <PopoverTrigger asChild>
           <button
             aria-label={currentApp ? `Aplikacja: ${currentApp.name}. Przełącz aplikację.` : "Przełącz aplikację"}
-            className="hidden md:flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="hidden md:flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-body text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Grid3X3 className="h-4 w-4" />
             {currentApp && (
@@ -211,20 +211,20 @@ export function Topbar({
         </PopoverTrigger>
         <PopoverContent align="end" className="w-[640px] p-0" sideOffset={8}>
           <div className="px-4 py-3 border-b border-border">
-            <h4 className="font-semibold text-sm">Aplikacje</h4>
-            <p className="text-xs text-muted-foreground">
+            <h4 className="font-semibold text-body">Aplikacje</h4>
+            <p className="text-caption text-muted-foreground">
               {currentApp ? `Jesteś w: ${currentApp.name}` : "Przełącz na wybraną aplikację"}
             </p>
           </div>
           <div className="p-3 max-h-[480px] overflow-y-auto">
             {apps.length === 0 && (
-              <div className="px-3 py-6 text-center text-sm text-muted-foreground">
+              <div className="px-3 py-6 text-center text-body text-muted-foreground">
                 <p>{appsError ?? "Nie masz dostępu do żadnej innej aplikacji."}</p>
                 {appsError && onAppsRetry && (
                   <button
                     type="button"
                     onClick={onAppsRetry}
-                    className="mt-2 text-sm font-medium text-foreground underline underline-offset-4"
+                    className="mt-2 text-body font-medium text-foreground underline underline-offset-4"
                   >
                     Spróbuj ponownie
                   </button>
@@ -249,14 +249,14 @@ export function Topbar({
                           href={app.url}
                           {...prefetchHandlers(app.url, prefetchOnHover)}
                           className={cn(
-                            "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent group",
+                            "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group",
                             isActive && "bg-primary/10 ring-1 ring-primary/20"
                           )}
                         >
                           <div
                             className={cn(
                               "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                              isActive ? "bg-primary text-primary-foreground" : "bg-muted group-hover:bg-accent"
+                              isActive ? "bg-primary text-primary-foreground" : "bg-muted group-hover:bg-muted-hover"
                             )}
                           >
                             <AppIcon
@@ -264,7 +264,7 @@ export function Topbar({
                             />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-medium leading-tight truncate">{app.name}</p>
+                            <p className="text-body font-medium leading-tight truncate">{app.name}</p>
                             <p className="text-2xs text-muted-foreground leading-tight truncate">
                               {app.description}
                             </p>
@@ -283,7 +283,7 @@ export function Topbar({
       <Popover>
         <PopoverTrigger asChild>
           <button
-            className="relative inline-flex items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative inline-flex items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Powiadomienia"
           >
             <Bell className="h-4 w-4" />
@@ -296,11 +296,11 @@ export function Topbar({
         </PopoverTrigger>
         <PopoverContent align="end" className="w-80 p-0" sideOffset={8}>
           <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-            <h4 className="font-semibold text-sm">Powiadomienia</h4>
+            <h4 className="font-semibold text-body">Powiadomienia</h4>
             {unreadCount > 0 && (
               <button
                 onClick={onNotificationReadAll}
-                className="text-xs text-primary font-medium hover:underline"
+                className="text-label text-primary font-medium hover:underline"
               >
                 Oznacz wszystkie
               </button>
@@ -308,13 +308,13 @@ export function Topbar({
           </div>
           <div className="max-h-[300px] overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-muted-foreground">
+              <div className="px-4 py-6 text-center text-body text-muted-foreground">
                 <p>{notificationsError ?? "Brak powiadomień"}</p>
                 {notificationsError && onNotificationsRetry && (
                   <button
                     type="button"
                     onClick={onNotificationsRetry}
-                    className="mt-2 text-sm font-medium text-foreground underline underline-offset-4"
+                    className="mt-2 text-body font-medium text-foreground underline underline-offset-4"
                   >
                     Spróbuj ponownie
                   </button>
@@ -332,15 +332,15 @@ export function Topbar({
                     onClick={() => onNotificationRead(notification.id)}
                     className={cn(
                       "flex w-full items-start gap-3 px-4 py-3 text-left cursor-pointer border-b border-border last:border-0 transition-colors no-underline text-foreground",
-                      notification.read ? "hover:bg-accent/30" : "hover:bg-accent/50 bg-accent/10"
+                      notification.read ? "hover:bg-muted-hover/30" : "hover:bg-muted-hover/50 bg-muted-hover/10"
                     )}
                   >
                     <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", colorClass)}>
                       <NotifIcon className="h-4 w-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium">{notification.title}</p>
-                      <p className="text-xs text-muted-foreground truncate">{notification.message}</p>
+                      <p className="text-body font-medium">{notification.title}</p>
+                      <p className="text-caption text-muted-foreground truncate">{notification.message}</p>
                       <p className="text-2xs text-muted-foreground mt-1 flex items-center gap-1">
                         <Clock className="h-2.5 w-2.5" />
                         {notification.time}
@@ -355,7 +355,7 @@ export function Topbar({
             <div className="border-t border-border p-2">
               <a
                 href={notificationsPageUrl}
-                className="flex items-center justify-center gap-2 w-full rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
+                className="flex items-center justify-center gap-2 w-full rounded-lg px-3 py-2 text-body font-medium text-primary hover:bg-primary/10 transition-colors"
               >
                 Zobacz wszystkie powiadomienia
                 <ArrowRight className="h-4 w-4" />
@@ -367,8 +367,8 @@ export function Topbar({
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-sm font-medium text-primary-muted-foreground">
+          <button className="flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
               {user.initials}
             </div>
             <ChevronDown className="h-3 w-3 hidden md:block text-foreground" />
@@ -377,8 +377,8 @@ export function Topbar({
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel>
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium">{user.name}</p>
-              <p className="text-xs text-muted-foreground">{user.email}</p>
+              <p className="text-body font-medium">{user.name}</p>
+              <p className="text-caption text-muted-foreground">{user.email}</p>
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />

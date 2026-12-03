@@ -18,7 +18,7 @@ const Demo = ({
   return (
     <div style={{ width: 320 }}>
       <DateTimePicker value={value} onChange={setValue} {...rest} />
-      <p className="mt-2 text-xs text-foreground-muted">
+      <p className="mt-2 text-caption text-muted-foreground">
         Wartość: {value ? value.toISOString() : "—"}
       </p>
     </div>

@@ -58,8 +58,8 @@ function AccentPicker({ value, onChange, inheritLabel, label = "Profil motywu", 
             onClick={() => onChange(option.name)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              "relative flex w-28 flex-col gap-1.5 rounded-lg border p-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
-              checked ? "border-primary bg-primary-muted text-primary-muted-foreground" : "border-border bg-background hover:bg-accent",
+              "relative flex w-28 flex-col gap-1.5 rounded-lg border p-2 text-left text-caption transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+              checked ? "border-primary bg-primary-muted text-primary-muted-foreground" : "border-border bg-background hover:bg-muted-hover",
             )}
           >
             {option.preview ? (
@@ -76,7 +76,7 @@ function AccentPicker({ value, onChange, inheritLabel, label = "Profil motywu", 
                 </span>
               </span>
             ) : (
-              <span aria-hidden className="h-14 w-full rounded-md border border-dashed border-foreground-muted" />
+              <span aria-hidden className="h-14 w-full rounded-md border border-dashed border-muted-foreground" />
             )}
             <span className="flex items-center gap-1 font-medium">
               {checked && <Check className="h-3 w-3 shrink-0" />}

@@ -157,7 +157,7 @@ export function FilterDrawer({
                   />
                   <label
                     htmlFor={field.id}
-                    className="text-sm text-foreground-secondary"
+                    className="text-body text-foreground-secondary"
                   >
                     {field.placeholder}
                   </label>

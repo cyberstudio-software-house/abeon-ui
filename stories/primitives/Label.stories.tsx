@@ -41,7 +41,7 @@ export const RequiredManual: Story = {
         <span aria-hidden="true" className="ml-0.5 text-destructive">*</span>
       </Label>
       <Input id="name" required />
-      <p className="text-xs text-foreground-muted">
+      <p className="text-caption text-muted-foreground">
         Aby wymusić to automatycznie, użyj <code>FormItem</code> z <code>required</code>.
       </p>
     </div>

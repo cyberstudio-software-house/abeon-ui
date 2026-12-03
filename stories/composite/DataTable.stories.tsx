@@ -34,7 +34,7 @@ const columns: DataTableColumn<Project>[] = [
     header: "ID",
     accessorKey: "id",
     width: "120px",
-    cell: (row) => <span className="font-mono text-xs">{row.id}</span>,
+    cell: (row) => <span className="font-mono text-caption">{row.id}</span>,
   },
   {
     id: "name",

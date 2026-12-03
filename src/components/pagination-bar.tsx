@@ -45,7 +45,7 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
       <div
         ref={ref}
         className={cn(
-          "flex items-center justify-between gap-4 py-2 text-sm text-foreground-muted",
+          "flex items-center justify-between gap-4 py-2 text-body text-muted-foreground",
           className,
         )}
         {...props}

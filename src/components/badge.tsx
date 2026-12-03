@@ -8,8 +8,8 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-transparent bg-secondary text-secondary-foreground",
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        default: "border-transparent bg-muted text-foreground",
+        secondary: "border-transparent bg-muted text-foreground",
         destructive: "border-transparent bg-danger-muted text-danger-muted-foreground",
         outline: "text-foreground border-border",
         success: "border-transparent bg-success-muted text-success-muted-foreground",
@@ -17,8 +17,8 @@ const badgeVariants = cva(
         danger: "border-transparent bg-danger-muted text-danger-muted-foreground",
       },
       size: {
-        default: "px-2 py-0.5 text-xs",
-        sm: "px-1.5 py-px text-xs",
+        default: "px-2 py-0.5 text-label",
+        sm: "px-1.5 py-px text-label",
       },
     },
     defaultVariants: {

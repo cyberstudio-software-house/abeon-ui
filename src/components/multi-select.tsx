@@ -78,7 +78,7 @@ const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps>(
             aria-disabled={disabled}
             tabIndex={disabled ? -1 : 0}
             className={cn(
-              "flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 py-1.5 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              "flex min-h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 py-1.5 text-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               disabled && "cursor-not-allowed opacity-50",
               className,
             )}

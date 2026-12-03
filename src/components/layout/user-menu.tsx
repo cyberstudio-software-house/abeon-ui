@@ -67,7 +67,7 @@ export function UserMenu({
       <DropdownMenuTrigger asChild>
         <button
           className={cn(
-            "flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-accent transition-colors",
+            "flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors",
             className,
           )}
           aria-label={user.name}
@@ -79,7 +79,7 @@ export function UserMenu({
               className="h-7 w-7 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-sm font-medium text-primary-muted-foreground">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
               {user.initials}
             </div>
           )}
@@ -89,8 +89,8 @@ export function UserMenu({
       <DropdownMenuContent align={align} className="w-56">
         <DropdownMenuLabel>
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium">{user.name}</p>
-            <p className="text-xs text-muted-foreground">{user.email}</p>
+            <p className="text-body font-medium">{user.name}</p>
+            <p className="text-caption text-muted-foreground">{user.email}</p>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

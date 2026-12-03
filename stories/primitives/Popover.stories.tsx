@@ -22,7 +22,7 @@ export const Default: Story = {
       <PopoverContent>
         <div className="space-y-2">
           <h4 className="font-medium leading-none">Powiadomienia</h4>
-          <p className="text-sm text-foreground-muted">
+          <p className="text-body text-muted-foreground">
             Zarządzaj kanałami i preferencjami otrzymywania powiadomień.
           </p>
         </div>
@@ -44,7 +44,7 @@ export const WithForm: Story = {
         <div className="grid gap-4">
           <div className="space-y-2">
             <h4 className="font-medium leading-none">Wymiary</h4>
-            <p className="text-sm text-foreground-muted">Ustaw szerokość i wysokość obszaru.</p>
+            <p className="text-body text-muted-foreground">Ustaw szerokość i wysokość obszaru.</p>
           </div>
           <div className="grid gap-2">
             <div className="grid grid-cols-3 items-center gap-4">
@@ -73,7 +73,7 @@ export const Alignment: Story = {
             </Button>
           </PopoverTrigger>
           <PopoverContent align={align}>
-            <p className="text-sm">Wyrównanie: <code>{align}</code></p>
+            <p className="text-body">Wyrównanie: <code>{align}</code></p>
           </PopoverContent>
         </Popover>
       ))}

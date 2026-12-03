@@ -24,7 +24,7 @@ const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
         {back != null && <div>{back}</div>}
         <TitleTag className="break-words text-balance font-display text-page-title font-semibold text-foreground">{title}</TitleTag>
         {description != null && (
-          <div className="text-sm text-foreground-muted">{description}</div>
+          <div className="text-body text-muted-foreground">{description}</div>
         )}
       </div>
       {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}

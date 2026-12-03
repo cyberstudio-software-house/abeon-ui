@@ -63,13 +63,13 @@ export const MixedValues: Story = {
         <DataListRow label="Plan">
           <div className="flex items-center gap-2">
             <Badge>Pro</Badge>
-            <span className="text-foreground-muted">do 2026-12-31</span>
+            <span className="text-muted-foreground">do 2026-12-31</span>
           </div>
         </DataListRow>
         <DataListRow label="Wykorzystanie CPU">
           <div className="flex items-center gap-2">
             <span className="font-medium">62%</span>
-            <span className="text-xs text-foreground-muted">2.5 / 4 vCPU</span>
+            <span className="text-caption text-muted-foreground">2.5 / 4 vCPU</span>
           </div>
         </DataListRow>
         <DataListRow label="Akcje">

@@ -41,10 +41,10 @@ function PageScaffold({ children }: { children: React.ReactNode }) {
         className="border-b border-border bg-background px-4 py-3"
         style={{ height: 56 }}
       >
-        <p className="text-sm text-foreground-muted">Topbar (56px)</p>
+        <p className="text-body text-muted-foreground">Topbar (56px)</p>
       </div>
       <div className="p-6">
-        <p className="text-sm text-foreground-muted">
+        <p className="text-body text-muted-foreground">
           Tło aplikacji — panel pojawia się po prawej.
         </p>
       </div>
@@ -198,7 +198,7 @@ export const FullContractor: Story = {
 
               <TabsContent value="payments" className="mt-4">
                 <DetailSection title="Historia płatności">
-                  <p className="text-sm text-foreground-muted">
+                  <p className="text-body text-muted-foreground">
                     Tu może być wykres lub lista płatności.
                   </p>
                 </DetailSection>

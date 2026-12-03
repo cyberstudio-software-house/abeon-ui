@@ -67,7 +67,7 @@ export const Left: Story = {
         <SheetHeader>
           <SheetTitle>Nawigacja</SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-col gap-2 py-4 text-sm">
+        <nav className="flex flex-col gap-2 py-4 text-body">
           <a href="#" className="hover:underline">Dashboard</a>
           <a href="#" className="hover:underline">Projekty</a>
           <a href="#" className="hover:underline">Ustawienia</a>

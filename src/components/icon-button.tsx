@@ -17,13 +17,13 @@ const iconButtonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary-hover border border-border",
+          "bg-muted text-foreground hover:bg-muted-hover border border-border",
         ghost:
-          "text-foreground-muted hover:bg-accent hover:text-foreground",
+          "text-muted-foreground hover:bg-muted-hover hover:text-foreground",
         outline:
-          "border border-border bg-transparent text-foreground-secondary hover:bg-accent",
+          "border border-border bg-transparent text-foreground-secondary hover:bg-muted-hover",
         danger:
-          "text-foreground-muted hover:bg-danger-muted hover:text-danger-muted-foreground focus-visible:text-danger-muted-foreground",
+          "text-muted-foreground hover:bg-danger-muted hover:text-danger-muted-foreground focus-visible:text-danger-muted-foreground",
       },
       size: {
         sm: "h-7 w-7 [&_svg]:size-3.5",

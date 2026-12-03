@@ -58,11 +58,11 @@ export const Default: Story = {
             onApply={() => setApplied(values)}
             onReset={() => setValues({})}
           />
-          <span className="text-sm text-foreground-muted">
+          <span className="text-body text-muted-foreground">
             Otwórz panel i ustaw filtry
           </span>
         </div>
-        <pre className="rounded-md border border-border bg-muted/40 p-3 text-xs">
+        <pre className="rounded-md border border-border bg-muted/40 p-3 text-caption">
           {JSON.stringify(applied, null, 2)}
         </pre>
       </div>

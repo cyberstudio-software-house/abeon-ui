@@ -277,9 +277,9 @@ export function DataTable<T extends { id: string | number }>({
   };
 
   const densityClasses: Record<DataTableDensity, string> = {
-    compact: "h-9 px-3 py-1.5 text-sm",
-    normal: "h-10 text-sm",
-    comfortable: "h-12 text-sm",
+    compact: "h-9 px-3 py-1.5 text-body",
+    normal: "h-10 text-body",
+    comfortable: "h-12 text-body",
   };
 
   const handleSelectAll = (checked: boolean) => {
@@ -318,7 +318,7 @@ export function DataTable<T extends { id: string | number }>({
 
   const getSortIcon = (columnId: string) => {
     if (sortColumn !== columnId) {
-      return <ArrowUpDown className="h-3.5 w-3.5 text-foreground-muted" />;
+      return <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />;
     }
     return sortDirection === "asc" ? (
       <ArrowUp className="h-3.5 w-3.5" />
@@ -341,7 +341,7 @@ export function DataTable<T extends { id: string | number }>({
           <div className="flex items-center gap-2">
             {selectedRows.size > 0 && (
               <>
-                <span className="text-sm text-foreground-muted">
+                <span className="text-body text-muted-foreground">
                   {t.selectedCount(selectedRows.size)}
                 </span>
                 {bulkActions}
@@ -446,7 +446,7 @@ export function DataTable<T extends { id: string | number }>({
                         value={filters[column.id] ?? ""}
                         onChange={(e) => handleFilterChange(column.id, e.target.value)}
                         placeholder={t.filterPlaceholder}
-                        className="h-7 w-full rounded-md border border-input bg-background px-3 text-xs font-normal text-foreground placeholder:text-foreground-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                        className="h-7 w-full rounded-md border border-input bg-background px-3 text-caption font-normal text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                       />
                     ) : null}
                   </TableHead>
@@ -467,7 +467,7 @@ export function DataTable<T extends { id: string | number }>({
                   className="h-32 text-center"
                 >
                   {emptyState || (
-                    <p className="text-foreground-muted">{t.emptyState}</p>
+                    <p className="text-muted-foreground">{t.emptyState}</p>
                   )}
                 </TableCell>
               </TableRow>
@@ -548,7 +548,7 @@ export function DataTable<T extends { id: string | number }>({
 
       {pagination && (
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm text-foreground-muted">
+          <div className="flex items-center gap-2 text-body text-muted-foreground">
             <span>{t.pageSizeLabel}</span>
             <Select
               value={String(pagination.pageSize)}

@@ -114,7 +114,7 @@ export function SetPasswordForm({
             onClick={() => setRevealed((r) => !r)}
             aria-label={revealed ? t.hidePassword : t.showPassword}
             aria-pressed={revealed}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-foreground-muted transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:bg-muted-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -140,7 +140,7 @@ export function SetPasswordForm({
           aria-describedby={passwordError ? passwordErrorId : undefined}
         />
         {passwordError && (
-          <p id={passwordErrorId} className="text-sm text-danger">
+          <p id={passwordErrorId} className="text-body text-danger">
             {passwordError}
           </p>
         )}

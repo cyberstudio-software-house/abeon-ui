@@ -36,7 +36,7 @@ export function AuthLayout({
         <Card className="flex flex-col gap-6 p-6 sm:p-9">
           <div className="flex flex-col gap-2">
             {brand && (
-              <div className="font-mono text-xs uppercase tracking-[0.16em] text-foreground-muted">
+              <div className="font-mono text-caption uppercase tracking-[0.16em] text-muted-foreground">
                 {brand}
               </div>
             )}
@@ -59,7 +59,7 @@ export function AuthLayout({
           {children}
 
           {footer && (
-            <div className="text-sm text-foreground-muted [&_a]:whitespace-nowrap">{footer}</div>
+            <div className="text-body text-muted-foreground [&_a]:whitespace-nowrap">{footer}</div>
           )}
         </Card>
       </main>

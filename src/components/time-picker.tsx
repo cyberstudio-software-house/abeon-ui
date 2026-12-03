@@ -24,7 +24,7 @@ const TimePicker = React.forwardRef<HTMLInputElement, TimePickerProps>(
         onChange={(e) => onChange?.(e.target.value)}
         disabled={disabled}
         className={cn(
-          "flex h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-clear-button]:hidden",
+          "flex h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 py-2 text-body ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-clear-button]:hidden",
           error && "border-destructive focus-visible:ring-destructive",
           className,
         )}

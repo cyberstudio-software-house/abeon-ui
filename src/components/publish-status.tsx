@@ -13,7 +13,7 @@ const DEFAULT_LABELS: Record<PublishState, string> = {
 const DOT: Record<PublishState, string> = {
   published: "bg-success",
   changed: "bg-warning",
-  draft: "border border-foreground-muted",
+  draft: "border border-muted-foreground",
   scheduled: "bg-primary",
 };
 
@@ -30,8 +30,8 @@ const PublishStatus = React.forwardRef<HTMLSpanElement, PublishStatusProps>(
         ref={ref}
         data-status={status}
         className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap text-xs",
-          attention ? "rounded-md bg-warning-muted px-1.5 py-px text-warning-muted-foreground" : "text-foreground-muted",
+          "inline-flex items-center gap-1.5 whitespace-nowrap text-caption",
+          attention ? "rounded-md bg-warning-muted px-1.5 py-px text-warning-muted-foreground" : "text-muted-foreground",
           className,
         )}
         {...props}
@@ -68,8 +68,8 @@ const LocaleStatus = React.forwardRef<HTMLElement, LocaleStatusProps>(
       "inline-flex h-5 min-w-7 items-center justify-center rounded-md border px-1.5 text-2xs font-semibold",
       state === "published" && "border-transparent bg-muted-hover text-foreground",
       (state === "changed" || state === "draft") && "border-transparent bg-warning-muted text-warning-muted-foreground",
-      state === "missing" && "border-dashed border-input text-foreground-muted",
-      href && "transition-colors hover:border-foreground-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      state === "missing" && "border-dashed border-input text-muted-foreground",
+      href && "transition-colors hover:border-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       className,
     );
     const label = `${code}: ${description}`;

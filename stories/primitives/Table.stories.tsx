@@ -43,7 +43,7 @@ export const Default: Story = {
       <TableBody>
         {projects.map((p) => (
           <TableRow key={p.id}>
-            <TableCell className="font-mono text-xs">{p.id}</TableCell>
+            <TableCell className="font-mono text-caption">{p.id}</TableCell>
             <TableCell className="font-medium">{p.name}</TableCell>
             <TableCell>{p.owner}</TableCell>
             <TableCell>
@@ -112,7 +112,7 @@ export const Empty: Story = {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell colSpan={3} className="h-32 text-center text-foreground-muted">
+          <TableCell colSpan={3} className="h-32 text-center text-muted-foreground">
             Brak projektów spełniających kryteria filtrowania.
           </TableCell>
         </TableRow>

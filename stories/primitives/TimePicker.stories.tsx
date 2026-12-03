@@ -18,7 +18,7 @@ const Demo = ({
   return (
     <div style={{ width: 240 }}>
       <TimePicker value={value} onChange={setValue} {...rest} />
-      <p className="mt-2 text-xs text-foreground-muted">Wartość: {value || "—"}</p>
+      <p className="mt-2 text-caption text-muted-foreground">Wartość: {value || "—"}</p>
     </div>
   );
 };

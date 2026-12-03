@@ -40,9 +40,9 @@ function EmptyState({
       {Icon && (
         <Icon className="mb-4 h-8 w-8 text-muted-foreground" />
       )}
-      <TitleTag className="mb-2 text-base font-semibold text-foreground">{title}</TitleTag>
+      <TitleTag className="mb-2 text-lead font-semibold text-foreground">{title}</TitleTag>
       {description && (
-        <p className="mb-6 max-w-sm text-sm text-muted-foreground">{description}</p>
+        <p className="mb-6 max-w-sm text-body text-muted-foreground">{description}</p>
       )}
       {(action || secondaryAction) && (
         <div className="flex gap-3">

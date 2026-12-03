@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof Sidebar>;
 
 const HelperNote = () => (
-  <p className="px-4 pt-3 text-xs text-foreground-muted">
+  <p className="px-4 pt-3 text-caption text-muted-foreground">
     To są surowe prymitywy <code>Sidebar</code>. Dla typowego layoutu modułu Abeon użyj
     <code> AppShell</code> + <code>AppSidebar</code> z <code>Layout/AppShell</code>.
   </p>
@@ -36,7 +36,7 @@ export const Default: Story = {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="px-2 py-2 text-sm font-semibold">Abeon</div>
+          <div className="px-2 py-2 text-body font-semibold">Abeon</div>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -92,10 +92,10 @@ export const Default: Story = {
       <SidebarInset>
         <header className="flex h-12 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <h1 className="text-sm font-semibold">Klienci</h1>
+          <h1 className="text-body font-semibold">Klienci</h1>
         </header>
         <HelperNote />
-        <main className="p-4 text-sm text-foreground-muted">
+        <main className="p-4 text-body text-muted-foreground">
           Treść strony — kliknij ikonę po lewej, aby zwinąć/rozwinąć sidebar.
         </main>
       </SidebarInset>
@@ -108,7 +108,7 @@ export const FloatingVariant: Story = {
     <SidebarProvider>
       <Sidebar variant="floating">
         <SidebarHeader>
-          <div className="px-2 py-2 text-sm font-semibold">Floating</div>
+          <div className="px-2 py-2 text-body font-semibold">Floating</div>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -128,7 +128,7 @@ export const FloatingVariant: Story = {
       <SidebarInset>
         <header className="flex h-12 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <span className="text-sm font-semibold">Wariant: floating</span>
+          <span className="text-body font-semibold">Wariant: floating</span>
         </header>
       </SidebarInset>
     </SidebarProvider>

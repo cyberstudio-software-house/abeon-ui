@@ -29,7 +29,7 @@ function FoldersPane({ activeId, onSelect }: { activeId: string; onSelect: (id: 
   return (
     <ScrollArea className="h-full bg-sidebar text-sidebar-foreground">
       <div className="p-3">
-        <h3 className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-foreground-muted">
+        <h3 className="px-2 py-1 text-label font-semibold uppercase tracking-wide text-muted-foreground">
           Skrzynka
         </h3>
         <ul className="mt-1 space-y-0.5">
@@ -40,7 +40,7 @@ function FoldersPane({ activeId, onSelect }: { activeId: string; onSelect: (id: 
                 <button
                   onClick={() => onSelect(f.id)}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors",
+                    "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-body transition-colors",
                     activeId === f.id
                       ? "bg-primary text-primary-foreground"
                       : "hover:bg-sidebar-accent"
@@ -51,7 +51,7 @@ function FoldersPane({ activeId, onSelect }: { activeId: string; onSelect: (id: 
                     {f.label}
                   </span>
                   {f.count !== undefined && (
-                    <span className="text-xs opacity-70">{f.count}</span>
+                    <span className="text-caption opacity-70">{f.count}</span>
                   )}
                 </button>
               </li>
@@ -78,16 +78,16 @@ function ThreadListPane({
             <button
               onClick={() => onSelect(th.id)}
               className={cn(
-                "block w-full px-4 py-3 text-left transition-colors hover:bg-accent/50",
-                activeId === th.id && "bg-accent"
+                "block w-full px-4 py-3 text-left transition-colors hover:bg-muted-hover/50",
+                activeId === th.id && "bg-muted-hover"
               )}
             >
               <div className="flex items-center justify-between">
                 <span className="font-medium">{th.from}</span>
-                <span className="text-xs text-foreground-muted">{th.time}</span>
+                <span className="text-caption text-muted-foreground">{th.time}</span>
               </div>
-              <p className="mt-1 truncate text-sm">{th.subject}</p>
-              <p className="mt-1 truncate text-xs text-foreground-muted">{th.preview}</p>
+              <p className="mt-1 truncate text-body">{th.subject}</p>
+              <p className="mt-1 truncate text-caption text-muted-foreground">{th.preview}</p>
             </button>
           </li>
         ))}
@@ -100,7 +100,7 @@ function PreviewPane({ threadId }: { threadId: string | null }) {
   const thread = threads.find((t) => t.id === threadId);
   if (!thread) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-foreground-muted">
+      <div className="flex h-full items-center justify-center text-body text-muted-foreground">
         Wybierz wiadomość, aby ją podejrzeć.
       </div>
     );
@@ -109,7 +109,7 @@ function PreviewPane({ threadId }: { threadId: string | null }) {
     <ScrollArea className="h-full bg-background">
       <div className="p-6">
         <h2 className="text-xl font-semibold">{thread.subject}</h2>
-        <div className="mt-2 text-sm text-foreground-muted">
+        <div className="mt-2 text-body text-muted-foreground">
           Od: <span className="text-foreground">{thread.from}</span> · {thread.time}
         </div>
         <div className="mt-6 leading-relaxed">

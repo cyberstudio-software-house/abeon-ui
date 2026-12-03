@@ -58,10 +58,19 @@ export const TextVariants: Story = {
   render: () => (
     <Page>
       <Section title="Variants">
-        <Text variant="body">Body — default paragraph copy at 14px / 20px line height.</Text>
-        <Text variant="body-sm">Body-sm — smaller paragraph copy at 13px / 18px.</Text>
+        <Text variant="body">Body — lead paragraph copy at 15px / 22px (text-lead).</Text>
+        <Text variant="body-sm">Body-sm — default paragraph copy at 14px / 20px (text-body).</Text>
         <Text variant="caption">Caption — 13px helper text and metadata.</Text>
         <Text variant="label">Label — uppercase form labels and section markers</Text>
+      </Section>
+      <Section title="Semantic scale (text-xs, text-sm and text-base are Tailwind defaults since 2.0)">
+        <p className="text-editor-title">text-editor-title — 28 / 36</p>
+        <p className="text-page-title">text-page-title — 24 / 32</p>
+        <p className="text-title">text-title — 17 / 24, 600</p>
+        <p className="text-lead">text-lead — 15 / 22</p>
+        <p className="text-body">text-body — 14 / 20</p>
+        <p className="text-label">text-label — 13 / 18, 500</p>
+        <p className="text-caption">text-caption — 13 / 18</p>
       </Section>
       <Section title="Tones">
         <Text tone="default">Default foreground</Text>

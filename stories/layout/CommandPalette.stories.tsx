@@ -65,7 +65,7 @@ export const Default: Story = {
 
     return (
       <div className="space-y-4 text-foreground">
-        <p className="text-sm">
+        <p className="text-body">
           Press <kbd className="rounded border bg-muted px-1.5 py-0.5">Cmd</kbd>{" "}
           + <kbd className="rounded border bg-muted px-1.5 py-0.5">K</kbd> or
           click the button.
