@@ -69,28 +69,30 @@ export interface AIGenerateDialogLabels {
   generatingPhase3?: string;
   generatingPhase4?: string;
   overwriteWarning?: string;
+  removeSection?: string;
 }
 
 const defaultDialogLabels: Required<AIGenerateDialogLabels> = {
-  titlePrompt: "Generate content with AI",
-  titleOutline: "Article outline",
-  titleGenerating: "Generating article…",
-  promptLabel: "What should the article be about?",
-  promptPlaceholder: "E.g. Trends in e-commerce in 2026…",
-  toneLabel: "Tone",
-  lengthLabel: "Length",
-  languageLabel: "Language",
-  cancel: "Cancel",
-  back: "Back",
-  proposeOutline: "Propose outline",
-  proposingOutline: "Generating outline…",
-  generate: (n) => `Generate article (${n} sections)`,
-  outlineHelp: "Review the outline. Remove sections you don't want, then generate the full article.",
-  generatingPhase1: "Analyzing outline and prompt…",
-  generatingPhase2: "Generating section content…",
-  generatingPhase3: "Optimizing style and consistency…",
-  generatingPhase4: "Finalizing article…",
-  overwriteWarning: "Existing content will be replaced with AI-generated content.",
+  titlePrompt: "Wygeneruj treść z AI",
+  titleOutline: "Plan artykułu",
+  titleGenerating: "Generuję artykuł…",
+  promptLabel: "O czym ma być artykuł?",
+  promptPlaceholder: "Np. trendy w e-commerce w 2026 roku…",
+  toneLabel: "Ton",
+  lengthLabel: "Długość",
+  languageLabel: "Język",
+  cancel: "Anuluj",
+  back: "Wstecz",
+  proposeOutline: "Zaproponuj plan",
+  proposingOutline: "Generuję plan…",
+  generate: (n) => `Wygeneruj artykuł (sekcje: ${n})`,
+  outlineHelp: "Przejrzyj plan. Usuń zbędne sekcje, a potem wygeneruj cały artykuł.",
+  generatingPhase1: "Analizuję plan i polecenie…",
+  generatingPhase2: "Generuję treść sekcji…",
+  generatingPhase3: "Ujednolicam styl…",
+  generatingPhase4: "Kończę artykuł…",
+  overwriteWarning: "Obecna treść zostanie zastąpiona treścią wygenerowaną przez AI.",
+  removeSection: "Usuń sekcję",
 };
 
 export interface AIGenerateDialogProps<
@@ -345,7 +347,7 @@ export function AIGenerateDialog<
                     <button
                       onClick={() => handleRemoveOutlineItem(item.id)}
                       className="text-muted-foreground hover:text-danger text-caption opacity-0 group-hover:opacity-100 transition-opacity"
-                      aria-label="Remove section"
+                      aria-label={t.removeSection}
                     >
                       ✕
                     </button>
@@ -432,10 +434,12 @@ export interface AITextAction {
 
 export interface AITextToolbarLabels {
   processing?: string;
+  back?: string;
 }
 
 const defaultToolbarLabels: Required<AITextToolbarLabels> = {
-  processing: "AI is processing…",
+  processing: "AI przetwarza…",
+  back: "Wstecz",
 };
 
 export interface AITextToolbarProps {
@@ -485,7 +489,7 @@ export function AITextToolbar({
           <button
             onClick={() => setOpenSubmenu(null)}
             className="p-1.5 rounded-lg hover:bg-muted-hover text-caption"
-            aria-label="Back"
+            aria-label={t.back}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>

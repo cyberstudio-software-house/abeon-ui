@@ -23,11 +23,11 @@ export interface ChatPanelLabels {
 }
 
 const defaultLabels: Required<ChatPanelLabels> = {
-  title: "AI Assistant",
-  subtitle: "How can I help?",
-  generating: "Generating…",
-  inputPlaceholder: "Type a message…",
-  sendButton: "Send",
+  title: "Asystent AI",
+  subtitle: "W czym mogę pomóc?",
+  generating: "Generuję…",
+  inputPlaceholder: "Napisz wiadomość…",
+  sendButton: "Wyślij",
 };
 
 export interface ChatPanelProps {

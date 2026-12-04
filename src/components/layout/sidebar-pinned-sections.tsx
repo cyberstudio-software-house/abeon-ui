@@ -126,7 +126,7 @@ const defaultLabels: Required<SidebarPinnedSectionsLabels> = {
   emptySectionHint: "Przeciągnij tu przypięty element",
   emptyHint: "Przypnij stronę z menu ⋯",
   dragInstructions:
-    "To pick up a pin, press space or enter. Use the arrow keys to move it, including into another section. Press space or enter again to drop it, or escape to cancel.",
+    "Aby podnieść pinezkę, naciśnij spację lub Enter. Strzałkami przesuwasz ją, także do innej sekcji. Spacja lub Enter upuszcza, Escape anuluje.",
 };
 
 export interface SidebarPinnedSectionsProps {
