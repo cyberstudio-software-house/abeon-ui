@@ -171,6 +171,7 @@ export function SidebarPinnedSections({
   const byId = React.useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
   const stored = React.useMemo(() => layoutOf(sections, items), [sections, items]);
   const [dragLayout, setDragLayout] = React.useState<PinnedLayout | null>(null);
+  const [adding, setAdding] = React.useState(false);
   const layout = dragLayout ?? stored;
 
   const sensors = useSensors(
@@ -235,6 +236,7 @@ export function SidebarPinnedSections({
             ids={layout[section.id] ?? []}
             byId={byId}
             removable={index > 0}
+            onStartAdd={index === 0 && onAddSection ? () => setAdding(true) : undefined}
             labels={t}
             onUnpin={onUnpin}
             onRenameSection={onRenameSection}
@@ -244,7 +246,9 @@ export function SidebarPinnedSections({
           />
         ))}
       </DndContext>
-      {onAddSection && <AddSection labels={t} onAdd={onAddSection} />}
+      {onAddSection && adding && (
+        <AddSection labels={t} onAdd={onAddSection} onClose={() => setAdding(false)} />
+      )}
     </div>
   );
 }
@@ -254,6 +258,7 @@ interface PinnedSectionBlockProps {
   ids: string[];
   byId: Map<string, PinnedItem>;
   removable: boolean;
+  onStartAdd?: () => void;
   labels: Required<SidebarPinnedSectionsLabels>;
   onUnpin: (itemId: string) => void;
   onRenameSection?: (sectionId: string, label: string) => void;
@@ -267,6 +272,7 @@ function PinnedSectionBlock({
   ids,
   byId,
   removable,
+  onStartAdd,
   labels: t,
   onUnpin,
   onRenameSection,
@@ -299,6 +305,17 @@ function PinnedSectionBlock({
               <span className="truncate">{section.label}</span>
             </h2>
             <div className="flex-1" />
+            {onStartAdd && (
+              <button
+                type="button"
+                onClick={onStartAdd}
+                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                title={t.addSection}
+                aria-label={t.addSection}
+              >
+                <Plus className="h-3 w-3 text-sidebar-muted" aria-hidden />
+              </button>
+            )}
             {onRenameSection && (
               <button
                 type="button"
@@ -406,36 +423,29 @@ function InlineName({ initial, label, placeholder, saveLabel, cancelLabel, onSav
   );
 }
 
-function AddSection({ labels: t, onAdd }: { labels: Required<SidebarPinnedSectionsLabels>; onAdd: (label: string) => void }) {
-  const [adding, setAdding] = React.useState(false);
-
-  if (adding) {
-    return (
-      <div className="px-2 py-1">
-        <InlineName
-          initial=""
-          label={t.addSection}
-          placeholder={t.newSectionPlaceholder}
-          saveLabel={t.save}
-          cancelLabel={t.cancel}
-          onSave={(label) => {
-            onAdd(label);
-            setAdding(false);
-          }}
-          onCancel={() => setAdding(false)}
-        />
-      </div>
-    );
-  }
-
+function AddSection({
+  labels: t,
+  onAdd,
+  onClose,
+}: {
+  labels: Required<SidebarPinnedSectionsLabels>;
+  onAdd: (label: string) => void;
+  onClose: () => void;
+}) {
   return (
-    <button
-      type="button"
-      onClick={() => setAdding(true)}
-      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-body text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
-    >
-      <Plus className="h-4 w-4" aria-hidden />
-      {t.addSection}
-    </button>
+    <div className="px-2 py-1">
+      <InlineName
+        initial=""
+        label={t.addSection}
+        placeholder={t.newSectionPlaceholder}
+        saveLabel={t.save}
+        cancelLabel={t.cancel}
+        onSave={(label) => {
+          onAdd(label);
+          onClose();
+        }}
+        onCancel={onClose}
+      />
+    </div>
   );
 }

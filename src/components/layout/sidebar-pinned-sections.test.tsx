@@ -129,6 +129,14 @@ describe("SidebarPinnedSections", () => {
     expect(onAddSection).toHaveBeenCalledWith("Operacje");
   });
 
+  it("offers adding a section from the first section header, not as a row of its own", () => {
+    renderSections({ labels: { addSection: "Dodaj sekcję" } });
+
+    const first = screen.getByRole("region", { name: "Przypięte" });
+    expect(within(first).getByRole("button", { name: "Dodaj sekcję" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Dodaj sekcję" })).toHaveLength(1);
+  });
+
   it("renames a section in place", () => {
     const { onRenameSection } = renderSections({ labels: { renameSection: "Zmień nazwę" } });
 

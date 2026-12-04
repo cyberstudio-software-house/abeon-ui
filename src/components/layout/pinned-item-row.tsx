@@ -38,7 +38,7 @@ function PinnedLink({ item, collapsed, renderLink, resolveIcon }: PinnedLinkProp
   const IconComponent = resolveIcon(item.iconName);
 
   const className = cn(
-    "flex min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-body font-medium transition-colors",
+    "flex h-9 min-w-0 items-center gap-3 rounded-lg px-3 text-body font-medium transition-colors [@media(pointer:coarse)]:h-11",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     item.isActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground",
     collapsed && "justify-center px-0 w-11 h-11"
@@ -129,6 +129,9 @@ export function SortablePinnedItem({
       className={cn("group flex items-center", isDragging && "opacity-50")}
       data-pin-id={item.id}
     >
+      <div className="min-w-0 flex-1">
+        <PinnedLink item={item} collapsed={false} renderLink={renderLink} resolveIcon={resolveIcon} />
+      </div>
       <button
         type="button"
         {...listeners}
@@ -138,9 +141,6 @@ export function SortablePinnedItem({
       >
         <GripVertical className="h-4 w-4 text-muted-foreground" aria-hidden />
       </button>
-      <div className="min-w-0 flex-1">
-        <PinnedLink item={item} collapsed={false} renderLink={renderLink} resolveIcon={resolveIcon} />
-      </div>
       <button
         type="button"
         onClick={onUnpin}
