@@ -110,6 +110,7 @@ export interface SidebarPinnedSectionsLabels {
   addSection?: string;
   newSectionPlaceholder?: string;
   emptySectionHint?: string;
+  emptyHint?: string;
   dragInstructions?: string;
 }
 
@@ -123,6 +124,7 @@ const defaultLabels: Required<SidebarPinnedSectionsLabels> = {
   addSection: "Dodaj sekcję",
   newSectionPlaceholder: "Nazwa sekcji",
   emptySectionHint: "Przeciągnij tu przypięty element",
+  emptyHint: "Przypnij stronę z menu ⋯",
   dragInstructions:
     "To pick up a pin, press space or enter. Use the arrow keys to move it, including into another section. Press space or enter again to drop it, or escape to cancel.",
 };
@@ -148,7 +150,8 @@ export interface SidebarPinnedSectionsProps {
  * The pinned part of the sidebar: named sections, pins that can be dragged within and
  * between them, and a way to add a section. An empty section stays on screen with a drop
  * hint — in the MVP every new section was invisible, because empty sections were hidden
- * and no pin could ever be moved into one.
+ * and no pin could ever be moved into one. With no pins and only the default section, a
+ * single muted hint takes its place, so the block costs one line at the top of the sidebar.
  */
 export function SidebarPinnedSections({
   sections,
@@ -189,6 +192,12 @@ export function SidebarPinnedSections({
           ) : null;
         })}
       </div>
+    );
+  }
+
+  if (items.length === 0 && sections.length <= 1) {
+    return (
+      <p className={cn("mb-2 px-3 py-1.5 text-label text-sidebar-muted", className)}>{t.emptyHint}</p>
     );
   }
 

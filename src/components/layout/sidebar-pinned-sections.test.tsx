@@ -91,6 +91,18 @@ describe("SidebarPinnedSections", () => {
     expect(within(empty).getByText("Przeciągnij tu pinezkę")).toBeInTheDocument();
   });
 
+  it("shows one hint line instead of the section when nothing is pinned yet", () => {
+    renderSections({
+      sections: [{ id: "default", label: "Przypięte", order: 0 }],
+      items: [],
+      labels: { emptyHint: "Przypnij stronę", addSection: "Dodaj sekcję" },
+    });
+
+    expect(screen.getByText("Przypnij stronę")).toBeInTheDocument();
+    expect(screen.queryByRole("region")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Dodaj sekcję" })).toBeNull();
+  });
+
   it("names the application of a pin that belongs to another one", () => {
     renderSections();
     expect(screen.getByRole("link", { name: "Kontakty · CRM" })).toHaveAttribute("href", "/crm/contacts");
