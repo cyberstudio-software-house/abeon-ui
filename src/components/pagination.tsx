@@ -7,7 +7,7 @@ import { ButtonProps, buttonVariants } from "./button";
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
     role="navigation"
-    aria-label="pagination"
+    aria-label="Stronicowanie"
     className={cn("mx-auto flex w-full justify-center", className)}
     {...props}
   />
@@ -46,18 +46,20 @@ const PaginationLink = ({ className, isActive, size = "icon", ...props }: Pagina
 );
 PaginationLink.displayName = "PaginationLink";
 
-const PaginationPrevious = ({ className, ...props }: React.ComponentProps<typeof PaginationLink>) => (
+type PaginationStepProps = React.ComponentProps<typeof PaginationLink> & { label?: string };
+
+const PaginationPrevious = ({ className, label = "Poprzednia", ...props }: PaginationStepProps) => (
   <PaginationLink aria-label="Poprzednia strona" size="default" className={cn("gap-1 pl-2.5", className)} {...props}>
-    <ChevronLeft className="h-4 w-4" />
-    <span>Previous</span>
+    <ChevronLeft className="h-4 w-4" aria-hidden />
+    <span>{label}</span>
   </PaginationLink>
 );
 PaginationPrevious.displayName = "PaginationPrevious";
 
-const PaginationNext = ({ className, ...props }: React.ComponentProps<typeof PaginationLink>) => (
+const PaginationNext = ({ className, label = "Następna", ...props }: PaginationStepProps) => (
   <PaginationLink aria-label="Następna strona" size="default" className={cn("gap-1 pr-2.5", className)} {...props}>
-    <span>Next</span>
-    <ChevronRight className="h-4 w-4" />
+    <span>{label}</span>
+    <ChevronRight className="h-4 w-4" aria-hidden />
   </PaginationLink>
 );
 PaginationNext.displayName = "PaginationNext";
@@ -65,7 +67,7 @@ PaginationNext.displayName = "PaginationNext";
 const PaginationEllipsis = ({ className, ...props }: React.ComponentProps<"span">) => (
   <span aria-hidden className={cn("flex h-9 w-9 items-center justify-center", className)} {...props}>
     <MoreHorizontal className="h-4 w-4" />
-    <span className="sr-only">More pages</span>
+    <span className="sr-only">Więcej stron</span>
   </span>
 );
 PaginationEllipsis.displayName = "PaginationEllipsis";

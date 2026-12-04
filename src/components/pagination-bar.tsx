@@ -29,9 +29,9 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
       onPageChange,
       onPageSizeChange,
       pageSizeOptions = defaultPageSizeOptions,
-      pageSizeLabel = "Rows per page",
-      totalLabel = (n) => `of ${n}`,
-      pageOfPagesLabel = (p, tp) => `Page ${p} of ${tp}`,
+      pageSizeLabel = "Pokaż:",
+      totalLabel = (n) => `z ${n}`,
+      pageOfPagesLabel = (p, tp) => `Strona ${p} z ${tp}`,
       className,
       ...props
     },
