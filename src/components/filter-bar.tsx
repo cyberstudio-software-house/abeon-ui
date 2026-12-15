@@ -2,12 +2,15 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { SearchInput } from "./input";
 
+const countFormat = new Intl.NumberFormat("pl-PL");
+
 export function resultsLabel(count: number): string {
   const tens = count % 100;
   const units = count % 10;
+  const shown = countFormat.format(count);
   if (count === 1) return "1 wynik";
-  if (units >= 2 && units <= 4 && (tens < 12 || tens > 14)) return `${count} wyniki`;
-  return `${count} wyników`;
+  if (units >= 2 && units <= 4 && (tens < 12 || tens > 14)) return `${shown} wyniki`;
+  return `${shown} wyników`;
 }
 
 export interface FilterBarProps {

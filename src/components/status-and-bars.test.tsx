@@ -32,6 +32,7 @@ describe("LocaleStatus", () => {
 describe("resultsLabel", () => {
   it("uses Polish plural forms", () => {
     expect([1, 2, 5, 12, 22, 25, 104].map(resultsLabel)).toEqual(["1 wynik", "2 wyniki", "5 wyników", "12 wyników", "22 wyniki", "25 wyników", "104 wyniki"]);
+    expect([1014, 10_140].map((n) => resultsLabel(n).replace(/\s/g, " "))).toEqual(["1014 wyników", "10 140 wyników"]);
   });
 });
 
