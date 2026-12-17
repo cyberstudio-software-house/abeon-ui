@@ -28,6 +28,12 @@ jobs:
       - name: Tests (Vitest)
         run: npm test
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Story tests and accessibility (Storybook + Vitest)
+        run: npm run test:storybook
+
       - name: Typecheck
         run: npm run typecheck
 
