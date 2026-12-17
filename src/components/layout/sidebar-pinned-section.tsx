@@ -22,6 +22,9 @@ import { getIconByName } from "../icon-picker";
 import {
   CollapsedPinnedItem,
   SortablePinnedItem,
+  defaultMoveLabels,
+  pinAnnouncements,
+  sectionButton,
   type PinnedItem,
   type RenderPinnedLink,
   type ResolvePinnedIcon,
@@ -42,6 +45,9 @@ export interface SidebarPinnedSectionLabels {
   saveLabel?: string;
   cancelLabel?: string;
   dragHandle?: string;
+  moveMenu?: string;
+  moveUp?: string;
+  moveDown?: string;
 }
 
 const defaultLabels: Required<SidebarPinnedSectionLabels> = {
@@ -51,6 +57,9 @@ const defaultLabels: Required<SidebarPinnedSectionLabels> = {
   saveLabel: "Zapisz",
   cancelLabel: "Anuluj",
   dragHandle: "Przeciągnij, aby zmienić kolejność",
+  moveMenu: defaultMoveLabels.menu,
+  moveUp: defaultMoveLabels.moveUp,
+  moveDown: defaultMoveLabels.moveDown,
 };
 
 export interface SidebarPinnedSectionProps {
@@ -103,18 +112,21 @@ export function SidebarPinnedSection({
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
+  const reorder = (oldIndex: number, newIndex: number) => {
+    onReorder(arrayMove(items, oldIndex, newIndex).map((item, index) => ({ ...item, order: index })));
+  };
+
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (over && active.id !== over.id) {
-      const oldIndex = items.findIndex((i) => i.id === active.id);
-      const newIndex = items.findIndex((i) => i.id === over.id);
-      const next = arrayMove(items, oldIndex, newIndex).map((item, index) => ({
-        ...item,
-        order: index,
-      }));
-      onReorder(next);
+      reorder(
+        items.findIndex((i) => i.id === active.id),
+        items.findIndex((i) => i.id === over.id)
+      );
     }
   };
+
+  const nameOf = (id: string) => items.find((item) => item.id === id)?.label ?? id;
 
   const handleSaveLabel = () => {
     if (editLabel.trim() === "") {
@@ -145,13 +157,13 @@ export function SidebarPinnedSection({
 
   return (
     <div className={cn("mb-2", className)}>
-      <div className="group flex items-center gap-1 px-2 py-1.5">
+      <div className="group flex items-center gap-1 px-2 py-1">
         {isEditing ? (
           <div className="flex items-center gap-1 flex-1">
             <Input
               value={editLabel}
               onChange={(e) => setEditLabel(e.target.value)}
-              className="h-6 text-caption px-2"
+              className="h-7 text-caption px-2"
               aria-label={t.editSectionTitle}
               autoFocus
               onKeyDown={(e) => {
@@ -159,10 +171,10 @@ export function SidebarPinnedSection({
                 if (e.key === "Escape") handleCancelEdit();
               }}
             />
-            <button type="button" onClick={handleSaveLabel} className="p-0.5 hover:bg-sidebar-accent rounded" aria-label={t.saveLabel}>
+            <button type="button" onClick={handleSaveLabel} className={sectionButton} aria-label={t.saveLabel}>
               <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
             </button>
-            <button type="button" onClick={handleCancelEdit} className="p-0.5 hover:bg-sidebar-accent rounded" aria-label={t.cancelLabel}>
+            <button type="button" onClick={handleCancelEdit} className={sectionButton} aria-label={t.cancelLabel}>
               <X className="h-3.5 w-3.5 text-sidebar-muted" aria-hidden />
             </button>
           </div>
@@ -177,7 +189,7 @@ export function SidebarPinnedSection({
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                className={cn(sectionButton, revealOnHover)}
                 title={t.editSectionTitle}
                 aria-label={`${t.editSectionTitle}: ${section.label}`}
               >
@@ -188,7 +200,7 @@ export function SidebarPinnedSection({
               <button
                 type="button"
                 onClick={onRemoveSection}
-                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                className={cn(sectionButton, revealOnHover)}
                 title={t.removeSectionTitle}
                 aria-label={`${t.removeSectionTitle}: ${section.label}`}
               >
@@ -199,10 +211,15 @@ export function SidebarPinnedSection({
         )}
       </div>
 
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+        accessibility={{ announcements: pinAnnouncements(nameOf) }}
+      >
         <SortableContext items={items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
           <div className="space-y-0.5">
-            {items.map((item) => (
+            {items.map((item, index) => (
               <SortablePinnedItem
                 key={item.id}
                 item={item}
@@ -211,6 +228,11 @@ export function SidebarPinnedSection({
                 resolveIcon={resolveIcon}
                 unpinLabel={t.unpinTitle}
                 dragHandleLabel={t.dragHandle}
+                move={{
+                  labels: { ...defaultMoveLabels, menu: t.moveMenu, moveUp: t.moveUp, moveDown: t.moveDown },
+                  onMoveUp: index > 0 ? () => reorder(index, index - 1) : undefined,
+                  onMoveDown: index < items.length - 1 ? () => reorder(index, index + 1) : undefined,
+                }}
               />
             ))}
           </div>

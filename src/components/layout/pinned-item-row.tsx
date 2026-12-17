@@ -1,10 +1,20 @@
 import * as React from "react";
-import { PinOff, GripVertical } from "lucide-react";
+import { PinOff, GripVertical, MoreHorizontal, ArrowUp, ArrowDown, FolderInput } from "lucide-react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import type { Announcements } from "@dnd-kit/core";
 import { cn } from "../../lib/utils";
 import { revealOnHover } from "../../lib/reveal-on-hover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "../dropdown-menu";
 
 export interface PinnedItem {
   id: string;
@@ -38,7 +48,7 @@ function PinnedLink({ item, collapsed, renderLink, resolveIcon }: PinnedLinkProp
   const IconComponent = resolveIcon(item.iconName);
 
   const className = cn(
-    "flex h-9 min-w-0 items-center gap-3 rounded-lg px-3 text-body font-medium transition-colors [@media(pointer:coarse)]:h-11",
+    "flex h-9 min-w-0 items-center gap-3 rounded-lg px-3 text-body font-medium transition-colors [@media(pointer:coarse)]:h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     item.isActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground",
     collapsed && "justify-center px-0 w-11 h-11"
@@ -46,7 +56,8 @@ function PinnedLink({ item, collapsed, renderLink, resolveIcon }: PinnedLinkProp
 
   const children = (
     <>
-      {IconComponent && <IconComponent className="shrink-0 h-[22px] w-[22px]" />}
+      {IconComponent && <IconComponent className="shrink-0 h-[22px] w-[22px]" aria-hidden />}
+      {collapsed && <span className="sr-only">{item.caption ? `${item.label} · ${item.caption}` : item.label}</span>}
       {!collapsed && (
         <span className="min-w-0 flex-1 truncate">
           {item.label}
@@ -95,6 +106,23 @@ export function CollapsedPinnedItem({ item, renderLink, resolveIcon }: Collapsed
   );
 }
 
+export interface PinnedMoveLabels {
+  menu: string;
+  moveUp: string;
+  moveDown: string;
+  moveToSection: string;
+}
+
+/** Keyboard- and pointer-free alternative to dragging a pin (WCAG 2.5.7). */
+export interface PinnedMoveActions {
+  labels: PinnedMoveLabels;
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+  /** Sections other than the pin's own. */
+  sections?: { id: string; label: string }[];
+  onMoveToSection?: (sectionId: string) => void;
+}
+
 export interface SortablePinnedItemProps {
   item: PinnedItem;
   onUnpin: () => void;
@@ -102,7 +130,11 @@ export interface SortablePinnedItemProps {
   resolveIcon: ResolvePinnedIcon;
   unpinLabel: string;
   dragHandleLabel: string;
+  move?: PinnedMoveActions;
 }
+
+const rowButton =
+  "rounded p-1 hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring";
 
 export function SortablePinnedItem({
   item,
@@ -111,6 +143,7 @@ export function SortablePinnedItem({
   resolveIcon,
   unpinLabel,
   dragHandleLabel,
+  move,
 }: SortablePinnedItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: item.id,
@@ -136,15 +169,16 @@ export function SortablePinnedItem({
         type="button"
         {...listeners}
         {...attributes}
-        className={cn("p-1 cursor-grab active:cursor-grabbing rounded", revealOnHover)}
+        className={cn(rowButton, "cursor-grab active:cursor-grabbing", revealOnHover)}
         aria-label={`${dragHandleLabel}: ${item.label}`}
       >
         <GripVertical className="h-4 w-4 text-muted-foreground" aria-hidden />
       </button>
+      {move && <MoveMenu item={item} move={move} />}
       <button
         type="button"
         onClick={onUnpin}
-        className={cn("p-1 rounded hover:bg-sidebar-accent", revealOnHover)}
+        className={cn(rowButton, revealOnHover)}
         title={unpinLabel}
         aria-label={`${unpinLabel}: ${item.label}`}
       >
@@ -152,4 +186,69 @@ export function SortablePinnedItem({
       </button>
     </div>
   );
+}
+
+function MoveMenu({ item, move }: { item: PinnedItem; move: PinnedMoveActions }) {
+  const { labels: t, onMoveUp, onMoveDown, sections = [], onMoveToSection } = move;
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button type="button" className={cn(rowButton, revealOnHover)} aria-label={`${t.menu}: ${item.label}`}>
+          <MoreHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuItem disabled={!onMoveUp} onSelect={onMoveUp}>
+          <ArrowUp className="mr-2 h-4 w-4" aria-hidden />
+          {t.moveUp}
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={!onMoveDown} onSelect={onMoveDown}>
+          <ArrowDown className="mr-2 h-4 w-4" aria-hidden />
+          {t.moveDown}
+        </DropdownMenuItem>
+        {onMoveToSection && sections.length > 0 && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              <FolderInput className="mr-2 h-4 w-4" aria-hidden />
+              {t.moveToSection}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              {sections.map((section) => (
+                <DropdownMenuItem key={section.id} onSelect={() => onMoveToSection(section.id)}>
+                  {section.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export const defaultMoveLabels: PinnedMoveLabels = {
+  menu: "Przenieś",
+  moveUp: "Przenieś wyżej",
+  moveDown: "Przenieś niżej",
+  moveToSection: "Przenieś do sekcji",
+};
+
+export const sectionButton =
+  "inline-flex size-6 shrink-0 items-center justify-center rounded hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:opacity-40";
+
+/** Polish screen-reader announcements for dragging pins; `nameOf` turns a draggable or drop-area id into its name. */
+export function pinAnnouncements(nameOf: (id: string) => string): Announcements {
+  return {
+    onDragStart: ({ active }) => `Podniesiono: ${nameOf(String(active.id))}.`,
+    onDragOver: ({ active, over }) =>
+      over
+        ? `${nameOf(String(active.id))} nad: ${nameOf(String(over.id))}.`
+        : `${nameOf(String(active.id))} poza listą.`,
+    onDragEnd: ({ active, over }) =>
+      over
+        ? `Upuszczono ${nameOf(String(active.id))} na miejscu: ${nameOf(String(over.id))}.`
+        : `Upuszczono ${nameOf(String(active.id))}.`,
+    onDragCancel: ({ active }) => `Anulowano przenoszenie: ${nameOf(String(active.id))}.`,
+  };
 }

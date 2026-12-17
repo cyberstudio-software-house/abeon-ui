@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import React from "react";
 
 import { TooltipProvider } from "../tooltip";
-import type { PinnedItem } from "./pinned-item-row";
+import { pinAnnouncements, type PinnedItem } from "./pinned-item-row";
 import {
   SidebarPinnedSections,
   arrangementOf,
@@ -170,5 +170,72 @@ describe("SidebarPinnedSections", () => {
     expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(screen.queryAllByRole("button")).toHaveLength(0);
     expect(document.querySelectorAll("[tabindex]")).toHaveLength(0);
+  });
+
+  function openMoveMenu(label: string) {
+    fireEvent.keyDown(screen.getByRole("button", { name: `Przenieś: ${label}` }), { key: "Enter" });
+  }
+
+  it("moves a pin down and up from its menu, without dragging", () => {
+    const { onArrange } = renderSections();
+
+    openMoveMenu("Home");
+    expect(screen.getByRole("menuitem", { name: "Przenieś wyżej" })).toHaveAttribute("data-disabled");
+    fireEvent.click(screen.getByRole("menuitem", { name: "Przenieś niżej" }));
+
+    expect(onArrange).toHaveBeenLastCalledWith([
+      { id: "boilerplate.settings", sectionId: "default", order: 0 },
+      { id: "boilerplate.home", sectionId: "default", order: 1 },
+      { id: "crm.contacts", sectionId: "sales", order: 0 },
+    ]);
+
+    openMoveMenu("Settings");
+    fireEvent.click(screen.getByRole("menuitem", { name: "Przenieś wyżej" }));
+    expect(onArrange).toHaveBeenLastCalledWith([
+      { id: "boilerplate.settings", sectionId: "default", order: 0 },
+      { id: "boilerplate.home", sectionId: "default", order: 1 },
+      { id: "crm.contacts", sectionId: "sales", order: 0 },
+    ]);
+  });
+
+  it("moves a pin to another section from its menu", () => {
+    const { onArrange } = renderSections();
+
+    openMoveMenu("Kontakty");
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Przenieś do sekcji" }), { key: "ArrowRight" });
+    fireEvent.click(screen.getByRole("menuitem", { name: "Pusta" }));
+
+    expect(onArrange).toHaveBeenCalledWith([
+      { id: "boilerplate.home", sectionId: "default", order: 0 },
+      { id: "boilerplate.settings", sectionId: "default", order: 1 },
+      { id: "crm.contacts", sectionId: "empty", order: 0 },
+    ]);
+  });
+
+  it("names every collapsed pin, which shows only its icon", () => {
+    renderSections({ collapsed: true });
+
+    expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Kontakty · CRM" })).toBeInTheDocument();
+  });
+
+  it("gives section controls a target of at least 24 by 24 pixels", () => {
+    renderSections({ labels: { renameSection: "Zmień nazwę" } });
+
+    expect(screen.getByRole("button", { name: "Zmień nazwę: Sprzedaż" }).className).toContain("size-6");
+  });
+});
+
+describe("pinAnnouncements", () => {
+  it("announces dragging in Polish", () => {
+    const names: Record<string, string> = { a: "Home", b: "Kontakty" };
+    const say = pinAnnouncements((id) => names[id] ?? id);
+    const active = { id: "a" } as never;
+    const over = { id: "b" } as never;
+
+    expect(say.onDragStart({ active })).toBe("Podniesiono: Home.");
+    expect(say.onDragOver({ active, over })).toBe("Home nad: Kontakty.");
+    expect(say.onDragEnd({ active, over })).toBe("Upuszczono Home na miejscu: Kontakty.");
+    expect(say.onDragCancel({ active, over: null })).toBe("Anulowano przenoszenie: Home.");
   });
 });

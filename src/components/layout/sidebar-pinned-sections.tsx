@@ -24,6 +24,9 @@ import { getIconByName } from "../icon-picker";
 import {
   CollapsedPinnedItem,
   SortablePinnedItem,
+  defaultMoveLabels,
+  pinAnnouncements,
+  sectionButton,
   type PinnedItem,
   type RenderPinnedLink,
   type ResolvePinnedIcon,
@@ -112,6 +115,10 @@ export interface SidebarPinnedSectionsLabels {
   emptySectionHint?: string;
   emptyHint?: string;
   dragInstructions?: string;
+  moveMenu?: string;
+  moveUp?: string;
+  moveDown?: string;
+  moveToSection?: string;
 }
 
 const defaultLabels: Required<SidebarPinnedSectionsLabels> = {
@@ -127,6 +134,10 @@ const defaultLabels: Required<SidebarPinnedSectionsLabels> = {
   emptyHint: "Przypnij stronę z menu ⋯",
   dragInstructions:
     "Aby podnieść pinezkę, naciśnij spację lub Enter. Strzałkami przesuwasz ją, także do innej sekcji. Spacja lub Enter upuszcza, Escape anuluje.",
+  moveMenu: defaultMoveLabels.menu,
+  moveUp: defaultMoveLabels.moveUp,
+  moveDown: defaultMoveLabels.moveDown,
+  moveToSection: defaultMoveLabels.moveToSection,
 };
 
 export interface SidebarPinnedSectionsProps {
@@ -209,6 +220,21 @@ export function SidebarPinnedSections({
     setDragLayout(moveItem(current, String(active.id), String(over.id)));
   };
 
+  const nameOf = (id: string) => {
+    if (id.startsWith(SECTION_DROP_PREFIX)) {
+      const sectionId = id.slice(SECTION_DROP_PREFIX.length);
+      return `sekcja ${sections.find((section) => section.id === sectionId)?.label ?? sectionId}`;
+    }
+    return byId.get(id)?.label ?? id;
+  };
+
+  const move = (activeId: string, overId: string) => {
+    const next = moveItem(stored, activeId, overId);
+    if (next !== stored) {
+      onArrange(arrangementOf(sections, next));
+    }
+  };
+
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
     const current = dragLayout ?? stored;
     setDragLayout(null);
@@ -227,7 +253,10 @@ export function SidebarPinnedSections({
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
         onDragCancel={() => setDragLayout(null)}
-        accessibility={{ screenReaderInstructions: { draggable: t.dragInstructions } }}
+        accessibility={{
+          screenReaderInstructions: { draggable: t.dragInstructions },
+          announcements: pinAnnouncements(nameOf),
+        }}
       >
         {sections.map((section, index) => (
           <PinnedSectionBlock
@@ -235,6 +264,8 @@ export function SidebarPinnedSections({
             section={section}
             ids={layout[section.id] ?? []}
             byId={byId}
+            otherSections={sections.filter((other) => other.id !== section.id)}
+            onMove={move}
             removable={index > 0}
             onStartAdd={index === 0 && onAddSection ? () => setAdding(true) : undefined}
             labels={t}
@@ -257,6 +288,8 @@ interface PinnedSectionBlockProps {
   section: PinnedSection;
   ids: string[];
   byId: Map<string, PinnedItem>;
+  otherSections: PinnedSection[];
+  onMove: (activeId: string, overId: string) => void;
   removable: boolean;
   onStartAdd?: () => void;
   labels: Required<SidebarPinnedSectionsLabels>;
@@ -271,6 +304,8 @@ function PinnedSectionBlock({
   section,
   ids,
   byId,
+  otherSections,
+  onMove,
   removable,
   onStartAdd,
   labels: t,
@@ -285,7 +320,7 @@ function PinnedSectionBlock({
 
   return (
     <section aria-label={section.label}>
-      <div className="group flex items-center gap-1 px-2 py-1.5">
+      <div className="group flex items-center gap-1 px-2 py-1">
         {editing && onRenameSection ? (
           <InlineName
             initial={section.label}
@@ -309,7 +344,7 @@ function PinnedSectionBlock({
               <button
                 type="button"
                 onClick={onStartAdd}
-                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                className={cn(sectionButton, revealOnHover)}
                 title={t.addSection}
                 aria-label={t.addSection}
               >
@@ -320,7 +355,7 @@ function PinnedSectionBlock({
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                className={cn(sectionButton, revealOnHover)}
                 title={t.renameSection}
                 aria-label={`${t.renameSection}: ${section.label}`}
               >
@@ -331,7 +366,7 @@ function PinnedSectionBlock({
               <button
                 type="button"
                 onClick={() => onRemoveSection(section.id)}
-                className={cn("p-0.5 hover:bg-sidebar-accent rounded", revealOnHover)}
+                className={cn(sectionButton, revealOnHover)}
                 title={t.removeSection}
                 aria-label={`${t.removeSection}: ${section.label}`}
               >
@@ -347,8 +382,10 @@ function PinnedSectionBlock({
           ref={setNodeRef}
           className={cn("space-y-0.5 rounded-lg", ids.length === 0 && "min-h-10", isOver && "bg-sidebar-accent/50")}
         >
-          {ids.map((id) => {
+          {ids.map((id, index) => {
             const item = byId.get(id);
+            const previous = ids[index - 1];
+            const next = ids[index + 1];
             return item ? (
               <SortablePinnedItem
                 key={id}
@@ -358,6 +395,13 @@ function PinnedSectionBlock({
                 resolveIcon={resolveIcon}
                 unpinLabel={t.unpin}
                 dragHandleLabel={t.dragHandle}
+                move={{
+                  labels: { menu: t.moveMenu, moveUp: t.moveUp, moveDown: t.moveDown, moveToSection: t.moveToSection },
+                  onMoveUp: previous ? () => onMove(id, previous) : undefined,
+                  onMoveDown: next ? () => onMove(id, next) : undefined,
+                  sections: otherSections,
+                  onMoveToSection: (sectionId) => onMove(id, `${SECTION_DROP_PREFIX}${sectionId}`),
+                }}
               />
             ) : null;
           })}
@@ -411,12 +455,12 @@ function InlineName({ initial, label, placeholder, saveLabel, cancelLabel, onSav
         type="button"
         onClick={save}
         disabled={value.trim() === ""}
-        className="rounded p-0.5 hover:bg-sidebar-accent disabled:opacity-40"
+        className={sectionButton}
         aria-label={saveLabel}
       >
         <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
       </button>
-      <button type="button" onClick={onCancel} className="rounded p-0.5 hover:bg-sidebar-accent" aria-label={cancelLabel}>
+      <button type="button" onClick={onCancel} className={sectionButton} aria-label={cancelLabel}>
         <X className="h-3.5 w-3.5 text-sidebar-muted" aria-hidden />
       </button>
     </div>

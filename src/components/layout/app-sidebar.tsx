@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../collapsible";
-import { Sheet, SheetContent } from "../sheet";
+import { Sheet, SheetContent, SheetTitle } from "../sheet";
 
 export interface NavItem {
   id: string;
@@ -41,6 +41,7 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
   const IconComponent = item.icon;
   const hasIcon = !!IconComponent;
   const hasChildren = item.children && item.children.length > 0;
+  const hasBadge = item.badge !== undefined && item.badge !== null && item.badge !== "" && item.badge !== 0;
   const [childrenOpen, setChildrenOpen] = useState(false);
 
   if (collapsed && !hasIcon) {
@@ -51,6 +52,7 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
     <a
       href={item.href}
       aria-current={item.isActive ? "page" : undefined}
+      aria-label={collapsed && hasIcon ? (hasBadge ? `${item.label} (${item.badge})` : item.label) : undefined}
       className={cn(
         "relative flex items-center gap-3 rounded-lg px-3 text-body transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -62,19 +64,19 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
       )}
     >
       {hasIcon && IconComponent && (
-        <IconComponent className="h-4 w-4 shrink-0" />
+        <IconComponent className="h-4 w-4 shrink-0" aria-hidden />
       )}
       {!collapsed && (
         <>
           <span className="flex-1 truncate">{item.label}</span>
-          {item.badge && !hasChildren && (
+          {hasBadge && !hasChildren && (
             <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold text-primary-foreground">
               {item.badge}
             </span>
           )}
         </>
       )}
-      {collapsed && hasIcon && item.badge && (
+      {collapsed && hasIcon && hasBadge && (
         <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-2xs font-semibold text-primary-foreground">
           {item.badge}
         </span>
@@ -124,7 +126,7 @@ function NavItemComponent({ item, collapsed }: NavItemComponentProps) {
         <TooltipTrigger asChild>{linkContent}</TooltipTrigger>
         <TooltipContent side="right" sideOffset={8} className="flex items-center gap-2 font-medium">
           {item.label}
-          {item.badge && (
+          {hasBadge && (
             <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold text-primary-foreground">
               {item.badge}
             </span>
@@ -205,9 +207,11 @@ export function AppSidebar({
 
         <div className="border-t border-sidebar-border p-2 shrink-0">
           <button
+            type="button"
             onClick={() => onCollapsedChange(!collapsed)}
             className="flex w-full items-center justify-center rounded-lg p-2 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={collapsed ? "Rozwiń menu" : "Zwiń menu"}
+            aria-expanded={!collapsed}
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -220,7 +224,8 @@ export function AppSidebar({
 
       <div className="md:hidden">
         <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
-          <SheetContent side="left" className="w-[280px] p-0 bg-sidebar">
+          <SheetContent side="left" className="w-[280px] p-0 bg-sidebar" aria-describedby={undefined}>
+            <SheetTitle className="sr-only">Menu</SheetTitle>
             <div className="flex h-topbar items-center border-b border-sidebar-border px-4 shrink-0">
               {logo}
             </div>

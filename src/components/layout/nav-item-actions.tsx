@@ -246,7 +246,11 @@ export function NavItemActions({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className={cn("p-1 rounded hover:bg-sidebar-accent", revealOnHover, className)}
+            className={cn(
+              "p-1 rounded hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+              revealOnHover,
+              className
+            )}
             aria-label={`${t.triggerLabel}: ${itemLabel}`}
           >
             <MoreHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden />
