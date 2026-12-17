@@ -22,7 +22,7 @@ export const Default: Story = {
   render: () => (
     <div className="w-64">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Status">
           <SelectValue placeholder="Wybierz status" />
         </SelectTrigger>
         <SelectContent>
@@ -39,7 +39,7 @@ export const Grouped: Story = {
   render: () => (
     <div className="w-64">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Strefa czasowa">
           <SelectValue placeholder="Wybierz strefę czasową" />
         </SelectTrigger>
         <SelectContent>
@@ -65,7 +65,7 @@ export const Disabled: Story = {
   render: () => (
     <div className="w-64">
       <Select disabled defaultValue="pending">
-        <SelectTrigger>
+        <SelectTrigger aria-label="Status">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -85,7 +85,7 @@ export const LongList: Story = {
     return (
       <div className="w-64">
         <Select>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Miesiąc">
             <SelectValue placeholder="Wybierz miesiąc" />
           </SelectTrigger>
           <SelectContent>

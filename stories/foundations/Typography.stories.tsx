@@ -46,8 +46,8 @@ export const Headings: Story = {
         <Heading level={2} size="lg">
           h2 element rendered at size=lg
         </Heading>
-        <Heading level={4} size="2xl">
-          h4 element rendered at size=2xl
+        <Heading level={3} size="2xl">
+          h3 element rendered at size=2xl
         </Heading>
       </Section>
     </Page>

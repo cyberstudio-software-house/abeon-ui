@@ -21,8 +21,8 @@ export const SixDigit: Story = {
     const [value, setValue] = React.useState("");
     return (
       <div className="space-y-2">
-        <Label>Kod weryfikacyjny</Label>
-        <InputOTP maxLength={6} value={value} onChange={setValue}>
+        <Label htmlFor="otp-six">Kod weryfikacyjny</Label>
+        <InputOTP id="otp-six" maxLength={6} value={value} onChange={setValue}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -43,8 +43,8 @@ export const WithSeparator: Story = {
     const [value, setValue] = React.useState("");
     return (
       <div className="space-y-2">
-        <Label>Kod 6-cyfrowy z separatorem</Label>
-        <InputOTP maxLength={6} value={value} onChange={setValue}>
+        <Label htmlFor="otp-separator">Kod 6-cyfrowy z separatorem</Label>
+        <InputOTP id="otp-separator" maxLength={6} value={value} onChange={setValue}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -66,7 +66,7 @@ export const FourDigit: Story = {
   render: () => {
     const [value, setValue] = React.useState("");
     return (
-      <InputOTP maxLength={4} value={value} onChange={setValue}>
+      <InputOTP maxLength={4} aria-label="Kod PIN" value={value} onChange={setValue}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -80,7 +80,7 @@ export const FourDigit: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <InputOTP maxLength={6} disabled>
+    <InputOTP maxLength={6} disabled aria-label="Kod weryfikacyjny">
       <InputOTPGroup>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <InputOTPSlot key={i} index={i} />

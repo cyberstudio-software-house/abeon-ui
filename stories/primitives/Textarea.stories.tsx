@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Textarea>;
 export const Default: Story = {
   render: () => (
     <div className="w-80">
-      <Textarea placeholder="Wpisz wiadomość..." />
+      <Textarea placeholder="Wpisz wiadomość..." aria-label="Wiadomość" />
     </div>
   ),
 };
@@ -21,7 +21,7 @@ export const Default: Story = {
 export const WithValue: Story = {
   render: () => (
     <div className="w-80">
-      <Textarea defaultValue={"Cześć,\n\nDziękuję za wiadomość. Odezwę się jak najszybciej."} />
+      <Textarea aria-label="Odpowiedź" defaultValue={"Cześć,\n\nDziękuję za wiadomość. Odezwę się jak najszybciej."} />
     </div>
   ),
 };
@@ -39,7 +39,7 @@ export const WithLabel: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-80">
-      <Textarea disabled defaultValue="Pole nieedytowalne — tryb tylko do odczytu." />
+      <Textarea disabled aria-label="Notatka" defaultValue="Pole nieedytowalne — tryb tylko do odczytu." />
     </div>
   ),
 };
@@ -47,9 +47,9 @@ export const Disabled: Story = {
 export const Rows: Story = {
   render: () => (
     <div className="grid gap-4 w-80">
-      <Textarea rows={3} placeholder="3 rzędy" />
-      <Textarea rows={6} placeholder="6 rzędów" />
-      <Textarea rows={10} placeholder="10 rzędów" />
+      <Textarea rows={3} placeholder="3 rzędy" aria-label="3 rzędy" />
+      <Textarea rows={6} placeholder="6 rzędów" aria-label="6 rzędów" />
+      <Textarea rows={10} placeholder="10 rzędów" aria-label="10 rzędów" />
     </div>
   ),
 };

@@ -11,17 +11,18 @@ const meta: Meta<typeof Input> = {
 export default meta;
 type Story = StoryObj<typeof Input>;
 
-export const Default: Story = { args: { placeholder: "Wpisz tekst..." } };
-export const WithValue: Story = { args: { defaultValue: "jan@example.com", type: "email" } };
-export const Disabled: Story = { args: { placeholder: "Niedostępne", disabled: true } };
+export const Default: Story = { args: { placeholder: "Wpisz tekst...", "aria-label": "Nazwa" } };
+export const WithValue: Story = { args: { defaultValue: "jan@example.com", type: "email", "aria-label": "E-mail" } };
+export const Disabled: Story = { args: { placeholder: "Niedostępne", disabled: true, "aria-label": "Nazwa" } };
 export const Errored: Story = {
-  args: { defaultValue: "invalid", error: true, placeholder: "E-mail" },
+  args: { defaultValue: "invalid", error: true, placeholder: "E-mail", "aria-label": "E-mail" },
 };
 
 export const WithLeadingIcon: Story = {
   args: {
     placeholder: "you@example.com",
     type: "email",
+    "aria-label": "E-mail",
     leadingIcon: <Mail />,
   },
 };
@@ -30,6 +31,7 @@ export const WithTrailingIcon: Story = {
   args: {
     placeholder: "Hasło",
     type: "password",
+    "aria-label": "Hasło",
     trailingIcon: <Lock />,
   },
 };
@@ -37,6 +39,7 @@ export const WithTrailingIcon: Story = {
 export const WithLeadingAndTrailing: Story = {
   args: {
     placeholder: "Szukaj…",
+    "aria-label": "Szukaj",
     leadingIcon: <Search />,
     trailingIcon: <Lock />,
   },
@@ -52,6 +55,7 @@ export const WithClearButton: Story = {
         onChange={(e) => setValue(e.target.value)}
         onClear={() => setValue("")}
         placeholder="Wpisz coś, potem wyczyść"
+        aria-label="Notatka"
       />
     );
   },
@@ -66,6 +70,7 @@ export const SearchPreset: Story = {
         onChange={(e) => setValue(e.target.value)}
         onClear={() => setValue("")}
         placeholder="Szukaj projektów…"
+        aria-label="Szukaj projektów"
       />
     );
   },
