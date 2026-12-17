@@ -23,12 +23,14 @@ export interface RowActionsProps {
   edit?: { label: string; ariaLabel?: string; onClick?: () => void; link?: React.ReactElement };
   actions?: RowAction[];
   moreLabel?: string;
+  itemLabel?: string;
 }
 
 function RowActions({
   edit,
   actions = [],
-  moreLabel = "Więcej akcji",
+  itemLabel,
+  moreLabel = itemLabel ? `Więcej akcji: ${itemLabel}` : "Więcej akcji",
 }: RowActionsProps) {
   const visible = actions.filter(Boolean);
   const firstDanger = visible.findIndex(
@@ -55,12 +57,12 @@ function RowActions({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton size="sm" className="text-muted-foreground hover:text-foreground" aria-label={moreLabel}>
-                <MoreHorizontal />
+                <MoreHorizontal aria-hidden />
               </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-44">
               {visible.map((action, index) => (
-                <React.Fragment key={action.label}>
+                <React.Fragment key={`${index}-${action.label}`}>
                   {index === firstDanger && index > 0 && (
                     <DropdownMenuSeparator />
                   )}
