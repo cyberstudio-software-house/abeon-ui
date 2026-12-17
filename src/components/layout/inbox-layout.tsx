@@ -7,7 +7,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "../resizable";
-import { Sheet, SheetContent, SheetTrigger } from "../sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "../sheet";
 import { Button } from "../button";
 
 export type InboxPane = "list" | "preview";
@@ -60,7 +60,11 @@ export function InboxLayout({
   const isMobile = useIsMobile();
   const [foldersOpen, setFoldersOpen] = React.useState(false);
 
-  const showThreePane = !isMobile && !forceTwoPane;
+  const previewPane = preview ?? (
+    <div className="flex h-full items-center justify-center p-6 text-center text-body text-muted-foreground">
+      {t.emptyPreview}
+    </div>
+  );
   const showTwoPane = !isMobile && forceTwoPane;
 
   // Mobile: stacked, one pane at a time
@@ -74,18 +78,19 @@ export function InboxLayout({
               size="sm"
               onClick={() => onMobileActivePaneChange?.("list")}
             >
-              <ArrowLeft className="mr-1 h-4 w-4" />
+              <ArrowLeft className="mr-1 h-4 w-4" aria-hidden />
               {t.backToList}
             </Button>
           ) : (
             <Sheet open={foldersOpen} onOpenChange={setFoldersOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="sm">
-                  <Menu className="mr-1 h-4 w-4" />
+                  <Menu className="mr-1 h-4 w-4" aria-hidden />
                   {t.foldersTrigger}
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[280px] p-0">
+                <SheetTitle className="sr-only">{t.foldersTrigger}</SheetTitle>
                 {folders}
               </SheetContent>
             </Sheet>
@@ -108,11 +113,12 @@ export function InboxLayout({
           <Sheet open={foldersOpen} onOpenChange={setFoldersOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="sm">
-                <Menu className="mr-1 h-4 w-4" />
+                <Menu className="mr-1 h-4 w-4" aria-hidden />
                 {t.foldersTrigger}
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[280px] p-0">
+              <SheetTitle className="sr-only">{t.foldersTrigger}</SheetTitle>
               {folders}
             </SheetContent>
           </Sheet>
@@ -125,14 +131,14 @@ export function InboxLayout({
             >
               {list}
             </ResizablePanel>
-            {!hidePreview && preview && (
+            {!hidePreview && (
               <>
                 <ResizableHandle />
                 <ResizablePanel
                   defaultSize={60}
                   minSize={minSize?.preview ?? 30}
                 >
-                  {preview}
+                  {previewPane}
                 </ResizablePanel>
               </>
             )}
@@ -159,14 +165,14 @@ export function InboxLayout({
         >
           {list}
         </ResizablePanel>
-        {!hidePreview && preview && (
+        {!hidePreview && (
           <>
             <ResizableHandle />
             <ResizablePanel
               defaultSize={defaultLayout[2]}
               minSize={minSize?.preview ?? 25}
             >
-              {preview}
+              {previewPane}
             </ResizablePanel>
           </>
         )}

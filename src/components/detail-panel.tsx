@@ -18,7 +18,11 @@ export interface DetailPanelProps {
   children: React.ReactNode;
   /** Disable the click-outside backdrop on small screens. */
   disableBackdrop?: boolean;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
 }
+
+const DetailPanelTitleContext = React.createContext<string | undefined>(undefined);
 
 export function DetailPanel({
   open = true,
@@ -29,10 +33,25 @@ export function DetailPanel({
   className,
   children,
   disableBackdrop = false,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
 }: DetailPanelProps) {
+  const titleId = React.useId();
+
+  React.useEffect(() => {
+    if (!open || !onClose) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (window.matchMedia?.("(min-width: 1024px)").matches) return;
+      onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
-    <>
+    <DetailPanelTitleContext.Provider value={titleId}>
       {!disableBackdrop && onClose && (
         <div
           className="fixed inset-0 z-20 lg:hidden"
@@ -40,7 +59,7 @@ export function DetailPanel({
           aria-hidden
         />
       )}
-      <div
+      <aside
         className={cn(
           "fixed bottom-0 z-30 w-full sm:w-[var(--detail-panel-width)] bg-card border-border overflow-y-auto shadow-xl animate-in duration-200",
           side === "right"
@@ -54,12 +73,12 @@ export function DetailPanel({
             ["--detail-panel-width" as string]: width,
           } as React.CSSProperties
         }
-        role="dialog"
-        aria-modal="true"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? undefined : (ariaLabelledBy ?? titleId)}
       >
         {children}
-      </div>
-    </>
+      </aside>
+    </DetailPanelTitleContext.Provider>
   );
 }
 
@@ -85,6 +104,7 @@ export function DetailHeader({
   closeLabel = "Zamknij",
   className,
 }: DetailHeaderProps) {
+  const titleId = React.useContext(DetailPanelTitleContext);
   return (
     <div
       className={cn(
@@ -100,7 +120,7 @@ export function DetailHeader({
             </div>
           )}
           <div className="min-w-0">
-            <h2 className="font-semibold text-lead truncate">{title}</h2>
+            <h2 id={titleId} className="font-semibold text-lead truncate">{title}</h2>
             {subtitle && (
               <p className="text-caption text-muted-foreground truncate">
                 {subtitle}
@@ -118,7 +138,7 @@ export function DetailHeader({
               onClick={onClose}
               aria-label={closeLabel}
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden />
             </Button>
           )}
         </div>

@@ -36,6 +36,9 @@ interface RichTextEditorProps {
   className?: string;
   editable?: boolean;
   minHeight?: string;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  toolbarLabel?: string;
 }
 
 const FONTS = [
@@ -75,7 +78,7 @@ function ToolbarButton({
       onPressedChange={() => onClick()}
       aria-label={title}
       title={title}
-      className="h-8 w-8 p-0 data-[state=on]:bg-muted-hover data-[state=on]:text-foreground"
+      className="h-8 w-8 p-0"
     >
       {children}
     </Toggle>
@@ -177,16 +180,15 @@ function ListDropdown({ editor }: { editor: Editor }) {
   );
 }
 
-function EditorToolbar({ editor, zoom, onZoomChange }: { editor: Editor; zoom: number; onZoomChange: (z: number) => void }) {
+function EditorToolbar({ editor, zoom, onZoomChange, label }: { editor: Editor; zoom: number; onZoomChange: (z: number) => void; label: string }) {
   return (
-    <div className="sticky top-0 z-10 flex flex-wrap items-center gap-0.5 border-b border-border bg-background px-3 py-1.5">
-      {/* Zoom */}
-      <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => onZoomChange(Math.max(50, zoom - 10))}>
-        <ZoomOut className="h-4 w-4" />
+    <div role="toolbar" aria-label={label} className="sticky top-0 z-10 flex flex-wrap items-center gap-0.5 border-b border-border bg-background px-3 py-1.5">
+      <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label="Pomniejsz" onClick={() => onZoomChange(Math.max(50, zoom - 10))}>
+        <ZoomOut className="h-4 w-4" aria-hidden />
       </Button>
       <span className="text-label font-medium min-w-[40px] text-center tabular-nums">{zoom}%</span>
-      <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => onZoomChange(Math.min(200, zoom + 10))}>
-        <ZoomIn className="h-4 w-4" />
+      <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label="Powiększ" onClick={() => onZoomChange(Math.min(200, zoom + 10))}>
+        <ZoomIn className="h-4 w-4" aria-hidden />
       </Button>
 
       <Separator orientation="vertical" className="mx-1.5 h-5" />
@@ -289,7 +291,7 @@ function A4PageView({ editor, zoom }: { editor: Editor; zoom: number }) {
         return (
           <div
             key={i}
-            className="bg-background shadow-lg border border-border/50 relative overflow-hidden"
+            className="relative max-w-full overflow-hidden border border-border/50 bg-background shadow-lg"
             style={{
               width: `${pageWidth}px`,
               minHeight: `${pageHeight}px`,
@@ -335,6 +337,9 @@ export function RichTextEditor({
   className,
   editable = true,
   minHeight = "300px",
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  toolbarLabel = "Formatowanie tekstu",
 }: RichTextEditorProps) {
   const [zoom, setZoom] = useState(100);
 
@@ -361,6 +366,10 @@ export function RichTextEditor({
     },
     editorProps: {
       attributes: {
+        role: "textbox",
+        "aria-multiline": "true",
+        ...(ariaLabel ? { "aria-label": ariaLabel } : {}),
+        ...(ariaLabelledBy ? { "aria-labelledby": ariaLabelledBy } : {}),
         class: cn(
           "prose dark:prose-invert max-w-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm",
           "prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-lead",
@@ -383,7 +392,7 @@ export function RichTextEditor({
 
   return (
     <div className={cn("flex flex-col rounded-lg border border-border overflow-hidden bg-muted/30", className)}>
-      {editable && <EditorToolbar editor={editor} zoom={zoom} onZoomChange={setZoom} />}
+      {editable && <EditorToolbar editor={editor} zoom={zoom} onZoomChange={setZoom} label={toolbarLabel} />}
       <div className="flex-1 overflow-y-auto py-8 px-4" style={{ minHeight }}>
         <A4PageView editor={editor} zoom={zoom} />
       </div>
