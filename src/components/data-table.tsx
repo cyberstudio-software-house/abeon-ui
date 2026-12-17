@@ -491,7 +491,7 @@ export function DataTable<T extends { id: string | number }>({
               </TableRow>
               {showFilterRow && (
                 <TableRow className="hover:bg-transparent">
-                  {selectable && <TableHead className="w-12" />}
+                  {selectable && <TableCell className="w-12" />}
                   {filteredColumns.map((column) => (
                     <TableHead key={`filter-${column.id}`} className={density === "compact" ? "h-auto px-3 py-1" : "py-2"}>
                       {column.filterable ? (
@@ -506,7 +506,7 @@ export function DataTable<T extends { id: string | number }>({
                       ) : null}
                     </TableHead>
                   ))}
-                  {(rowActions || quickAction) && <TableHead className="w-20" />}
+                  {(rowActions || quickAction) && <TableCell className="w-20" />}
                 </TableRow>
               )}
             </TableHeader>

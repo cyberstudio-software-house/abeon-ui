@@ -80,7 +80,7 @@ export function ForgotPasswordForm({
         {/* Alert hardcodes role="alert"; a confirmation is polite, so status wins the spread. */}
         <Alert variant="success" role="status">
           <MailCheck className="h-4 w-4" aria-hidden="true" />
-          <AlertTitle>{t.sentTitle}</AlertTitle>
+          <AlertTitle as="h2">{t.sentTitle}</AlertTitle>
           <AlertDescription>{t.sentBody}</AlertDescription>
         </Alert>
         {backToLoginHref && (

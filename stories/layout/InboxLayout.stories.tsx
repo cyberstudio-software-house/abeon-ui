@@ -29,7 +29,7 @@ function FoldersPane({ activeId, onSelect }: { activeId: string; onSelect: (id: 
   return (
     <ScrollArea className="h-full bg-sidebar text-sidebar-foreground">
       <div className="p-3">
-        <h3 className="px-2 py-1 text-label font-semibold uppercase tracking-wide text-muted-foreground">
+        <h3 className="px-2 py-1 text-label font-semibold uppercase tracking-wide text-sidebar-muted">
           Skrzynka
         </h3>
         <ul className="mt-1 space-y-0.5">
@@ -172,7 +172,7 @@ function FullDemo({
 }
 
 export const ThreePane: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => <FullDemo />,
 };
 
@@ -181,7 +181,7 @@ export const TwoPaneTablet: Story = {
 };
 
 export const NoPreview: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => <FullDemo hidePreview />,
 };
 

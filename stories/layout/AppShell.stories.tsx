@@ -45,7 +45,7 @@ const meta: Meta<typeof AppShell> = {
 export default meta;
 
 export const Interactive: StoryObj = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => {
     const [collapsed, setCollapsed] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);

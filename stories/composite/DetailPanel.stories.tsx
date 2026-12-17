@@ -54,7 +54,7 @@ function PageScaffold({ children }: { children: React.ReactNode }) {
 }
 
 export const Minimal: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => {
     const [open, setOpen] = React.useState(true);
     return (
@@ -82,7 +82,7 @@ export const Minimal: Story = {
 };
 
 export const FullContractor: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => {
     const [open, setOpen] = React.useState(true);
     return (
@@ -214,7 +214,7 @@ export const FullContractor: Story = {
 };
 
 export const StackedKeyValues: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => (
     <PageScaffold>
       <DetailPanel>

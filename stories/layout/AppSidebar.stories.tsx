@@ -27,6 +27,6 @@ export const Expanded: Story = {
   args: { navGroups: mockNavGroups, collapsed: false, onCollapsedChange: () => {}, mobileOpen: false, onMobileOpenChange: () => {} },
 };
 export const Collapsed: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   args: { navGroups: mockNavGroups, collapsed: true, onCollapsedChange: () => {}, mobileOpen: false, onMobileOpenChange: () => {} },
 };

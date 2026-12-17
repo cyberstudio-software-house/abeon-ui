@@ -71,7 +71,6 @@ export function UserMenu({
             "flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             className,
           )}
-          aria-label={`Menu użytkownika: ${user.name}`}
         >
           {user.avatarUrl ? (
             <img
@@ -84,6 +83,7 @@ export function UserMenu({
               {user.initials}
             </div>
           )}
+          <span className="sr-only">{`Menu użytkownika: ${user.name}`}</span>
           <ChevronDown className="h-3 w-3 hidden md:block text-foreground" aria-hidden />
         </button>
       </DropdownMenuTrigger>

@@ -1,3 +1,4 @@
+import { Label } from "../../src/components/label";
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { MultiSelect, type MultiSelectOption } from "../../src/components/multi-select";
@@ -23,32 +24,33 @@ const options: MultiSelectOption[] = [
 const Controlled = (args: React.ComponentProps<typeof MultiSelect>) => {
   const [value, setValue] = React.useState<string[]>(args.value);
   return (
-    <div className="w-96">
-      <MultiSelect {...args} value={value} onChange={setValue} />
+    <div className="w-96 space-y-2">
+      <Label htmlFor="story-multiselect">Aplikacje</Label>
+      <MultiSelect {...args} id="story-multiselect" value={value} onChange={setValue} />
     </div>
   );
 };
 
 export const Default: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: [] },
 };
 
 export const WithValue: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm", "finance"] },
 };
 
 export const Overflow: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm", "finance", "hr", "ecommerce", "spedycja"], maxDisplay: 2 },
 };
 
 export const Disabled: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm"], disabled: true },
 };

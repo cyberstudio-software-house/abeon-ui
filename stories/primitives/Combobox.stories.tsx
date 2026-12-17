@@ -1,3 +1,4 @@
+import { Label } from "../../src/components/label";
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Combobox, type ComboboxOption } from "../../src/components/combobox";
@@ -21,26 +22,27 @@ const options: ComboboxOption[] = [
 const Controlled = (args: React.ComponentProps<typeof Combobox>) => {
   const [value, setValue] = React.useState<string | undefined>(args.value);
   return (
-    <div className="w-80">
-      <Combobox {...args} value={value} onChange={setValue} />
+    <div className="w-80 space-y-2">
+      <Label htmlFor="story-combobox">Kontrahent</Label>
+      <Combobox {...args} id="story-combobox" value={value} onChange={setValue} />
     </div>
   );
 };
 
 export const Default: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, placeholder: "Wybierz kontrahenta..." },
 };
 
 export const WithValue: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: "1" },
 };
 
 export const Disabled: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: (args) => <Controlled {...args} />,
   args: { options, value: "2", disabled: true },
 };

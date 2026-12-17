@@ -46,7 +46,7 @@ describe("Topbar", () => {
 
     it("offers a retry when notifications failed to load", () => {
         const retry = vi.fn();
-        const { getByLabelText, getByText } = render(
+        const { getByRole, getByText } = render(
             <Topbar
                 apps={[]}
                 currentAppId="cms"
@@ -56,7 +56,7 @@ describe("Topbar", () => {
             />,
         );
 
-        fireEvent.click(getByLabelText("Powiadomienia"));
+        fireEvent.click(getByRole("button", { name: "Powiadomienia" }));
         fireEvent.click(getByText("Spróbuj ponownie"));
 
         expect(getByText("Nie udało się wczytać powiadomień.")).toBeInTheDocument();

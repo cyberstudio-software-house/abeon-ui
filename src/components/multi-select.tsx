@@ -81,6 +81,7 @@ const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>(
       >
         <PopoverAnchor asChild>
           <div
+            aria-disabled={disabled || undefined}
             className={cn(
               "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-background px-3 py-1.5 text-body ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
               disabled && "cursor-not-allowed opacity-50",

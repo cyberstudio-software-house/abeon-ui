@@ -307,8 +307,8 @@ export function Topbar({
           <button
             type="button"
             className="relative inline-flex items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={unreadCount > 0 ? `Powiadomienia, nieprzeczytane: ${unreadCount}` : "Powiadomienia"}
           >
+            <span className="sr-only">{unreadCount > 0 ? `Powiadomienia, nieprzeczytane: ${unreadCount}` : "Powiadomienia"}</span>
             <Bell className="h-4 w-4" aria-hidden />
             {unreadCount > 0 && (
               <span aria-hidden className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-2xs font-semibold text-destructive-foreground">
@@ -395,12 +395,12 @@ export function Topbar({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            aria-label={`Menu użytkownika: ${user.name}`}
             className="flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
               {user.initials}
             </div>
+            <span className="sr-only">{`Menu użytkownika: ${user.name}`}</span>
             <ChevronDown className="h-3 w-3 hidden md:block text-foreground" />
           </button>
         </DropdownMenuTrigger>

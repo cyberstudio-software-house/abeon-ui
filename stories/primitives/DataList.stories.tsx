@@ -15,7 +15,7 @@ const Frame = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const Stacked: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => (
     <Frame>
       <DataList>
@@ -58,7 +58,7 @@ export const Horizontal: Story = {
 };
 
 export const MixedValues: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => (
     <Frame>
       <DataList>

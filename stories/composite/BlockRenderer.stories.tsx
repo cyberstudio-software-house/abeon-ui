@@ -108,7 +108,7 @@ export const Selectable: Story = {
 };
 
 export const UnknownBlockFallback: Story = {
-  parameters: { a11y: { test: "todo" } },
+
   render: () => {
     const blocksWithUnknown: DemoBlock[] = [
       ...blocks,
@@ -120,7 +120,7 @@ export const UnknownBlockFallback: Story = {
         blocks={blocksWithUnknown}
         registry={registry}
         fallback={(b) => (
-          <div className="bg-danger/10 border border-danger/30 text-danger px-6 py-4 my-4 text-body">
+          <div className="bg-danger-muted border border-danger/30 text-danger-muted-foreground px-6 py-4 my-4 text-body">
             Niezarejestrowany typ bloku: <code>{b.type}</code>
           </div>
         )}
