@@ -37,7 +37,7 @@ export interface AppShellSkeletonProps {
 export function AppShellSkeleton({ label = "Ładowanie aplikacji…", className }: AppShellSkeletonProps) {
   return (
     <div className={cn("flex h-screen w-full bg-background", className)}>
-      <aside aria-hidden="true" className="hidden w-60 shrink-0 flex-col gap-3 border-r border-border p-4 md:flex">
+      <aside aria-hidden="true" className="hidden w-sidebar shrink-0 flex-col gap-3 border-r border-border p-4 md:flex">
         <Skeleton className="h-8 w-32" />
         <div className="mt-4 flex flex-col gap-2">
           {Array.from({ length: 6 }, (_, i) => (
@@ -46,7 +46,7 @@ export function AppShellSkeleton({ label = "Ładowanie aplikacji…", className 
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header aria-hidden="true" className="flex h-14 items-center justify-between border-b border-border px-4">
+        <header aria-hidden="true" className="flex h-topbar items-center justify-between border-b border-border px-4">
           <Skeleton className="h-8 w-64" />
           <div className="flex items-center gap-2">
             <Skeleton className="h-8 w-8 rounded-lg" />

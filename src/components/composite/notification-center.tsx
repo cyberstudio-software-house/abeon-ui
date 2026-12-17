@@ -21,6 +21,17 @@ const variantColors: Record<NotificationColorVariant, string> = {
   primary: "bg-primary-muted text-primary",
 };
 
+const pluralRules = new Intl.PluralRules("pl-PL");
+
+const unreadPhrase: Partial<Record<Intl.LDMLPluralRule, string>> = {
+  one: "nowe powiadomienie",
+  few: "nowe powiadomienia",
+};
+
+export function unreadLabel(count: number): string {
+  return `${count} ${unreadPhrase[pluralRules.select(count)] ?? "nowych powiadomień"}`;
+}
+
 export function NotificationCenter({
   notifications,
   unreadCount,
@@ -36,12 +47,15 @@ export function NotificationCenter({
           variant="ghost"
           size="icon-sm"
           className={cn("relative", className)}
-          aria-label="Powiadomienia"
+          aria-label={unreadCount > 0 ? `Powiadomienia, nieprzeczytane: ${unreadCount}` : "Powiadomienia"}
         >
-          <Bell className="h-4 w-4" />
+          <Bell className="h-4 w-4" aria-hidden />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-destructive-foreground text-2xs font-medium flex items-center justify-center">
-              {unreadCount}
+            <span
+              aria-hidden
+              className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-2xs font-medium text-destructive-foreground"
+            >
+              {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
         </Button>
@@ -54,7 +68,7 @@ export function NotificationCenter({
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
           <h4 className="font-semibold text-body">Powiadomienia</h4>
           {unreadCount > 0 && (
-            <span className="text-label text-primary font-medium">{unreadCount} nowe</span>
+            <span className="text-label text-primary font-medium">{unreadLabel(unreadCount)}</span>
           )}
         </div>
         <div className="max-h-[300px] overflow-y-auto">
@@ -72,7 +86,7 @@ export function NotificationCenter({
                   {...(item.href ? { href: item.href } : { type: "button" as const })}
                   onClick={() => onRead(item.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted-hover/50 transition-colors cursor-pointer border-b border-border last:border-0 no-underline text-foreground",
+                    "flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted-hover/50 transition-colors cursor-pointer border-b border-border last:border-0 no-underline text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                     !item.read && "bg-primary-muted/30"
                   )}
                 >
@@ -82,7 +96,7 @@ export function NotificationCenter({
                       variantColors[item.colorVariant]
                     )}
                   >
-                    <ItemIcon className="h-4 w-4" />
+                    <ItemIcon className="h-4 w-4" aria-hidden />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-body font-medium">{item.title}</p>
@@ -107,7 +121,7 @@ export function NotificationCenter({
           {notificationsPageUrl && (
             <a
               href={notificationsPageUrl}
-              className="flex items-center justify-center w-full rounded-lg px-3 py-2 text-label font-medium text-primary hover:bg-primary-muted transition-colors no-underline"
+              className="flex items-center justify-center w-full rounded-lg px-3 py-2 text-label font-medium text-primary hover:bg-primary-muted transition-colors no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Zobacz wszystkie
             </a>

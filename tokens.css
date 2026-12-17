@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --background: 0 0% 100%;
   --surface: 0 0% 100%;
   --surface-elevated: 0 0% 100%;
@@ -73,6 +74,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: 242 22% 7%;
   --surface: 242 20% 10%;
   --surface-elevated: 242 20% 12%;
@@ -429,6 +431,11 @@
 }
 .scrollbar-subtle:hover::-webkit-scrollbar-thumb {
   background-color: hsl(var(--sidebar-muted) / 0.6);
+}
+
+html:has([data-app-shell="app"]) {
+  scroll-padding-top: 56px;
+  scroll-padding-bottom: var(--app-shell-scroll-padding-bottom, 0px);
 }
 
 body {

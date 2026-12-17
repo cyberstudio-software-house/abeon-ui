@@ -236,6 +236,8 @@ export type {
 export {
   CommandPalette,
   useCommandPaletteShortcut,
+  openCommandPalette,
+  COMMAND_PALETTE_OPEN_EVENT,
 } from "./components/layout/command-palette";
 export type {
   CommandPaletteProps,
