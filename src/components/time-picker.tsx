@@ -16,7 +16,7 @@ export interface TimePickerProps
 const TimePicker = React.forwardRef<HTMLInputElement, TimePickerProps>(
   ({ className, value, onChange, error, disabled, ...props }, ref) => (
     <div className="relative">
-      <Clock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+      <Clock aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
       <input
         ref={ref}
         type="time"
@@ -29,6 +29,7 @@ const TimePicker = React.forwardRef<HTMLInputElement, TimePickerProps>(
           className,
         )}
         {...props}
+        aria-invalid={error || props["aria-invalid"]}
       />
     </div>
   ),

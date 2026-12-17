@@ -9,12 +9,11 @@ import { Button } from "./button";
 import { Calendar } from "./calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange" | "children"> {
   value?: DateRange;
   onChange?: (range: DateRange | undefined) => void;
   placeholder?: string;
-  disabled?: boolean;
-  className?: string;
   align?: "start" | "center" | "end";
   numberOfMonths?: number;
 }
@@ -31,10 +30,10 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
       value,
       onChange,
       placeholder = "Wybierz zakres dat",
-      disabled,
       className,
       align = "start",
       numberOfMonths = 2,
+      ...triggerProps
     },
     ref,
   ) => {
@@ -43,18 +42,18 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
       <Popover>
         <PopoverTrigger asChild>
           <Button
+            {...triggerProps}
             ref={ref}
             type="button"
             variant="outline"
-            disabled={disabled}
             className={cn(
               "w-full justify-start text-left font-normal",
               !label && "text-muted-foreground",
               className,
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
-            {label ?? <span>{placeholder}</span>}
+            <CalendarIcon aria-hidden="true" className="mr-2 h-4 w-4 shrink-0" />
+            <span className="min-w-0 truncate">{label ?? placeholder}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align={align}>
@@ -63,7 +62,8 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
             selected={value}
             onSelect={onChange}
             numberOfMonths={numberOfMonths}
-            initialFocus
+            defaultMonth={value?.from}
+            autoFocus
           />
         </PopoverContent>
       </Popover>

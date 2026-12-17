@@ -23,19 +23,31 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       onClear,
       value,
       defaultValue,
+      onChange,
       ...props
     },
     ref,
   ) => {
-    const hasValue =
-      value !== undefined && value !== null && value !== ""
-        ? true
-        : defaultValue !== undefined && defaultValue !== null && defaultValue !== ""
-          ? true
-          : false;
+    const [typedValue, setTypedValue] = React.useState(defaultValue ?? "");
+    const hasValue = (value ?? typedValue) !== "";
+    const innerRef = React.useRef<HTMLInputElement | null>(null);
+    React.useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
+    const handleClear = () => {
+      if (value === undefined && innerRef.current) {
+        innerRef.current.value = "";
+        setTypedValue("");
+      }
+      onClear?.();
+    };
     const showClear = !!onClear && hasValue;
     const showTrailing = !!trailingIcon && !showClear;
-    const hasAddons = !!leadingIcon || showClear || showTrailing;
+    const hasAddons = !!leadingIcon || !!onClear || showTrailing;
+
+    const ariaInvalid = error || props["aria-invalid"];
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      setTypedValue(event.target.value);
+      onChange?.(event);
+    };
 
     const inputClasses = cn(
       "flex h-9 w-full rounded-lg border border-input bg-background px-3 py-2 text-body ring-offset-background file:border-0 file:bg-transparent file:text-body file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive",
@@ -50,11 +62,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return (
         <input
           type={type}
-          ref={ref}
+          ref={innerRef}
           className={inputClasses}
           value={value}
           defaultValue={defaultValue}
+          onChange={handleChange}
           {...props}
+          aria-invalid={ariaInvalid}
         />
       );
     }
@@ -68,20 +82,22 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         <input
           type={type}
-          ref={ref}
+          ref={innerRef}
           className={inputClasses}
           value={value}
           defaultValue={defaultValue}
+          onChange={handleChange}
           {...props}
+          aria-invalid={ariaInvalid}
         />
         {showClear && (
           <button
             type="button"
-            onClick={onClear}
+            onClick={handleClear}
             aria-label="Wyczyść"
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-muted-hover transition-colors"
+            className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <X className="h-3.5 w-3.5 text-muted-foreground" />
+            <X aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
           </button>
         )}
         {showTrailing && (

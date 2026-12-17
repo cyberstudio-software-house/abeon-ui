@@ -20,15 +20,14 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange" | "children"> {
   options: ComboboxOption[];
   value?: string;
   onChange: (value: string | undefined) => void;
   placeholder?: string;
   searchPlaceholder?: string;
   emptyText?: string;
-  disabled?: boolean;
-  className?: string;
 }
 
 const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
@@ -37,11 +36,11 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       options,
       value,
       onChange,
-      placeholder = "Wybierz...",
-      searchPlaceholder = "Szukaj...",
+      placeholder = "Wybierz…",
+      searchPlaceholder = "Szukaj…",
       emptyText = "Brak wyników.",
-      disabled,
       className,
+      ...triggerProps
     },
     ref,
   ) => {
@@ -52,20 +51,20 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
+            {...triggerProps}
             ref={ref}
             type="button"
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            disabled={disabled}
             className={cn(
               "w-full justify-between font-normal",
               !selected && "text-muted-foreground",
               className,
             )}
           >
-            {selected ? selected.label : placeholder}
-            <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+            <span className="min-w-0 truncate">{selected ? selected.label : placeholder}</span>
+            <ChevronDown aria-hidden="true" className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
@@ -86,12 +85,14 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
                     }}
                   >
                     <Check
+                      aria-hidden="true"
                       className={cn(
                         "mr-2 h-4 w-4",
                         option.value === value ? "opacity-100" : "opacity-0",
                       )}
                     />
                     {option.label}
+                    {option.value === value && <span className="sr-only">, wybrano</span>}
                   </CommandItem>
                 ))}
               </CommandGroup>
