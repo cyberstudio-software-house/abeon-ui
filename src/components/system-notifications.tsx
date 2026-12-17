@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useRef } from "react";
 import { cn } from "../lib/utils";
 import { IconButton } from "./icon-button";
 import { Button } from "./button";
@@ -37,6 +37,13 @@ interface NotificationContextType {
   updateNotification: (id: string, updates: Partial<SystemNotification>) => void;
   removeNotification: (id: string) => void;
   clearAll: () => void;
+  setPaused: (paused: boolean) => void;
+}
+
+interface DismissTimer {
+  remaining: number;
+  start: number;
+  handle?: ReturnType<typeof setTimeout>;
 }
 
 const NotificationContext = createContext<NotificationContextType | null>(null);
@@ -51,6 +58,40 @@ export function useSystemNotifications() {
 
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<SystemNotification[]>([]);
+  const timers = useRef(new Map<string, DismissTimer>());
+  const paused = useRef(false);
+
+  const removeNotification = useCallback((id: string) => {
+    const timer = timers.current.get(id);
+    if (timer?.handle) clearTimeout(timer.handle);
+    timers.current.delete(id);
+    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  }, []);
+
+  const startTimer = useCallback(
+    (id: string, timer: DismissTimer) => {
+      timer.start = Date.now();
+      timer.handle = setTimeout(() => removeNotification(id), timer.remaining);
+    },
+    [removeNotification]
+  );
+
+  const setPaused = useCallback(
+    (next: boolean) => {
+      if (paused.current === next) return;
+      paused.current = next;
+      timers.current.forEach((timer, id) => {
+        if (next) {
+          if (timer.handle) clearTimeout(timer.handle);
+          timer.handle = undefined;
+          timer.remaining -= Date.now() - timer.start;
+        } else {
+          startTimer(id, timer);
+        }
+      });
+    },
+    [startTimer]
+  );
 
   const addNotification = useCallback(
     (notification: Omit<SystemNotification, "id" | "createdAt">) => {
@@ -66,14 +107,14 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
       const duration = notification.duration ?? (notification.type === "loading" ? 0 : 5000);
       if (duration > 0) {
-        setTimeout(() => {
-          setNotifications((prev) => prev.filter((n) => n.id !== id));
-        }, duration);
+        const timer: DismissTimer = { remaining: duration, start: Date.now() };
+        timers.current.set(id, timer);
+        if (!paused.current) startTimer(id, timer);
       }
 
       return id;
     },
-    []
+    [startTimer]
   );
 
   const updateNotification = useCallback((id: string, updates: Partial<SystemNotification>) => {
@@ -82,17 +123,15 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     );
   }, []);
 
-  const removeNotification = useCallback((id: string) => {
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
-  }, []);
-
   const clearAll = useCallback(() => {
+    timers.current.forEach((timer) => timer.handle && clearTimeout(timer.handle));
+    timers.current.clear();
     setNotifications([]);
   }, []);
 
   return (
     <NotificationContext.Provider
-      value={{ notifications, addNotification, updateNotification, removeNotification, clearAll }}
+      value={{ notifications, addNotification, updateNotification, removeNotification, clearAll, setPaused }}
     >
       {children}
     </NotificationContext.Provider>
@@ -138,9 +177,11 @@ const notificationStyles: Record<NotificationType, { icon: string; bg: string; b
 function NotificationItem({
   notification,
   onDismiss,
+  dismissLabel,
 }: {
   notification: SystemNotification;
   onDismiss: () => void;
+  dismissLabel: string;
 }) {
   const Icon = notificationIcons[notification.type];
   const styles = notificationStyles[notification.type];
@@ -155,6 +196,7 @@ function NotificationItem({
     >
       <div className={cn("flex-shrink-0 mt-0.5", styles.icon)}>
         <Icon
+          aria-hidden
           className={cn("h-5 w-5", notification.type === "loading" && "animate-spin")}
         />
       </div>
@@ -188,26 +230,61 @@ function NotificationItem({
           size="sm"
           className="flex-shrink-0 h-6 w-6 -mt-1 -mr-1"
           onClick={onDismiss}
+          aria-label={dismissLabel}
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-3.5 w-3.5" aria-hidden />
         </IconButton>
       )}
     </div>
   );
 }
 
-export function SystemNotificationPanel() {
-  const { notifications, removeNotification, clearAll } = useSystemNotifications();
+export interface SystemNotificationPanelProps {
+  dismissLabel?: string;
+}
 
-  if (notifications.length === 0) return null;
+export function SystemNotificationPanel({ dismissLabel = "Zamknij powiadomienie" }: SystemNotificationPanelProps = {}) {
+  const { notifications, removeNotification, clearAll, setPaused } = useSystemNotifications();
+  const hovered = useRef(false);
+  const focused = useRef(false);
+  const sync = () => setPaused(hovered.current || focused.current);
+  const isEmpty = notifications.length === 0;
+
+  React.useEffect(() => {
+    if (!isEmpty) return;
+    hovered.current = false;
+    focused.current = false;
+    setPaused(false);
+  }, [isEmpty, setPaused]);
 
   return (
-    <div className="fixed bottom-6 right-6 w-96 z-50 animate-fade-in">
-      <div className="bg-background border border-border rounded-xl shadow-lg overflow-hidden">
-        {/* Header */}
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-96"
+      onMouseEnter={() => {
+        hovered.current = true;
+        sync();
+      }}
+      onMouseLeave={() => {
+        hovered.current = false;
+        sync();
+      }}
+      onFocus={() => {
+        focused.current = true;
+        sync();
+      }}
+      onBlur={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+        focused.current = false;
+        sync();
+      }}
+    >
+      {notifications.length > 0 && (
+      <div className="bg-background border border-border rounded-xl shadow-lg overflow-hidden animate-fade-in">
         <div className="px-4 py-3 bg-muted/50 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="h-4 w-4 text-muted-foreground" />
+            <Bell className="h-4 w-4 text-muted-foreground" aria-hidden />
             <span className="text-body font-medium">
               Powiadomienia ({notifications.length})
             </span>
@@ -219,23 +296,24 @@ export function SystemNotificationPanel() {
               className="h-7 text-caption text-muted-foreground"
               onClick={clearAll}
             >
-              <Trash2 className="h-3.5 w-3.5 mr-1" />
+              <Trash2 className="h-3.5 w-3.5 mr-1" aria-hidden />
               Wyczyść
             </Button>
           )}
         </div>
 
-        {/* Notifications list */}
         <div className="max-h-80 overflow-y-auto p-3 space-y-2">
           {notifications.map((notification) => (
             <NotificationItem
               key={notification.id}
               notification={notification}
               onDismiss={() => removeNotification(notification.id)}
+              dismissLabel={dismissLabel}
             />
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }
