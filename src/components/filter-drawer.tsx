@@ -83,12 +83,15 @@ export function FilterDrawer({
 }: FilterDrawerProps) {
   const t = { ...defaultLabels, ...labels };
   const [open, setOpen] = React.useState(false);
+  const idPrefix = React.useId();
+  const fieldId = (id: string) => `${idPrefix}-${id}`;
 
-  const handleFieldChange = (fieldId: string, value: string | boolean) => {
-    onChange({ ...values, [fieldId]: value });
+  const handleFieldChange = (key: string, value: string | boolean) => {
+    onChange({ ...values, [key]: value });
   };
 
-  const handleApply = () => {
+  const handleApply = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     onApply();
     setOpen(false);
   };
@@ -100,7 +103,7 @@ export function FilterDrawer({
       <SheetTrigger asChild>
         {trigger || (
           <Button variant="secondary" className="gap-2">
-            <Filter className="h-4 w-4" />
+            <Filter className="h-4 w-4" aria-hidden />
             {t.triggerLabel}
             {activeFiltersCount > 0 && (
               <span className="ml-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold text-primary-foreground">
@@ -110,18 +113,19 @@ export function FilterDrawer({
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px]">
+      <SheetContent className="w-full sm:max-w-lg">
         <SheetHeader>
           <SheetTitle>{t.title}</SheetTitle>
           <SheetDescription>{t.description}</SheetDescription>
         </SheetHeader>
+        <form onSubmit={handleApply}>
         <div className="grid gap-4 py-6">
           {fields.map((field) => (
             <div key={field.id} className="space-y-2">
-              <Label htmlFor={field.id}>{field.label}</Label>
+              <Label htmlFor={fieldId(field.id)}>{field.label}</Label>
               {field.type === "text" && (
                 <Input
-                  id={field.id}
+                  id={fieldId(field.id)}
                   value={(values[field.id] as string) || ""}
                   onChange={(e) => handleFieldChange(field.id, e.target.value)}
                   placeholder={field.placeholder}
@@ -132,7 +136,7 @@ export function FilterDrawer({
                   value={(values[field.id] as string) || ""}
                   onValueChange={(value) => handleFieldChange(field.id, value)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={fieldId(field.id)}>
                     <SelectValue
                       placeholder={field.placeholder || t.selectPlaceholder}
                     />
@@ -149,14 +153,14 @@ export function FilterDrawer({
               {field.type === "checkbox" && (
                 <div className="flex items-center space-x-2">
                   <Checkbox
-                    id={field.id}
+                    id={fieldId(field.id)}
                     checked={Boolean(values[field.id])}
                     onCheckedChange={(checked) =>
                       handleFieldChange(field.id, Boolean(checked))
                     }
                   />
                   <label
-                    htmlFor={field.id}
+                    htmlFor={fieldId(field.id)}
                     className="text-body text-foreground-secondary"
                   >
                     {field.placeholder}
@@ -165,7 +169,7 @@ export function FilterDrawer({
               )}
               {field.type === "date" && (
                 <Input
-                  id={field.id}
+                  id={fieldId(field.id)}
                   type="date"
                   value={(values[field.id] as string) || ""}
                   onChange={(e) => handleFieldChange(field.id, e.target.value)}
@@ -175,11 +179,12 @@ export function FilterDrawer({
           ))}
         </div>
         <SheetFooter className="gap-2">
-          <Button variant="secondary" onClick={onReset}>
+          <Button type="button" variant="secondary" onClick={onReset}>
             {t.resetButton}
           </Button>
-          <Button onClick={handleApply}>{t.applyButton}</Button>
+          <Button type="submit">{t.applyButton}</Button>
         </SheetFooter>
+        </form>
       </SheetContent>
     </Sheet>
   );
