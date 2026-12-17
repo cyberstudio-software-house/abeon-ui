@@ -2,7 +2,7 @@ import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "../components/toast";
 
-const TOAST_LIMIT = 1;
+const TOAST_LIMIT = 3;
 const TOAST_REMOVE_DELAY = 1000000;
 
 type ToasterToast = ToastProps & {
@@ -164,7 +164,7 @@ function toast({ ...props }: Toast) {
 }
 
 function toastError(title: string, description?: React.ReactNode) {
-  return toast({ variant: "error", type: "foreground", duration: 8000, title, description });
+  return toast({ variant: "error", type: "foreground", duration: Infinity, title, description });
 }
 
 function useToast() {
