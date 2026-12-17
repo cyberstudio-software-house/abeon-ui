@@ -66,24 +66,25 @@ export function UserMenu({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
+          type="button"
           className={cn(
-            "flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors",
+            "flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             className,
           )}
-          aria-label={user.name}
+          aria-label={`Menu użytkownika: ${user.name}`}
         >
           {user.avatarUrl ? (
             <img
               src={user.avatarUrl}
-              alt={user.name}
+              alt=""
               className="h-7 w-7 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
+            <div aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
               {user.initials}
             </div>
           )}
-          <ChevronDown className="h-3 w-3 hidden md:block text-foreground" />
+          <ChevronDown className="h-3 w-3 hidden md:block text-foreground" aria-hidden />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align} className="w-56">

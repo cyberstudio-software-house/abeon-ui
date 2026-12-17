@@ -49,6 +49,8 @@ export interface TopbarProps {
   onNotificationReadAll: () => void;
   onSignOut: () => void;
   onSearch?: (query: string) => void;
+  /** Opens the app's search, usually the command palette. When given, the search buttons call it instead of opening the built-in field. */
+  onSearchOpen?: () => void;
   onMenuOpen?: () => void;
   notificationsPageUrl?: string;
   profileUrl?: string;
@@ -57,6 +59,8 @@ export interface TopbarProps {
   prefetchOnHover?: boolean;
   className?: string;
 }
+
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const defaultCategories: AppCategory[] = [
   { label: "Wszystkie", appIds: [] },
@@ -92,6 +96,7 @@ export function Topbar({
   onNotificationReadAll,
   onSignOut,
   onSearch,
+  onSearchOpen,
   onMenuOpen,
   notificationsPageUrl,
   profileUrl,
@@ -102,6 +107,10 @@ export function Topbar({
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const desktopSearchClass =
+    "hidden md:flex items-center gap-2 h-9 w-80 rounded-md border border-input bg-transparent px-3 text-body text-muted-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const mobileIconButtonClass =
+    "inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   const categories = appCategories && appCategories.length > 0 ? appCategories : defaultCategories;
   const currentApp = apps.find((app) => app.id === currentAppId);
 
@@ -127,74 +136,85 @@ export function Topbar({
       )}
     >
       <button
-        className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        type="button"
+        className={mobileIconButtonClass}
         onClick={onMenuOpen}
         aria-label="Otwórz menu"
       >
-        <Menu className="h-5 w-5" />
+        <Menu className="h-5 w-5" aria-hidden />
       </button>
 
-      <Popover open={searchOpen} onOpenChange={setSearchOpen}>
-        <PopoverTrigger asChild>
-          <button
-            className="hidden md:flex items-center gap-2 h-9 w-80 rounded-md border border-input bg-transparent px-3 text-body text-muted-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Search className="h-4 w-4 shrink-0" />
-            <span className="flex-1 text-left">Szukaj...</span>
-          </button>
-        </PopoverTrigger>
-        <PopoverContent align="start" className="w-96 p-0" sideOffset={8}>
-          <div className="border-b border-border">
-            <div className="flex items-center px-3">
-              <Search className="h-4 w-4 text-muted-foreground shrink-0" />
-              <input
-                type="text"
-                placeholder="Szukaj..."
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
-                autoFocus
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setSearchOpen(false);
-                }}
-              />
+      {onSearchOpen ? (
+        <button type="button" onClick={onSearchOpen} className={desktopSearchClass}>
+          <Search className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="flex-1 text-left">Szukaj...</span>
+        </button>
+      ) : (
+        <Popover open={searchOpen} onOpenChange={setSearchOpen}>
+          <PopoverTrigger asChild>
+            <button type="button" className={desktopSearchClass}>
+              <Search className="h-4 w-4 shrink-0" aria-hidden />
+              <span className="flex-1 text-left">Szukaj...</span>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-96 p-0" sideOffset={8}>
+            <div className="border-b border-border">
+              <div className="flex items-center px-3">
+                <Search className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden />
+                <input
+                  type="search"
+                  aria-label="Szukaj"
+                  placeholder="Szukaj..."
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
+                  autoFocus
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setSearchOpen(false);
+                  }}
+                />
+              </div>
             </div>
-          </div>
-          <div className="p-3 text-body text-muted-foreground text-center">
-            Zacznij pisać, aby wyszukać...
-          </div>
-        </PopoverContent>
-      </Popover>
+            <div className="p-3 text-body text-muted-foreground text-center">
+              Zacznij pisać, aby wyszukać...
+            </div>
+          </PopoverContent>
+        </Popover>
+      )}
 
       <div className="flex-1" />
 
-      <Popover>
-        <PopoverTrigger asChild>
-          <button
-            className="inline-flex md:hidden items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Szukaj"
-          >
-            <Search className="h-5 w-5" />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent align="end" className="w-72 p-0" sideOffset={8}>
-          <div className="border-b border-border">
-            <div className="flex items-center px-3">
-              <Search className="h-4 w-4 text-muted-foreground shrink-0" />
-              <input
-                type="text"
-                placeholder="Szukaj..."
-                onChange={(e) => onSearch?.(e.target.value)}
-                className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
-                autoFocus
-              />
+      {onSearchOpen ? (
+        <button type="button" onClick={onSearchOpen} className={mobileIconButtonClass} aria-label="Szukaj">
+          <Search className="h-5 w-5" aria-hidden />
+        </button>
+      ) : (
+        <Popover>
+          <PopoverTrigger asChild>
+            <button type="button" className={mobileIconButtonClass} aria-label="Szukaj">
+              <Search className="h-5 w-5" aria-hidden />
+            </button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-72 p-0" sideOffset={8}>
+            <div className="border-b border-border">
+              <div className="flex items-center px-3">
+                <Search className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden />
+                <input
+                  type="search"
+                  aria-label="Szukaj"
+                  placeholder="Szukaj..."
+                  onChange={(e) => onSearch?.(e.target.value)}
+                  className="flex-1 bg-transparent py-3 px-3 text-body placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset rounded-sm"
+                  autoFocus
+                />
+              </div>
             </div>
-          </div>
-          <div className="p-3 text-body text-muted-foreground text-center">
-            Zacznij pisać, aby wyszukać...
-          </div>
-        </PopoverContent>
-      </Popover>
+            <div className="p-3 text-body text-muted-foreground text-center">
+              Zacznij pisać, aby wyszukać...
+            </div>
+          </PopoverContent>
+        </Popover>
+      )}
 
       <Popover>
         <PopoverTrigger asChild>
@@ -224,7 +244,7 @@ export function Topbar({
                   <button
                     type="button"
                     onClick={onAppsRetry}
-                    className="mt-2 text-body font-medium text-foreground underline underline-offset-4"
+                    className={cn("mt-2 rounded-sm text-body font-medium text-foreground underline underline-offset-4", focusRing)}
                   >
                     Spróbuj ponownie
                   </button>
@@ -250,6 +270,7 @@ export function Topbar({
                           {...prefetchHandlers(app.url, prefetchOnHover)}
                           className={cn(
                             "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group",
+                            focusRing,
                             isActive && "bg-primary/10 ring-1 ring-primary/20"
                           )}
                         >
@@ -260,6 +281,7 @@ export function Topbar({
                             )}
                           >
                             <AppIcon
+                              aria-hidden
                               className={cn("h-4 w-4", !isActive && "text-muted-foreground")}
                             />
                           </div>
@@ -283,12 +305,13 @@ export function Topbar({
       <Popover>
         <PopoverTrigger asChild>
           <button
+            type="button"
             className="relative inline-flex items-center justify-center rounded-lg h-8 w-8 text-foreground hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Powiadomienia"
+            aria-label={unreadCount > 0 ? `Powiadomienia, nieprzeczytane: ${unreadCount}` : "Powiadomienia"}
           >
-            <Bell className="h-4 w-4" />
+            <Bell className="h-4 w-4" aria-hidden />
             {unreadCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-2xs font-semibold text-destructive-foreground">
+              <span aria-hidden className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-2xs font-semibold text-destructive-foreground">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}
@@ -299,8 +322,9 @@ export function Topbar({
             <h4 className="font-semibold text-body">Powiadomienia</h4>
             {unreadCount > 0 && (
               <button
+                type="button"
                 onClick={onNotificationReadAll}
-                className="text-label text-primary font-medium hover:underline"
+                className={cn("rounded-sm text-label text-primary font-medium hover:underline", focusRing)}
               >
                 Oznacz wszystkie
               </button>
@@ -314,7 +338,7 @@ export function Topbar({
                   <button
                     type="button"
                     onClick={onNotificationsRetry}
-                    className="mt-2 text-body font-medium text-foreground underline underline-offset-4"
+                    className={cn("mt-2 rounded-sm text-body font-medium text-foreground underline underline-offset-4", focusRing)}
                   >
                     Spróbuj ponownie
                   </button>
@@ -332,6 +356,8 @@ export function Topbar({
                     onClick={() => onNotificationRead(notification.id)}
                     className={cn(
                       "flex w-full items-start gap-3 px-4 py-3 text-left cursor-pointer border-b border-border last:border-0 transition-colors no-underline text-foreground",
+                      focusRing,
+                      "focus-visible:ring-inset",
                       notification.read ? "hover:bg-muted-hover/30" : "hover:bg-muted-hover/50 bg-muted-hover/10"
                     )}
                   >
@@ -355,7 +381,7 @@ export function Topbar({
             <div className="border-t border-border p-2">
               <a
                 href={notificationsPageUrl}
-                className="flex items-center justify-center gap-2 w-full rounded-lg px-3 py-2 text-body font-medium text-primary hover:bg-primary/10 transition-colors"
+                className={cn("flex items-center justify-center gap-2 w-full rounded-lg px-3 py-2 text-body font-medium text-primary hover:bg-primary/10 transition-colors", focusRing)}
               >
                 Zobacz wszystkie powiadomienia
                 <ArrowRight className="h-4 w-4" />
@@ -367,8 +393,12 @@ export function Topbar({
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
+          <button
+            type="button"
+            aria-label={`Menu użytkownika: ${user.name}`}
+            className="flex items-center gap-1 md:gap-2 px-1 md:px-2 rounded-lg hover:bg-muted-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-muted text-body font-medium text-primary-muted-foreground">
               {user.initials}
             </div>
             <ChevronDown className="h-3 w-3 hidden md:block text-foreground" />

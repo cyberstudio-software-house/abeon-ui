@@ -84,7 +84,7 @@ export function AppSwitcher({
                         {...prefetchHandlers(app.url, prefetchOnHover)}
                         onClick={() => setOpen(false)}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group no-underline",
+                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           app.id === currentAppId && "bg-primary-muted ring-1 ring-primary/20"
                         )}
                       >
@@ -97,6 +97,7 @@ export function AppSwitcher({
                           )}
                         >
                           <AppIcon
+                            aria-hidden
                             className={cn(
                               "h-5 w-5",
                               app.id !== currentAppId && "text-muted-foreground"
