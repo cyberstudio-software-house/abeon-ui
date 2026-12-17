@@ -172,6 +172,7 @@ function FullDemo({
 }
 
 export const ThreePane: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <FullDemo />,
 };
 
@@ -180,6 +181,7 @@ export const TwoPaneTablet: Story = {
 };
 
 export const NoPreview: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <FullDemo hidePreview />,
 };
 

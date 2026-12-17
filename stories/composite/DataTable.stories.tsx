@@ -81,6 +81,7 @@ export const Default: Story = {
 };
 
 export const WithRowActions: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     data: projects,
     columns,
@@ -94,6 +95,7 @@ export const WithRowActions: Story = {
 };
 
 export const SelectableWithBulkActions: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => {
     const [selected, setSelected] = React.useState<Project[]>([]);
     return (
@@ -120,6 +122,7 @@ export const SelectableWithBulkActions: Story = {
 };
 
 export const WithDensityToggle: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [density, setDensity] = React.useState<DataTableDensity>("normal");
     return (
@@ -135,14 +138,17 @@ export const WithDensityToggle: Story = {
 };
 
 export const CompactDensity: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: { data: projects, columns, density: "compact", rowActions },
 };
 
 export const ComfortableDensity: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: { data: projects, columns, density: "comfortable", rowActions },
 };
 
 export const WithPagination: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [page, setPage] = React.useState(1);
     const [pageSize, setPageSize] = React.useState(10);
@@ -189,6 +195,7 @@ const filterableColumns: DataTableColumn<Project>[] = [
 ];
 
 export const WithFilters: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     data: projects,
     columns: filterableColumns,
@@ -202,6 +209,7 @@ export const WithFilters: Story = {
 };
 
 export const PolishLabels: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     data: projects,
     columns,

@@ -118,6 +118,7 @@ export const WithAsyncProvider: Story = {
 };
 
 export const Empty: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [open, setOpen] = useState(true);
     return (

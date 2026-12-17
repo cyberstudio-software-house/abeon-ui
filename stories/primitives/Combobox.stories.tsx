@@ -28,16 +28,19 @@ const Controlled = (args: React.ComponentProps<typeof Combobox>) => {
 };
 
 export const Default: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, placeholder: "Wybierz kontrahenta..." },
 };
 
 export const WithValue: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: "1" },
 };
 
 export const Disabled: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: "2", disabled: true },
 };

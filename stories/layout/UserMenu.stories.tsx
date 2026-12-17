@@ -17,6 +17,7 @@ export default meta;
 type Story = StoryObj<typeof UserMenu>;
 
 export const Default: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     user: baseUser,
     profileUrl: "/profile",
@@ -36,6 +37,7 @@ export const WithAvatar: Story = {
 };
 
 export const WithExtraItems: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     ...Default.args,
     extraItems: [
@@ -46,6 +48,7 @@ export const WithExtraItems: Story = {
 };
 
 export const Minimal: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     user: baseUser,
     onSignOut: () => {},

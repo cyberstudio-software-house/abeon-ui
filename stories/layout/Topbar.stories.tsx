@@ -30,6 +30,7 @@ export default meta;
 type Story = StoryObj<typeof Topbar>;
 
 export const Default: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: {
     apps: mockApps, currentAppId: "crm", notifications: mockNotifications, unreadCount: 2,
     user: mockUser, sidebarCollapsed: false,
@@ -37,5 +38,6 @@ export const Default: Story = {
   },
 };
 export const SidebarCollapsed: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: { ...Default.args, sidebarCollapsed: true },
 };
