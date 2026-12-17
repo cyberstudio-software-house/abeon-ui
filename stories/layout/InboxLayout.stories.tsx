@@ -51,7 +51,7 @@ function FoldersPane({ activeId, onSelect }: { activeId: string; onSelect: (id: 
                     {f.label}
                   </span>
                   {f.count !== undefined && (
-                    <span className="text-caption opacity-70">{f.count}</span>
+                    <span className="text-caption">{f.count}</span>
                   )}
                 </button>
               </li>

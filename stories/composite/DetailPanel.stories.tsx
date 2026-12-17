@@ -98,13 +98,13 @@ export const FullContractor: Story = {
               <>
                 <Badge
                   variant="outline"
-                  className="bg-emerald-500/10 text-emerald-700 border-emerald-500/30"
+                  className="bg-success-muted text-success-muted-foreground border-success/30"
                 >
                   Segment A
                 </Badge>
                 <Badge
                   variant="outline"
-                  className="bg-blue-500/10 text-blue-600 border-blue-500/20"
+                  className="bg-primary-muted text-primary-muted-foreground border-primary/20"
                 >
                   <CheckCircle2 className="h-3 w-3 mr-1" />
                   W terminie
@@ -181,7 +181,7 @@ export const FullContractor: Story = {
                         <span className="flex items-center gap-2">
                           <span>{(15000 + i * 1200).toLocaleString("pl-PL")} PLN</span>
                           {i % 2 === 0 ? (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px]">
+                            <Badge variant="outline" className="bg-success-muted text-success-muted-foreground border-success/20 text-2xs">
                               <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />
                               Opłacona
                             </Badge>
