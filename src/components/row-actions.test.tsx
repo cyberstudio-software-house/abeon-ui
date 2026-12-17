@@ -34,13 +34,14 @@ describe("RowActions", () => {
 });
 
 describe("Field", () => {
-  it("labels the control and shows the error instead of the hint", () => {
+  it("labels the control and shows the error next to the hint", () => {
     const { rerender } = render(<Field id="slug" label="Adres" hint="Bez polskich znaków"><Input id="slug" compact /></Field>);
     expect(screen.getByLabelText("Adres")).toHaveClass("h-8");
     expect(screen.getByText("Bez polskich znaków")).toBeInTheDocument();
 
     rerender(<Field id="slug" label="Adres" hint="Bez polskich znaków" error="Zajęty"><Input id="slug" compact /></Field>);
     expect(screen.getByText("Zajęty")).toBeInTheDocument();
-    expect(screen.queryByText("Bez polskich znaków")).not.toBeInTheDocument();
+    expect(screen.getByText("Bez polskich znaków")).toBeInTheDocument();
+    expect(screen.getByLabelText("Adres")).toHaveAttribute("aria-describedby", "slug-hint slug-error");
   });
 });
