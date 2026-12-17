@@ -30,21 +30,25 @@ const Controlled = (args: React.ComponentProps<typeof MultiSelect>) => {
 };
 
 export const Default: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: [] },
 };
 
 export const WithValue: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm", "finance"] },
 };
 
 export const Overflow: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm", "finance", "hr", "ecommerce", "spedycja"], maxDisplay: 2 },
 };
 
 export const Disabled: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: (args) => <Controlled {...args} />,
   args: { options, value: ["crm"], disabled: true },
 };

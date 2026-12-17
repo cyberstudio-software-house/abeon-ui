@@ -13,6 +13,7 @@ type Story = StoryObj<typeof ScrollArea>;
 const tags = Array.from({ length: 50 }, (_, i) => `Tag ${i + 1}`);
 
 export const Vertical: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => (
     <ScrollArea className="h-72 w-48 rounded-md border p-3" label="Tagi">
       <h4 className="mb-2 text-body font-semibold">Tagi</h4>
@@ -27,6 +28,7 @@ export const Vertical: Story = {
 };
 
 export const Horizontal: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => (
     <ScrollArea className="w-[480px] whitespace-nowrap rounded-md border" label="Galeria zdjęć">
       <div className="flex w-max gap-3 p-3">
@@ -47,6 +49,7 @@ export const Horizontal: Story = {
 };
 
 export const ChatMessages: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => (
     <ScrollArea className="h-80 w-[420px] rounded-md border p-4" label="Wiadomości">
       <div className="space-y-3">

@@ -7,6 +7,8 @@ import "@fontsource-variable/outfit";
 import "../tokens.css";
 import "../src/storybook.css";
 
+document.documentElement.lang = "pl";
+
 const preview: Preview = {
   decorators: [
     withThemeByClassName({
@@ -22,6 +24,7 @@ const preview: Preview = {
   ],
   parameters: {
     layout: "centered",
+    a11y: { test: "error" },
   },
 };
 

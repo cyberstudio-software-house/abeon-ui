@@ -95,9 +95,9 @@ export const Default: Story = {
           <h1 className="text-body font-semibold">Klienci</h1>
         </header>
         <HelperNote />
-        <main className="p-4 text-body text-muted-foreground">
+        <div className="p-4 text-body text-muted-foreground">
           Treść strony — kliknij ikonę po lewej, aby zwinąć/rozwinąć sidebar.
-        </main>
+        </div>
       </SidebarInset>
     </SidebarProvider>
   ),

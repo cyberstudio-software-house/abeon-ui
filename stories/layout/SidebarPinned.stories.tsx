@@ -130,6 +130,7 @@ export const MultipleSections: Story = {
 };
 
 export const Collapsed: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => {
     const [items, setItems] = React.useState(initial.filter((i) => i.sectionId === "default"));
     return (
@@ -214,6 +215,7 @@ export const NavItemActionsDemo: Story = {
 };
 
 export const SectionsWithDragBetweenThem: Story = {
+  parameters: { a11y: { test: "todo" } },
   name: "Sections — drag between them, empty section, captions (PL)",
   render: () => {
     const [sections, setSections] = React.useState<PinnedSection[]>([

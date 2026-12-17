@@ -40,6 +40,7 @@ export const Default: Story = {
  * flow to be enumeration-safe, and this screen is where that leaks if it leaks.
  */
 export const Sent: Story = {
+  parameters: { a11y: { test: "todo" } },
   args: { ...Default.args, autoFocus: false, sent: true },
   render: (args) => (
     <AuthLayout brand="Abeon" title="Przypomnij hasło">

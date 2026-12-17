@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Progress>;
 export const Default: Story = {
   render: () => (
     <div className="w-80">
-      <Progress value={62} aria-label="Postęp" />
+      <Progress aria-label="Postęp" value={62} />
     </div>
   ),
 };
@@ -21,11 +21,11 @@ export const Default: Story = {
 export const Steps: Story = {
   render: () => (
     <div className="w-80 space-y-4">
-      <Progress value={0} aria-label="Postęp" />
-      <Progress value={25} aria-label="Postęp" />
-      <Progress value={50} aria-label="Postęp" />
-      <Progress value={75} aria-label="Postęp" />
-      <Progress value={100} aria-label="Postęp" />
+      <Progress aria-label="Postęp 0%" value={0} />
+      <Progress aria-label="Postęp 25%" value={25} />
+      <Progress aria-label="Postęp 50%" value={50} />
+      <Progress aria-label="Postęp 75%" value={75} />
+      <Progress aria-label="Postęp 100%" value={100} />
     </div>
   ),
 };
@@ -41,7 +41,7 @@ export const Animated: Story = {
     }, []);
     return (
       <div className="w-80 space-y-2">
-        <Progress value={value} aria-label="Postęp" />
+        <Progress aria-label="Postęp" value={value} />
         <p className="text-caption text-muted-foreground text-right">{value}%</p>
       </div>
     );

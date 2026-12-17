@@ -12,18 +12,18 @@ export default meta;
 type Story = StoryObj<typeof Checkbox>;
 
 export const Default: Story = {
-  render: () => <Checkbox id="default" />,
+  render: () => <Checkbox id="default" aria-label="Zaznacz" />,
 };
 
 export const Checked: Story = {
-  render: () => <Checkbox id="checked" defaultChecked />,
+  render: () => <Checkbox id="checked" defaultChecked aria-label="Zaznaczone" />,
 };
 
 export const Disabled: Story = {
   render: () => (
     <div className="flex items-center gap-3">
-      <Checkbox id="d1" disabled />
-      <Checkbox id="d2" disabled defaultChecked />
+      <Checkbox id="d1" disabled aria-label="Niedostępne" />
+      <Checkbox id="d2" disabled defaultChecked aria-label="Niedostępne, zaznaczone" />
     </div>
   ),
 };

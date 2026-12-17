@@ -17,5 +17,5 @@ const meta: Meta<typeof NotificationCenter> = {
 export default meta;
 type Story = StoryObj<typeof NotificationCenter>;
 
-export const WithUnread: Story = { args: { notifications: mockNotifications, unreadCount: 2, onRead: () => {}, onReadAll: () => {}, notificationsPageUrl: "/notifications" } };
+export const WithUnread: Story = { parameters: { a11y: { test: "todo" } }, args: { notifications: mockNotifications, unreadCount: 2, onRead: () => {}, onReadAll: () => {}, notificationsPageUrl: "/notifications" } };
 export const Empty: Story = { args: { notifications: [], unreadCount: 0, onRead: () => {}, onReadAll: () => {} } };

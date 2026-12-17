@@ -38,25 +38,31 @@ const Demo = ({
 };
 
 export const Default: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo />,
 };
 
 export const FirstPage: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo initialPage={1} />,
 };
 
 export const MiddlePage: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo initialPage={12} initialSize={50} total={1500} />,
 };
 
 export const LastPage: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo initialPage={50} initialSize={25} total={1248} />,
 };
 
 export const FewItems: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo total={8} />,
 };
 
 export const CustomPageSizes: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => <Demo pageSizeOptions={[5, 15, 30, 60]} initialSize={15} />,
 };

@@ -33,7 +33,8 @@ registry.register<HeroBlock>("hero", ({ block }) => (
 ));
 
 registry.register<CalloutBlock>("callout", ({ block }) => (
-  <aside
+  <div
+    role="note"
     className={
       block.props.tone === "warning"
         ? "border-l-4 border-warning bg-warning/10 px-6 py-4 my-4"
@@ -41,7 +42,7 @@ registry.register<CalloutBlock>("callout", ({ block }) => (
     }
   >
     {block.props.text}
-  </aside>
+  </div>
 ));
 
 registry.register<QuoteBlock>("quote", ({ block }) => (
@@ -107,6 +108,7 @@ export const Selectable: Story = {
 };
 
 export const UnknownBlockFallback: Story = {
+  parameters: { a11y: { test: "todo" } },
   render: () => {
     const blocksWithUnknown: DemoBlock[] = [
       ...blocks,
