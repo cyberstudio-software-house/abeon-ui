@@ -43,6 +43,15 @@ function SaveBar({
     wasDirty.current = dirty;
   }, [dirty, savedMessage, discardedMessage]);
 
+  React.useEffect(() => {
+    const root = document.documentElement;
+    if (!dirty || !rootRef.current) return;
+    root.style.setProperty("--app-shell-scroll-padding-bottom", `${rootRef.current.offsetHeight + 24}px`);
+    return () => {
+      root.style.removeProperty("--app-shell-scroll-padding-bottom");
+    };
+  }, [dirty]);
+
   return (
     <div
       ref={rootRef}

@@ -47,6 +47,13 @@ describe("FilterBar", () => {
 });
 
 describe("SaveBar", () => {
+  it("reserves scroll padding while it is open", () => {
+    const { rerender } = render(<SaveBar dirty onSave={() => {}} />);
+    expect(document.documentElement.style.getPropertyValue("--app-shell-scroll-padding-bottom")).not.toBe("");
+    rerender(<SaveBar dirty={false} onSave={() => {}} />);
+    expect(document.documentElement.style.getPropertyValue("--app-shell-scroll-padding-bottom")).toBe("");
+  });
+
   it("is hidden from everyone until there is something to save", () => {
     const save = vi.fn();
     const { rerender } = render(<SaveBar dirty={false} onSave={save} />);
