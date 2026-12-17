@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ListOrdered,
   Wand2,
+  X,
 } from "lucide-react";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
@@ -70,6 +71,8 @@ export interface AIGenerateDialogLabels {
   generatingPhase4?: string;
   overwriteWarning?: string;
   removeSection?: string;
+  outlineError?: string;
+  generateError?: string;
 }
 
 const defaultDialogLabels: Required<AIGenerateDialogLabels> = {
@@ -93,6 +96,8 @@ const defaultDialogLabels: Required<AIGenerateDialogLabels> = {
   generatingPhase4: "Kończę artykuł…",
   overwriteWarning: "Obecna treść zostanie zastąpiona treścią wygenerowaną przez AI.",
   removeSection: "Usuń sekcję",
+  outlineError: "Nie udało się przygotować planu. Spróbuj ponownie.",
+  generateError: "Nie udało się wygenerować artykułu. Spróbuj ponownie.",
 };
 
 export interface AIGenerateDialogProps<
@@ -107,11 +112,12 @@ export interface AIGenerateDialogProps<
     tone: TTone;
     length: TLength;
     language: string;
-  }) => Promise<AIOutlineItem[]>;
+  }, signal?: AbortSignal) => Promise<AIOutlineItem[]>;
   /** Async: ask consumer's LLM to generate the article. Receive progress via callback. */
   onGenerate: (
     input: AIGenerateInput<TTone, TLength>,
-    onProgress?: (percent: number) => void
+    onProgress?: (percent: number) => void,
+    signal?: AbortSignal
   ) => Promise<AIGenerateResult>;
   /** Called once generation completes successfully. Receives the generated content. */
   onComplete: (result: AIGenerateResult, input: AIGenerateInput<TTone, TLength>) => void;
@@ -157,6 +163,30 @@ export function AIGenerateDialog<
   const [outline, setOutline] = React.useState<AIOutlineItem[]>([]);
   const [progress, setProgress] = React.useState(0);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const runRef = React.useRef<AbortController | null>(null);
+  const idPrefix = React.useId();
+  const ids = {
+    prompt: `${idPrefix}-prompt`,
+    tone: `${idPrefix}-tone`,
+    length: `${idPrefix}-length`,
+    language: `${idPrefix}-language`,
+  };
+
+  const startRun = () => {
+    runRef.current?.abort();
+    const controller = new AbortController();
+    runRef.current = controller;
+    return controller;
+  };
+
+  React.useEffect(() => () => runRef.current?.abort(), []);
+
+  React.useEffect(() => {
+    if (open) return;
+    runRef.current?.abort();
+    runRef.current = null;
+  }, [open]);
 
   const resetState = React.useCallback(() => {
     setStep("prompt");
@@ -164,25 +194,36 @@ export function AIGenerateDialog<
     setOutline([]);
     setProgress(0);
     setIsLoading(false);
+    setError(null);
     setTone(defaultTone);
     setLength(defaultLength);
     setLanguage(defaultLanguage);
   }, [defaultTone, defaultLength, defaultLanguage]);
 
   const handleClose = (val: boolean) => {
-    if (!val) resetState();
+    if (!val) {
+      runRef.current?.abort();
+      runRef.current = null;
+      resetState();
+    }
     onOpenChange(val);
   };
 
   const handleProposeOutline = async () => {
     if (!prompt.trim()) return;
+    const run = startRun();
     setIsLoading(true);
+    setError(null);
     try {
-      const items = await onProposeOutline({ prompt, tone, length, language });
+      const items = await onProposeOutline({ prompt, tone, length, language }, run.signal);
+      if (run.signal.aborted) return;
       setOutline(items);
       setStep("outline");
+    } catch {
+      if (run.signal.aborted) return;
+      setError(t.outlineError);
     } finally {
-      setIsLoading(false);
+      if (!run.signal.aborted) setIsLoading(false);
     }
   };
 
@@ -191,8 +232,10 @@ export function AIGenerateDialog<
   };
 
   const handleGenerateContent = async () => {
+    const run = startRun();
     setStep("generating");
     setProgress(0);
+    setError(null);
     const input: AIGenerateInput<TTone, TLength> = {
       prompt,
       tone,
@@ -200,16 +243,21 @@ export function AIGenerateDialog<
       language,
       outline,
     };
+    const onProgress = (percent: number) => {
+      if (!run.signal.aborted) setProgress(percent);
+    };
     try {
-      const result = await onGenerate(input, setProgress);
+      const result = await onGenerate(input, onProgress, run.signal);
+      if (run.signal.aborted) return;
       setProgress(100);
       onComplete(result, input);
       resetState();
       onOpenChange(false);
-    } catch (err) {
+    } catch {
+      if (run.signal.aborted) return;
       setStep("outline");
       setProgress(0);
-      throw err;
+      setError(t.generateError);
     }
   };
 
@@ -218,18 +266,25 @@ export function AIGenerateDialog<
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
+            <Sparkles className="h-5 w-5 text-primary" aria-hidden />
             {step === "prompt" && t.titlePrompt}
             {step === "outline" && t.titleOutline}
             {step === "generating" && t.titleGenerating}
           </DialogTitle>
         </DialogHeader>
 
+        {error && (
+          <p role="alert" className="rounded-lg border border-danger/30 bg-danger-muted p-3 text-body text-danger-muted-foreground">
+            {error}
+          </p>
+        )}
+
         {step === "prompt" && (
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>{t.promptLabel}</Label>
+              <Label htmlFor={ids.prompt}>{t.promptLabel}</Label>
               <Textarea
+                id={ids.prompt}
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder={t.promptPlaceholder}
@@ -241,15 +296,16 @@ export function AIGenerateDialog<
             {promptSuggestions && promptSuggestions.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {promptSuggestions.map((s) => (
-                  <Badge
-                    key={s}
-                    variant="outline"
-                    className="cursor-pointer hover:bg-muted-hover transition-colors text-caption"
-                    onClick={() =>
-                      setPrompt((prev) => (prev ? `${prev}. ${s}` : s))
-                    }
-                  >
-                    {s}
+                  <Badge key={s} variant="outline" className="p-0 text-caption">
+                    <button
+                      type="button"
+                      className="rounded-md px-2.5 py-0.5 transition-colors hover:bg-muted-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      onClick={() =>
+                        setPrompt((prev) => (prev ? `${prev}. ${s}` : s))
+                      }
+                    >
+                      {s}
+                    </button>
                   </Badge>
                 ))}
               </div>
@@ -257,12 +313,12 @@ export function AIGenerateDialog<
 
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-caption text-muted-foreground">{t.toneLabel}</Label>
+                <Label htmlFor={ids.tone} className="text-caption text-muted-foreground">{t.toneLabel}</Label>
                 <Select
                   value={tone}
                   onValueChange={(v) => setTone(v as TTone)}
                 >
-                  <SelectTrigger className="h-8 text-caption">
+                  <SelectTrigger id={ids.tone} className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -275,12 +331,12 @@ export function AIGenerateDialog<
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-caption text-muted-foreground">{t.lengthLabel}</Label>
+                <Label htmlFor={ids.length} className="text-caption text-muted-foreground">{t.lengthLabel}</Label>
                 <Select
                   value={length}
                   onValueChange={(v) => setLength(v as TLength)}
                 >
-                  <SelectTrigger className="h-8 text-caption">
+                  <SelectTrigger id={ids.length} className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -293,9 +349,9 @@ export function AIGenerateDialog<
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-caption text-muted-foreground">{t.languageLabel}</Label>
+                <Label htmlFor={ids.language} className="text-caption text-muted-foreground">{t.languageLabel}</Label>
                 <Select value={language} onValueChange={setLanguage}>
-                  <SelectTrigger className="h-8 text-caption">
+                  <SelectTrigger id={ids.language} className="h-8 text-caption">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -345,11 +401,12 @@ export function AIGenerateDialog<
                       </ul>
                     </div>
                     <button
+                      type="button"
                       onClick={() => handleRemoveOutlineItem(item.id)}
-                      className="text-muted-foreground hover:text-danger text-caption opacity-0 group-hover:opacity-100 transition-opacity"
-                      aria-label={t.removeSection}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-danger transition-opacity [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-label={`${t.removeSection}: ${item.heading}`}
                     >
-                      ✕
+                      <X className="h-3.5 w-3.5" aria-hidden />
                     </button>
                   </div>
                 </div>
@@ -367,7 +424,7 @@ export function AIGenerateDialog<
             </div>
             <div className="space-y-2">
               <Progress value={Math.min(progress, 100)} className="h-2" />
-              <p className="text-caption text-center text-muted-foreground">
+              <p aria-live="polite" className="text-caption text-center text-muted-foreground">
                 {progress < 30 && t.generatingPhase1}
                 {progress >= 30 && progress < 60 && t.generatingPhase2}
                 {progress >= 60 && progress < 90 && t.generatingPhase3}
@@ -435,11 +492,13 @@ export interface AITextAction {
 export interface AITextToolbarLabels {
   processing?: string;
   back?: string;
+  toolbar?: string;
 }
 
 const defaultToolbarLabels: Required<AITextToolbarLabels> = {
   processing: "AI przetwarza…",
   back: "Wstecz",
+  toolbar: "Narzędzia AI",
 };
 
 export interface AITextToolbarProps {
@@ -478,29 +537,32 @@ export function AITextToolbar({
       )}
       style={{ top: position.top, left: position.left }}
       role="toolbar"
+      aria-label={t.toolbar}
     >
       {isProcessing ? (
-        <div className="flex items-center gap-2 px-3 py-1.5 text-body text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        <div role="status" className="flex items-center gap-2 px-3 py-1.5 text-body text-muted-foreground">
+          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
           {t.processing}
         </div>
       ) : submenuAction ? (
         <>
           <button
+            type="button"
             onClick={() => setOpenSubmenu(null)}
-            className="p-1.5 rounded-lg hover:bg-muted-hover text-caption"
+            className="p-1.5 rounded-lg hover:bg-muted-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-caption"
             aria-label={t.back}
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           </button>
           {submenuAction.submenu?.map((s) => (
             <button
               key={s.id}
+              type="button"
               onClick={() => {
                 onAction(submenuAction.id, s.id);
                 setOpenSubmenu(null);
               }}
-              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover text-caption whitespace-nowrap"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-caption whitespace-nowrap"
             >
               {s.label}
             </button>
@@ -508,16 +570,17 @@ export function AITextToolbar({
         </>
       ) : (
         <>
-          <div className="flex items-center px-1">
+          <div aria-hidden className="flex items-center px-1">
             <Sparkles className="h-3.5 w-3.5 text-primary mr-1" />
           </div>
           {actions.map((a) => (
             <button
               key={a.id}
+              type="button"
               onClick={() =>
                 a.submenu ? setOpenSubmenu(a.id) : onAction(a.id)
               }
-              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover text-caption whitespace-nowrap flex items-center gap-1"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-muted-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-caption whitespace-nowrap flex items-center gap-1"
             >
               {a.icon}
               {a.label}
