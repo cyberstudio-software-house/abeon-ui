@@ -1,7 +1,8 @@
 import React from "react";
+import { useCommandState } from "cmdk";
+import { isEditableTarget } from "../../lib/editable-target";
 import {
   CommandDialog,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -39,6 +40,8 @@ export interface CommandPaletteProps {
   commands: PaletteCommand[];
   /** Empty-state text. */
   empty?: string;
+  /** Shown instead of the empty state while providers are still fetching. */
+  searching?: string;
   /** Input placeholder. */
   placeholder?: string;
   /** Optional pre-filtering — e.g. when palette is opened in a specific app context. */
@@ -66,11 +69,13 @@ export function CommandPalette({
   onOpenChange,
   commands,
   empty = "Brak wyników",
+  searching = "Szukam…",
   placeholder = "Wpisz polecenie lub szukaj...",
   defaultQuery = "",
 }: CommandPaletteProps) {
   const [query, setQuery] = React.useState<string>(defaultQuery);
   const [providerResults, setProviderResults] = React.useState<PaletteCommand[]>([]);
+  const [loading, setLoading] = React.useState(false);
   const providerVersion = React.useRef(0);
 
   React.useEffect(() => {
@@ -92,8 +97,10 @@ export function CommandPalette({
   React.useEffect(() => {
     if (!open || providers.length === 0 || query.trim() === "") {
       setProviderResults([]);
+      setLoading(false);
       return;
     }
+    setLoading(true);
     const version = ++providerVersion.current;
     const timeout = setTimeout(async () => {
       try {
@@ -112,6 +119,7 @@ export function CommandPalette({
       } catch {
         setProviderResults([]);
       }
+      setLoading(false);
     }, DEBOUNCE_MS);
     return () => clearTimeout(timeout);
   }, [open, query, providers]);
@@ -133,8 +141,7 @@ export function CommandPalette({
         value={query}
         onValueChange={setQuery}
       />
-      <CommandList>
-        <CommandEmpty>{empty}</CommandEmpty>
+      <PaletteList>
         {groups.map((group, idx) => (
           <React.Fragment key={group.label ?? `_g${idx}`}>
             {idx > 0 && <CommandSeparator />}
@@ -144,10 +151,10 @@ export function CommandPalette({
                 return (
                   <CommandItem
                     key={cmd.id}
-                    value={`${cmd.title} ${(cmd.keywords ?? []).join(" ")}`}
+                    value={`${cmd.title} ${(cmd.keywords ?? []).join(" ")} ${cmd.id}`}
                     onSelect={() => runCommand(cmd)}
                   >
-                    {Icon ? <Icon className="mr-2 h-4 w-4" /> : null}
+                    {Icon ? <Icon className="mr-2 h-4 w-4" aria-hidden /> : null}
                     <span className="flex-1 truncate">{cmd.title}</span>
                     {cmd.subtitle && (
                       <span className="ml-2 text-caption text-muted-foreground truncate">
@@ -161,8 +168,23 @@ export function CommandPalette({
             </CommandGroup>
           </React.Fragment>
         ))}
-      </CommandList>
+      </PaletteList>
+      <PaletteStatus text={loading ? searching : empty} />
     </CommandDialog>
+  );
+}
+
+function PaletteList({ children }: { children: React.ReactNode }) {
+  const count = useCommandState((state) => state.filtered.count);
+  return <CommandList hidden={count === 0}>{children}</CommandList>;
+}
+
+function PaletteStatus({ text }: { text: string }) {
+  const count = useCommandState((state) => state.filtered.count);
+  return (
+    <div role="status" className={count === 0 ? "py-6 text-center text-body" : "sr-only"}>
+      {count === 0 ? text : null}
+    </div>
   );
 }
 
@@ -202,21 +224,37 @@ function sortByScore(commands: PaletteCommand[]): PaletteCommand[] {
   return [...commands].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 }
 
+/** Window event that asks the mounted palette to open, e.g. from the topbar search. */
+export const COMMAND_PALETTE_OPEN_EVENT = "abeon:command-palette-open";
+
+export function openCommandPalette(): void {
+  window.dispatchEvent(new Event(COMMAND_PALETTE_OPEN_EVENT));
+}
+
 /**
  * Hook for wiring Cmd+K / Ctrl+K to a command palette open state.
  *
  *     const [open, setOpen] = useState(false);
  *     useCommandPaletteShortcut(() => setOpen((prev) => !prev));
+ *
+ * Also toggles on `COMMAND_PALETTE_OPEN_EVENT`; the palette is modal, so nothing can
+ * send that event while it is open. Ignores the shortcut inside other editable fields.
  */
 export function useCommandPaletteShortcut(toggle: () => void): void {
   React.useEffect(() => {
     const handler = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        toggle();
-      }
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      const inPalette = event.target instanceof Element && event.target.closest("[cmdk-root]") !== null;
+      if (isEditableTarget(event.target) && !inPalette) return;
+      event.preventDefault();
+      toggle();
     };
+    const open = () => toggle();
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    window.addEventListener(COMMAND_PALETTE_OPEN_EVENT, open);
+    return () => {
+      window.removeEventListener("keydown", handler);
+      window.removeEventListener(COMMAND_PALETTE_OPEN_EVENT, open);
+    };
   }, [toggle]);
 }

@@ -1,9 +1,9 @@
-import { beforeAll, describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import React from "react";
 import { Check } from "lucide-react";
 
-import { CommandPalette, type PaletteCommand } from "./command-palette";
+import { CommandPalette, openCommandPalette, useCommandPaletteShortcut, type PaletteCommand } from "./command-palette";
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -47,5 +47,61 @@ describe("CommandPalette icons", () => {
 
     expect(iconOf("Named")).toBeNull();
     expect(iconOf("Bare")).toBeNull();
+  });
+});
+
+describe("CommandPalette states", () => {
+  it("says it is searching, not that nothing was found, while a provider fetches", async () => {
+    let resolve: (value: PaletteCommand[]) => void = () => {};
+    const provider = vi.fn(() => new Promise<PaletteCommand[]>((r) => (resolve = r)));
+    render(
+      <CommandPalette open onOpenChange={() => {}} commands={[{ id: "p", title: "Treści", provider }]} defaultQuery="kon" />,
+    );
+
+    expect(await screen.findByText("Szukam…")).toBeInTheDocument();
+    expect(screen.queryByText("Brak wyników")).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
+
+    await waitFor(() => expect(provider).toHaveBeenCalled());
+    await act(async () => resolve([]));
+    expect(await screen.findByText("Brak wyników")).toBeInTheDocument();
+  });
+
+  it("hides the empty listbox, so it never lacks options", () => {
+    render(<CommandPalette open onOpenChange={() => {}} commands={[]} />);
+
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("Brak wyników");
+  });
+
+  it("keeps commands with the same title apart", () => {
+    renderPalette([
+      { id: "crm.settings", title: "Ustawienia", run: () => {} },
+      { id: "cms.settings", title: "Ustawienia", run: () => {} },
+    ]);
+
+    const values = screen.getAllByRole("option").map((option) => option.getAttribute("data-value"));
+    expect(new Set(values).size).toBe(2);
+  });
+});
+
+describe("useCommandPaletteShortcut", () => {
+  function Probe({ toggle }: { toggle: () => void }) {
+    useCommandPaletteShortcut(toggle);
+    return <input aria-label="Pole" />;
+  }
+
+  it("toggles on Ctrl+K and on the open event, but not inside a text field", () => {
+    const toggle = vi.fn();
+    render(<Probe toggle={toggle} />);
+
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    expect(toggle).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(screen.getByLabelText("Pole"), { key: "k", ctrlKey: true });
+    expect(toggle).toHaveBeenCalledTimes(1);
+
+    act(() => openCommandPalette());
+    expect(toggle).toHaveBeenCalledTimes(2);
   });
 });
