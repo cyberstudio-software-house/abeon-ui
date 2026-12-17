@@ -44,4 +44,10 @@ describe("Field", () => {
     expect(screen.getByText("Bez polskich znaków")).toBeInTheDocument();
     expect(screen.getByLabelText("Adres")).toHaveAttribute("aria-describedby", "slug-hint slug-error");
   });
+
+  it("names the menu after the row and tolerates duplicate labels", async () => {
+    wrap(<RowActions itemLabel="O nas" actions={[{ label: "Przenieś", onClick: vi.fn() }, { label: "Przenieś", onClick: vi.fn() }]} />);
+    fireEvent.keyDown(screen.getByRole("button", { name: "Więcej akcji: O nas" }), { key: "Enter" });
+    expect(await screen.findAllByRole("menuitem")).toHaveLength(2);
+  });
 });

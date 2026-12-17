@@ -59,7 +59,7 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
               onPageChange(1);
             }}
           >
-            <SelectTrigger className="h-8 w-[80px]">
+            <SelectTrigger className="h-8 w-[80px]" aria-label={pageSizeLabel}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -74,24 +74,24 @@ const PaginationBar = React.forwardRef<HTMLDivElement, PaginationBarProps>(
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline">{pageOfPagesLabel(page, totalPages)}</span>
+          <span className="sr-only sm:not-sr-only" role="status">{pageOfPagesLabel(page, totalPages)}</span>
           <Button
             variant="outline"
             size="sm"
-            disabled={isFirstPage}
-            onClick={() => onPageChange(page - 1)}
+            aria-disabled={isFirstPage || undefined}
+            onClick={() => !isFirstPage && onPageChange(page - 1)}
             aria-label="Poprzednia strona"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4" aria-hidden />
           </Button>
           <Button
             variant="outline"
             size="sm"
-            disabled={isLastPage}
-            onClick={() => onPageChange(page + 1)}
+            aria-disabled={isLastPage || undefined}
+            onClick={() => !isLastPage && onPageChange(page + 1)}
             aria-label="Następna strona"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4" aria-hidden />
           </Button>
         </div>
       </div>

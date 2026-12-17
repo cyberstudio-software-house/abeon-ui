@@ -11,6 +11,8 @@ export interface SaveBarProps {
   message?: string;
   saveLabel?: string;
   discardLabel?: string;
+  savedMessage?: string;
+  discardedMessage?: string;
   className?: string;
 }
 
@@ -22,30 +24,65 @@ function SaveBar({
   message = "Niezapisane zmiany",
   saveLabel = "Zapisz",
   discardLabel = "Odrzuć",
+  savedMessage = "Zmiany zapisane",
+  discardedMessage = "Zmiany odrzucone",
   className,
 }: SaveBarProps) {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const statusRef = React.useRef<HTMLSpanElement>(null);
+  const lastAction = React.useRef<"save" | "discard" | null>(null);
+  const [closedMessage, setClosedMessage] = React.useState("");
+  const wasDirty = React.useRef(dirty);
+
+  React.useLayoutEffect(() => {
+    if (wasDirty.current && !dirty) {
+      setClosedMessage(lastAction.current === "discard" ? discardedMessage : lastAction.current === "save" ? savedMessage : "");
+      if (rootRef.current?.contains(document.activeElement)) statusRef.current?.focus();
+    }
+    if (dirty) setClosedMessage("");
+    wasDirty.current = dirty;
+  }, [dirty, savedMessage, discardedMessage]);
+
   return (
     <div
+      ref={rootRef}
       data-state={dirty ? "open" : "closed"}
-      aria-hidden={!dirty}
-      inert={!dirty ? true : undefined}
       className={cn(
         "sticky bottom-0 z-20 -mx-1 mt-6 flex items-center gap-3 rounded-lg border bg-card px-4 py-3 shadow-lg transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none",
         "data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0",
         className,
       )}
     >
-      <span className="min-w-0 flex-1 text-body font-medium" role="status">
-        {dirty ? message : ""}
+      <span ref={statusRef} tabIndex={-1} className="min-w-0 flex-1 text-body font-medium outline-none" role="status">
+        {dirty ? message : closedMessage}
       </span>
-      {onDiscard && (
-        <Button type="button" variant="ghost" size="sm" onClick={onDiscard} disabled={saving}>
-          {discardLabel}
+      <div aria-hidden={!dirty} inert={!dirty ? true : undefined} className="flex items-center gap-3">
+        {onDiscard && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              lastAction.current = "discard";
+              onDiscard();
+            }}
+            disabled={saving}
+          >
+            {discardLabel}
+          </Button>
+        )}
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => {
+            lastAction.current = "save";
+            onSave();
+          }}
+          loading={saving}
+        >
+          {saveLabel}
         </Button>
-      )}
-      <Button type="button" size="sm" onClick={onSave} disabled={saving} aria-busy={saving}>
-        {saveLabel}
-      </Button>
+      </div>
     </div>
   );
 }

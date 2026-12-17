@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { DataTable, type DataTableColumn } from "./data-table";
 
@@ -187,5 +187,99 @@ describe("DataTable frame", () => {
 
         rerender(<DataTable data={ROWS} columns={COLUMNS} framed />);
         expect(container.querySelector("[data-framed]")).toHaveClass("rounded-lg", "border", "bg-card");
+    });
+});
+
+describe("DataTable accessibility", () => {
+    it("sorts from the keyboard through a header button and reports aria-sort", () => {
+        const { container } = render(<DataTable data={ROWS} columns={COLUMNS} />);
+        const header = screen.getByRole("columnheader", { name: "Nazwa" });
+        const button = within(header).getByRole("button", { name: "Nazwa" });
+
+        expect(header).toHaveAttribute("aria-sort", "none");
+        button.focus();
+        fireEvent.click(button);
+        expect(header).toHaveAttribute("aria-sort", "ascending");
+        expect(order(container)).toEqual(["Ćma", "Item 2", "Item 10"]);
+        expect(screen.getByRole("status")).toHaveTextContent("Sortowanie: Nazwa, rosnąco");
+
+        fireEvent.click(button);
+        expect(header).toHaveAttribute("aria-sort", "descending");
+        expect(document.activeElement).toBe(button);
+    });
+
+    it("leaves server-paginated rows in their order", () => {
+        const onSortChange = vi.fn();
+        const { container } = render(
+            <DataTable
+                data={ROWS}
+                columns={COLUMNS}
+                onSortChange={onSortChange}
+                pagination={{ page: 1, pageSize: 10, total: 3, onPageChange: vi.fn(), onPageSizeChange: vi.fn() }}
+            />,
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Nazwa" }));
+        expect(onSortChange).toHaveBeenCalledWith("name", "asc");
+        expect(order(container)).toEqual(["Item 10", "Item 2", "Ćma"]);
+    });
+
+    it("marks select-all as mixed for a partial selection and drops rows that left the data", () => {
+        const onSelectionChange = vi.fn();
+        const { rerender } = render(<DataTable data={ROWS} columns={COLUMNS} selectable onSelectionChange={onSelectionChange} />);
+        fireEvent.click(screen.getByRole("checkbox", { name: "Zaznacz wiersz 1" }));
+        expect(screen.getByRole("checkbox", { name: "Zaznacz wszystkie" })).toHaveAttribute("aria-checked", "mixed");
+        expect(screen.getByRole("status")).toHaveTextContent("Zaznaczono: 1");
+
+        rerender(<DataTable data={ROWS.slice(1)} columns={COLUMNS} selectable onSelectionChange={onSelectionChange} />);
+        expect(onSelectionChange).toHaveBeenLastCalledWith([]);
+        expect(screen.getByRole("checkbox", { name: "Zaznacz wszystkie" })).toHaveAttribute("aria-checked", "false");
+    });
+
+    it("offers the column chooser without selection and keeps the last column", async () => {
+        render(<DataTable data={ROWS} columns={COLUMNS.slice(0, 2)} />);
+        fireEvent.keyDown(screen.getByRole("button", { name: "Kolumny" }), { key: "Enter" });
+        const items = await screen.findAllByRole("menuitemcheckbox");
+        expect(items.map((item) => item.getAttribute("aria-checked"))).toEqual(["true", "true"]);
+
+        fireEvent.click(items[0]);
+        expect(screen.queryByRole("columnheader", { name: "Nazwa" })).not.toBeInTheDocument();
+        const last = screen.getByRole("menuitemcheckbox", { name: "Miejsca" });
+        expect(last).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("names filter inputs, row menus and pages", () => {
+        const onPageChange = vi.fn();
+        const columns = COLUMNS.map((column) => ({ ...column, filterable: true }));
+        const { rerender } = render(
+            <DataTable
+                data={ROWS}
+                columns={columns}
+                showFilterRow
+                rowActions={[{ label: "Usuń", onClick: vi.fn() }]}
+                pagination={{ page: 1, pageSize: 1, total: 3, onPageChange, onPageSizeChange: vi.fn() }}
+            />,
+        );
+        expect(screen.getByRole("textbox", { name: "Filtruj: Nazwa" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Więcej akcji: wiersz 1" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Strona 1" })).toHaveAttribute("aria-current", "page");
+        expect(screen.getByRole("button", { name: "Strona 2" })).not.toHaveAttribute("aria-current");
+
+        const prev = screen.getByRole("button", { name: "Poprzednia strona" });
+        expect(prev).toHaveAttribute("aria-disabled", "true");
+        expect(prev).not.toBeDisabled();
+        fireEvent.click(prev);
+        expect(onPageChange).not.toHaveBeenCalled();
+
+        fireEvent.change(screen.getByRole("textbox", { name: "Filtruj: Nazwa" }), { target: { value: "item" } });
+        expect(screen.getByRole("status")).toHaveTextContent("Wyniki: 2");
+
+        rerender(
+            <DataTable
+                data={ROWS}
+                columns={columns}
+                pagination={{ page: 2, pageSize: 1, total: 3, onPageChange, onPageSizeChange: vi.fn() }}
+            />,
+        );
+        expect(screen.getByRole("status")).toHaveTextContent("Strona 2 z 3");
     });
 });

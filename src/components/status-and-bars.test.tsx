@@ -49,13 +49,29 @@ describe("FilterBar", () => {
 describe("SaveBar", () => {
   it("is hidden from everyone until there is something to save", () => {
     const save = vi.fn();
-    const { rerender, container } = render(<SaveBar dirty={false} onSave={save} />);
-    expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
+    const { rerender } = render(<SaveBar dirty={false} onSave={save} />);
+    expect(screen.queryByRole("button", { name: "Zapisz" })).not.toBeInTheDocument();
 
     rerender(<SaveBar dirty onSave={save} onDiscard={vi.fn()} />);
     expect(screen.getByRole("status")).toHaveTextContent("Niezapisane zmiany");
     fireEvent.click(screen.getByRole("button", { name: "Zapisz" }));
     expect(save).toHaveBeenCalled();
+  });
+
+  it("keeps focus on the bar's status after saving instead of dropping it", () => {
+    const { rerender } = render(<SaveBar dirty onSave={vi.fn()} />);
+    const button = screen.getByRole("button", { name: "Zapisz" });
+    button.focus();
+    fireEvent.click(button);
+
+    rerender(<SaveBar dirty saving onSave={vi.fn()} />);
+    expect(document.activeElement).toBe(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    rerender(<SaveBar dirty={false} onSave={vi.fn()} />);
+    const status = screen.getByRole("status");
+    expect(document.activeElement).toBe(status);
+    expect(status).toHaveTextContent("Zmiany zapisane");
   });
 });
 
