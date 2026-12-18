@@ -14,6 +14,8 @@ export interface AppSwitcherProps {
   /** Prefetch an application's page when its tile is hovered or focused. Default `true`. */
   prefetchOnHover?: boolean;
   className?: string;
+  error?: string | null;
+  onRetry?: () => void;
 }
 
 const DEFAULT_CATEGORIES: AppCategory[] = [
@@ -31,6 +33,8 @@ export function AppSwitcher({
   triggerClassName,
   prefetchOnHover = true,
   className,
+  error,
+  onRetry,
 }: AppSwitcherProps) {
   const [open, setOpen] = React.useState(false);
   const resolvedCategories = categories ?? DEFAULT_CATEGORIES;
@@ -64,6 +68,20 @@ export function AppSwitcher({
           </p>
         </div>
         <div className="p-3 max-h-[480px] overflow-y-auto">
+          {apps.length === 0 && (
+            <div className="px-3 py-6 text-center text-body text-muted-foreground">
+              <p>{error ?? "Nie masz dostępu do żadnej innej aplikacji."}</p>
+              {error && onRetry && (
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="mt-2 rounded-sm text-body font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Spróbuj ponownie
+                </button>
+              )}
+            </div>
+          )}
           {resolvedCategories.map((cat) => {
             const catApps = cat.appIds
               .map((id) => apps.find((a) => a.id === id))

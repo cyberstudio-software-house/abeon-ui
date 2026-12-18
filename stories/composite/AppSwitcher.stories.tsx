@@ -22,3 +22,7 @@ type Story = StoryObj<typeof AppSwitcher>;
 
 export const Default: Story = { args: { apps: mockApps, currentAppId: "crm" } };
 export const NoActiveApp: Story = { args: { apps: mockApps, currentAppId: "" } };
+export const Empty: Story = { args: { apps: [], currentAppId: "" } };
+export const LoadError: Story = {
+  args: { apps: [], currentAppId: "", error: "Nie udało się pobrać listy aplikacji.", onRetry: () => {} },
+};
