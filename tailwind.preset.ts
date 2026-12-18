@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import path from "path";
+import plugin from "tailwindcss/plugin";
 
 let _contentPaths: string[] = [];
 try {
@@ -75,6 +76,12 @@ const preset: Config = {
         "foreground-placeholder": "hsl(var(--foreground-placeholder))",
         surface: "hsl(var(--surface))",
         "surface-elevated": "hsl(var(--surface-elevated))",
+        "surface-2": "hsl(var(--surface-2, var(--muted)))",
+        "surface-3": "hsl(var(--surface-3, var(--muted-hover)))",
+        ai: {
+          DEFAULT: "hsl(var(--ai))",
+          muted: "hsl(var(--ai-muted))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           hover: "hsl(var(--primary-hover))",
@@ -149,11 +156,15 @@ const preset: Config = {
         xl: "calc(var(--radius) + 4px)",
       },
       boxShadow: {
-        "sm": "0 1px 2px 0 hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength)))",
-        "md": "0 2px 8px -2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))), 0 1px 2px -1px hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength)))",
-        "lg": "0 4px 16px -4px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))), 0 2px 4px -2px hsl(var(--shadow-color) / calc(0.04 * var(--shadow-strength)))",
-        "dropdown": "0 4px 24px -4px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength))), 0 2px 8px -2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength)))",
-        "modal": "0 16px 48px -8px hsl(var(--shadow-color) / calc(0.16 * var(--shadow-strength))), 0 4px 16px -4px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength)))",
+        "sm": "var(--shadow-1, 0 1px 2px 0 hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength))))",
+        "md": "var(--shadow-1, 0 2px 8px -2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))), 0 1px 2px -1px hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength))))",
+        "lg": "var(--shadow-2, 0 4px 16px -4px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))), 0 2px 4px -2px hsl(var(--shadow-color) / calc(0.04 * var(--shadow-strength))))",
+        "dropdown": "var(--shadow-2, 0 4px 24px -4px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength))), 0 2px 8px -2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))))",
+        "modal": "var(--shadow-3, 0 16px 48px -8px hsl(var(--shadow-color) / calc(0.16 * var(--shadow-strength))), 0 4px 16px -4px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))))",
+        "1": "var(--shadow-1, 0 1px 2px 0 hsl(var(--shadow-color) / calc(0.03 * var(--shadow-strength))))",
+        "2": "var(--shadow-2, 0 4px 24px -4px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength))), 0 2px 8px -2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))))",
+        "3": "var(--shadow-3, 0 16px 48px -8px hsl(var(--shadow-color) / calc(0.16 * var(--shadow-strength))), 0 4px 16px -4px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))))",
+        "button": "var(--shadow-button, none)",
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -211,7 +222,12 @@ const preset: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    plugin(({ addVariant }) => {
+      addVariant("next", ':is([data-ui="next"] &)');
+    }),
+  ],
 };
 
 export default preset;

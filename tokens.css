@@ -71,6 +71,8 @@
   --chart-5: 340 75% 55%;
   --destructive-hover: 0 72% 45%;
   --destructive-active: 0 72% 40%;
+  --ai: 259 67% 52%;
+  --ai-muted: 260 100% 96%;
 }
 
 .dark {
@@ -133,6 +135,140 @@
   --sidebar-primary-foreground: 242 30% 10%;
   --destructive-hover: 0 68% 42%;
   --destructive-active: 0 68% 38%;
+  --ai: 258 100% 79%;
+  --ai-muted: 249 25% 18%;
+}
+
+[data-ui="next"] {
+  --background: 240 14% 99%;
+  --surface: 0 0% 100%;
+  --surface-elevated: 0 0% 100%;
+  --surface-2: 220 20% 97%;
+  --surface-3: 220 21% 95%;
+  --card: 0 0% 100%;
+  --popover: 0 0% 100%;
+
+  --foreground: 236 36% 9%;
+  --card-foreground: 236 36% 9%;
+  --popover-foreground: 236 36% 9%;
+  --foreground-secondary: 233 13% 38%;
+  --foreground-placeholder: 233 12% 44%;
+  --muted-foreground: 233 12% 44%;
+
+  --border: 231 17% 92%;
+  --border-strong: 233 15% 88%;
+  --input: 233 10% 58%;
+
+  --primary: 229 75% 51%;
+  --primary-hover: 229 75% 45%;
+  --primary-active: 229 75% 40%;
+  --primary-foreground: 0 0% 100%;
+  --primary-muted: 229 100% 97%;
+  --primary-muted-foreground: 229 75% 45%;
+  --ring: 229 75% 51%;
+  --border-focus: 229 75% 51%;
+
+  --muted: 220 20% 97%;
+  --muted-hover: 220 21% 95%;
+
+  --success-muted: 152 52% 94%;
+  --success-muted-foreground: 155 83% 25%;
+  --warning-muted: 39 100% 94%;
+  --warning-muted-foreground: 36 100% 27%;
+  --danger: 351 69% 48%;
+  --danger-muted: 353 100% 97%;
+  --danger-muted-foreground: 351 69% 42%;
+  --ai: 259 67% 52%;
+  --ai-muted: 260 100% 96%;
+
+  --shadow-1: 0 1px 2px rgb(16 17 32 / 0.06), 0 0 0 1px rgb(16 17 32 / 0.02);
+  --shadow-2: 0 12px 28px -14px rgb(16 17 32 / 0.22), 0 2px 6px rgb(16 17 32 / 0.06);
+  --shadow-3: 0 28px 60px -16px rgb(16 17 32 / 0.35), 0 0 0 1px rgb(16 17 32 / 0.08);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.15);
+
+  --sidebar-background: 237 47% 7%;
+  --sidebar-background-top: 235 48% 10%;
+  --sidebar-foreground: 234 36% 83%;
+  --sidebar-muted: 235 20% 60%;
+  --sidebar-accent: 237 22% 15%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 237 26% 13%;
+  --sidebar-primary: 186 80% 61%;
+  --sidebar-primary-foreground: 237 47% 7%;
+  --sidebar-ring: 229 100% 72%;
+
+  --chart-1: 229 75% 51%;
+}
+
+.dark[data-ui="next"],
+.dark [data-ui="next"],
+[data-ui="next"] .dark {
+  --background: 233 29% 6%;
+  --surface: 235 26% 8%;
+  --surface-elevated: 233 25% 14%;
+  --surface-2: 232 26% 11%;
+  --surface-3: 233 25% 14%;
+  --card: 235 26% 8%;
+  --popover: 235 26% 8%;
+
+  --foreground: 234 36% 95%;
+  --card-foreground: 234 36% 95%;
+  --popover-foreground: 234 36% 95%;
+  --foreground-secondary: 233 17% 69%;
+  --foreground-placeholder: 235 13% 60%;
+  --muted-foreground: 235 13% 60%;
+
+  --border: 235 14% 15%;
+  --border-strong: 235 10% 21%;
+  --input: 235 10% 44%;
+
+  --primary: 233 100% 71%;
+  --primary-hover: 233 100% 75%;
+  --primary-active: 233 100% 79%;
+  --primary-foreground: 233 29% 6%;
+  --primary-muted: 234 34% 17%;
+  --primary-muted-foreground: 232 100% 85%;
+  --ring: 233 100% 71%;
+  --border-focus: 233 100% 71%;
+
+  --muted: 232 26% 11%;
+  --muted-hover: 233 25% 14%;
+
+  --success-muted: 170 30% 12%;
+  --success-muted-foreground: 155 60% 52%;
+  --warning-muted: 30 25% 13%;
+  --warning-muted-foreground: 37 87% 62%;
+  --danger: 353 100% 71%;
+  --danger-muted: 340 25% 14%;
+  --danger-muted-foreground: 353 100% 74%;
+  --ai: 258 100% 79%;
+  --ai-muted: 249 25% 18%;
+
+  --shadow-1: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-3: 0 24px 60px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.15);
+
+  --sidebar-background: 237 47% 7%;
+  --sidebar-background-top: 235 48% 10%;
+  --sidebar-foreground: 234 36% 83%;
+  --sidebar-muted: 235 20% 60%;
+  --sidebar-accent: 237 22% 15%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 237 26% 13%;
+  --sidebar-primary: 186 80% 61%;
+  --sidebar-primary-foreground: 237 47% 7%;
+  --sidebar-ring: 233 100% 71%;
+
+  --chart-1: 233 100% 71%;
+}
+
+[data-ui="next"]:not([data-accent]) .bg-sidebar {
+  background-image: linear-gradient(180deg, hsl(var(--sidebar-background-top)), hsl(var(--sidebar-background)) 40%);
+}
+
+[data-ui="next"] table {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Theme profiles (organisation or user choice): set data-accent on <html>; Cyberstudio is the default above. Each pairs a sidebar, an accent and a primary colour. */

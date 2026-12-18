@@ -79,6 +79,55 @@ const themes = ACCENTS.flatMap(({ name }) =>
       ],
 );
 
+const nextLight = { ...root, ...block('[data-ui="next"]') };
+const nextDark = { ...dark, ...nextLight, ...block('.dark[data-ui="next"],\n.dark [data-ui="next"],\n[data-ui="next"] .dark') };
+const nextThemes = [["next light", nextLight] as const, ["next dark", nextDark] as const];
+
+const NEXT_PAIRS: [string, string, number][] = [
+  ["foreground", "surface-2", 4.5],
+  ["foreground", "surface-3", 4.5],
+  ["foreground-secondary", "background", 4.5],
+  ["foreground-secondary", "surface-3", 4.5],
+  ["muted-foreground", "card", 4.5],
+  ["muted-foreground", "surface-3", 4.5],
+  ["foreground-placeholder", "background", 4.5],
+  ["primary", "surface-2", 4.5],
+  ["ai", "ai-muted", 4.5],
+  ["ai", "card", 4.5],
+  ["danger", "background", 4.5],
+  ["success-muted-foreground", "card", 4.5],
+  ["warning-muted-foreground", "card", 4.5],
+  ["danger-muted-foreground", "card", 4.5],
+  ["primary-muted-foreground", "card", 4.5],
+  ["sidebar-foreground", "sidebar-background-top", 4.5],
+  ["sidebar-muted", "sidebar-background-top", 4.5],
+  ["sidebar-accent-foreground", "sidebar-accent", 4.5],
+  ["sidebar-primary", "sidebar-background", 3],
+  ["input", "surface-2", 3],
+  ["ring", "surface-2", 3],
+];
+
+describe("next tokens", () => {
+  it("dark overrides every light token", () => {
+    expect(Object.keys(block('.dark[data-ui="next"],\n.dark [data-ui="next"],\n[data-ui="next"] .dark')).sort()).toEqual(
+      Object.keys(block('[data-ui="next"]')).sort(),
+    );
+  });
+
+  it.each(nextThemes)("%s focuses in the action colour", (_, tokens) => {
+    const hue = (hsl: string) => hsl.split(/\s+/)[0];
+    for (const token of ["ring", "border-focus", "sidebar-ring"]) {
+      expect(hue(tokens[token]), token).toBe(hue(tokens.primary));
+    }
+  });
+
+  it.each(nextThemes)("%s meets WCAG AA", (_, tokens) => {
+    for (const [fg, bg, min] of [...PAIRS, ...NEXT_PAIRS]) {
+      expect(contrast(tokens[fg], tokens[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(min);
+    }
+  });
+});
+
 const light = Object.fromEntries(themes.filter(([label]) => label.endsWith(" light")).map(([label, tokens]) => [label.split(" ")[0], tokens]));
 
 describe("theme profiles", () => {
