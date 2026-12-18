@@ -103,6 +103,8 @@ const NEXT_PAIRS: [string, string, number][] = [
   ["sidebar-muted", "sidebar-background-top", 4.5],
   ["sidebar-accent-foreground", "sidebar-accent", 4.5],
   ["sidebar-primary", "sidebar-background", 3],
+  ["sidebar-primary-soft", "sidebar-background", 4.5],
+  ["sidebar-primary-soft", "sidebar-accent", 4.5],
   ["input", "surface-2", 3],
   ["ring", "surface-2", 3],
 ];

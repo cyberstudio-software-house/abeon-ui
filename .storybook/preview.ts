@@ -10,7 +10,27 @@ import "../src/storybook.css";
 document.documentElement.lang = "pl";
 
 const preview: Preview = {
+  globalTypes: {
+    ui: {
+      description: "Nowy wygląd (beta)",
+      toolbar: {
+        title: "UI",
+        items: [
+          { value: "classic", title: "Obecny wygląd" },
+          { value: "next", title: "Nowy wygląd (beta)" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { ui: "classic" },
   decorators: [
+    (Story, context) => {
+      const next = context.parameters.ui === "next" || context.globals.ui === "next";
+      if (next) document.documentElement.dataset.ui = "next";
+      else delete document.documentElement.dataset.ui;
+      return React.createElement(Story);
+    },
     withThemeByClassName({
       themes: { light: "", dark: "dark" },
       defaultTheme: "light",

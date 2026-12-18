@@ -3,6 +3,8 @@ export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 export { Alert, AlertDescription, AlertTitle } from "./components/alert";
 export { AspectRatio } from "./components/aspect-ratio";
 export { Avatar, AvatarFallback, AvatarImage } from "./components/avatar";
+export { AvatarStack, initials } from "./components/avatar-stack";
+export type { AvatarStackProps, AvatarPerson } from "./components/avatar-stack";
 export { Badge, StatusBadge, badgeVariants } from "./components/badge";
 export { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./components/breadcrumb";
 export { BlockRenderer, createBlockRegistry } from "./components/block-renderer";
@@ -268,3 +270,16 @@ export { useSidebarCollapsed } from "./lib/use-sidebar-collapsed";
 
 export type { AppManifest, AppCategory } from "./types/app-manifest";
 export type { NotificationItem, NotificationColorVariant } from "./types/notification-item";
+export { StatStrip, StatItem, Sparkline, deltaLabel, sparklinePath } from "./components/stat-strip";
+export type { StatStripProps, StatItemProps, StatDelta, StatTone, SparklineProps } from "./components/stat-strip";
+export { TrendChart } from "./components/trend-chart";
+export type { TrendChartProps, TrendPoint } from "./components/trend-chart";
+export { SavedViewTabs } from "./components/saved-view-tabs";
+export type { SavedViewTabsProps, SavedView } from "./components/saved-view-tabs";
+export { FilterChip } from "./components/filter-chip";
+export type { FilterChipProps, FilterChipOption } from "./components/filter-chip";
+export { FloatingBulkBar, selectedLabel } from "./components/floating-bulk-bar";
+export type { FloatingBulkBarProps } from "./components/floating-bulk-bar";
+export { LocaleChips } from "./components/locale-chips";
+export type { LocaleChipsProps } from "./components/locale-chips";
+export { Kbd } from "./components/kbd";

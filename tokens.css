@@ -196,8 +196,13 @@
   --sidebar-primary: 186 80% 61%;
   --sidebar-primary-foreground: 237 47% 7%;
   --sidebar-ring: 229 100% 72%;
+  --sidebar-primary-soft: 185 84% 80%;
 
   --chart-1: 229 75% 51%;
+  --chart-2: 36 100% 35%;
+  --chart-3: 259 67% 52%;
+  --chart-4: 155 83% 34%;
+  --chart-5: 351 69% 51%;
 }
 
 .dark[data-ui="next"],
@@ -259,8 +264,13 @@
   --sidebar-primary: 186 80% 61%;
   --sidebar-primary-foreground: 237 47% 7%;
   --sidebar-ring: 233 100% 71%;
+  --sidebar-primary-soft: 185 84% 80%;
 
   --chart-1: 233 100% 71%;
+  --chart-2: 37 87% 62%;
+  --chart-3: 258 100% 79%;
+  --chart-4: 155 60% 52%;
+  --chart-5: 353 100% 71%;
 }
 
 [data-ui="next"]:not([data-accent]) .bg-sidebar {
