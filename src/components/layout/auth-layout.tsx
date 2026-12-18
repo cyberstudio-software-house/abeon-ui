@@ -31,9 +31,9 @@ export function AuthLayout({
   className,
 }: AuthLayoutProps) {
   return (
-    <div className={cn("grid min-h-screen place-items-center bg-background p-6", className)}>
+    <div className={cn("grid min-h-screen place-items-center bg-background p-6 next:bg-surface-2", className)}>
       <main className="w-full max-w-[400px]">
-        <Card className="flex flex-col gap-6 p-6 sm:p-9">
+        <Card className="flex flex-col gap-6 p-6 sm:p-9 next:border-border/60 next:shadow-2">
           <div className="flex flex-col gap-2">
             {brand && (
               <div className="font-mono text-caption uppercase tracking-[0.16em] text-muted-foreground">
