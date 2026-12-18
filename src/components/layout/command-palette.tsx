@@ -1,6 +1,7 @@
 import React from "react";
 import { useCommandState } from "cmdk";
 import { isEditableTarget } from "../../lib/editable-target";
+import { Kbd } from "../kbd";
 import {
   CommandDialog,
   CommandGroup,
@@ -21,6 +22,8 @@ export interface PaletteCommand {
   keywords?: readonly string[];
   /** Display-only keyboard hint, e.g. `"g c"`. */
   shortcut?: string | null;
+  /** Trailing content before the shortcut, e.g. a status or the source of a result. */
+  meta?: React.ReactNode;
   /** Optional ranking hint; higher = closer to top. */
   score?: number | null;
   /** Action invoked on selection. */
@@ -46,6 +49,16 @@ export interface CommandPaletteProps {
   placeholder?: string;
   /** Optional pre-filtering — e.g. when palette is opened in a specific app context. */
   defaultQuery?: string;
+  /** `next`: wider surface, icon tiles, the matched part of each title in bold, shortcut keys as `Kbd`. */
+  variant?: "default" | "next";
+  /** Groups shown first, in this order; the rest follow in the order they appear. */
+  groupOrder?: readonly string[];
+  /** Hint at the end of the query field, e.g. the current search scope. */
+  scope?: React.ReactNode;
+  /** Tab in the query field calls this instead of moving focus, e.g. to switch the scope. */
+  onScopeCycle?: () => void;
+  /** Rendered under the results, given the number of results shown. */
+  footer?: (count: number) => React.ReactNode;
 }
 
 const DEBOUNCE_MS = 250;
@@ -72,7 +85,13 @@ export function CommandPalette({
   searching = "Szukam…",
   placeholder = "Wpisz polecenie lub szukaj...",
   defaultQuery = "",
+  variant = "default",
+  groupOrder,
+  scope,
+  onScopeCycle,
+  footer,
 }: CommandPaletteProps) {
+  const next = variant === "next";
   const [query, setQuery] = React.useState<string>(defaultQuery);
   const [providerResults, setProviderResults] = React.useState<PaletteCommand[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -125,8 +144,8 @@ export function CommandPalette({
   }, [open, query, providers]);
 
   const groups = React.useMemo(
-    () => groupCommands([...staticCommands, ...providerResults]),
-    [staticCommands, providerResults],
+    () => orderGroups(groupCommands([...staticCommands, ...providerResults]), groupOrder),
+    [staticCommands, providerResults, groupOrder],
   );
 
   const runCommand = (command: PaletteCommand) => {
@@ -135,11 +154,21 @@ export function CommandPalette({
   };
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog open={open} onOpenChange={onOpenChange} contentClassName={next ? "max-w-2xl" : undefined}>
       <CommandInput
         placeholder={placeholder}
         value={query}
         onValueChange={setQuery}
+        end={scope}
+        onKeyDown={
+          onScopeCycle
+            ? (event) => {
+                if (event.key !== "Tab" || event.shiftKey) return;
+                event.preventDefault();
+                onScopeCycle();
+              }
+            : undefined
+        }
       />
       <PaletteList>
         {groups.map((group, idx) => (
@@ -154,14 +183,41 @@ export function CommandPalette({
                     value={`${cmd.title} ${(cmd.keywords ?? []).join(" ")} ${cmd.id}`}
                     onSelect={() => runCommand(cmd)}
                   >
-                    {Icon ? <Icon className="mr-2 h-4 w-4" aria-hidden /> : null}
-                    <span className="flex-1 truncate">{cmd.title}</span>
-                    {cmd.subtitle && (
-                      <span className="ml-2 text-caption text-muted-foreground truncate">
-                        {cmd.subtitle}
+                    {next ? (
+                      <span className="mr-2.5 grid size-7 shrink-0 place-items-center rounded-md border bg-muted text-muted-foreground" aria-hidden>
+                        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
                       </span>
+                    ) : Icon ? (
+                      <Icon className="mr-2 h-4 w-4" aria-hidden />
+                    ) : null}
+                    {next ? (
+                      <span className="min-w-0 flex-1 truncate">
+                        {highlightMatch(cmd.title, query)}
+                        {cmd.subtitle && <span className="text-caption text-muted-foreground"> · {cmd.subtitle}</span>}
+                      </span>
+                    ) : (
+                      <>
+                        <span className="flex-1 truncate">{cmd.title}</span>
+                        {cmd.subtitle && (
+                          <span className="ml-2 text-caption text-muted-foreground truncate">
+                            {cmd.subtitle}
+                          </span>
+                        )}
+                      </>
                     )}
-                    {cmd.shortcut && <CommandShortcut>{cmd.shortcut}</CommandShortcut>}
+                    {cmd.meta != null && (
+                      <span className="ml-2 flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground">{cmd.meta}</span>
+                    )}
+                    {cmd.shortcut &&
+                      (next ? (
+                        <span className="ml-2 flex shrink-0 gap-1" aria-hidden>
+                          {cmd.shortcut.split(" ").map((key, i) => (
+                            <Kbd key={i}>{key}</Kbd>
+                          ))}
+                        </span>
+                      ) : (
+                        <CommandShortcut>{cmd.shortcut}</CommandShortcut>
+                      ))}
                   </CommandItem>
                 );
               })}
@@ -170,6 +226,7 @@ export function CommandPalette({
         ))}
       </PaletteList>
       <PaletteStatus text={loading ? searching : empty} />
+      {footer ? <PaletteFooter render={footer} /> : null}
     </CommandDialog>
   );
 }
@@ -177,6 +234,36 @@ export function CommandPalette({
 function PaletteList({ children }: { children: React.ReactNode }) {
   const count = useCommandState((state) => state.filtered.count);
   return <CommandList hidden={count === 0}>{children}</CommandList>;
+}
+
+function PaletteFooter({ render }: { render: (count: number) => React.ReactNode }) {
+  const count = useCommandState((state) => state.filtered.count);
+  return (
+    <div className="flex items-center gap-3.5 border-t px-4 py-2.5 text-caption text-muted-foreground">{render(count)}</div>
+  );
+}
+
+/** The first case-insensitive occurrence of `query` in `text`, in bold. */
+export function highlightMatch(text: string, query: string): React.ReactNode {
+  const needle = query.trim().toLocaleLowerCase();
+  const at = needle === "" ? -1 : text.toLocaleLowerCase().indexOf(needle);
+  if (at < 0 || text.toLocaleLowerCase().length !== text.length) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className="bg-transparent font-semibold text-foreground">{text.slice(at, at + needle.length)}</mark>
+      {text.slice(at + needle.length)}
+    </>
+  );
+}
+
+function orderGroups(groups: PaletteGroup[], order: readonly string[] | undefined): PaletteGroup[] {
+  if (!order?.length) return groups;
+  const rank = (group: PaletteGroup) => {
+    const at = group.label === null ? -1 : order.indexOf(group.label);
+    return at < 0 ? order.length : at;
+  };
+  return [...groups].sort((a, b) => rank(a) - rank(b));
 }
 
 function PaletteStatus({ text }: { text: string }) {

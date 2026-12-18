@@ -85,6 +85,51 @@ describe("CommandPalette states", () => {
   });
 });
 
+describe("CommandPalette next variant", () => {
+  const commands: PaletteCommand[] = [
+    { id: "nav.home", title: "Pulpit", group: "Nawigacja", run: () => {} },
+    { id: "new.page", title: "Nowa strona", group: "Akcje", shortcut: "N", run: () => {} },
+    { id: "page.1", title: "Flebologia", subtitle: "/uslugi/flebologia", group: "Strony", meta: "Szkic", run: () => {} },
+  ];
+
+  it("orders groups, bolds the match, shows meta, keys and the count", () => {
+    render(
+      <CommandPalette
+        open
+        onOpenChange={() => {}}
+        commands={commands}
+        variant="next"
+        groupOrder={["Strony", "Akcje"]}
+        defaultQuery="fleb"
+        footer={(count) => `${count} wyników`}
+      />,
+    );
+
+    const [option] = screen.getAllByRole("option");
+    expect(option.querySelector("mark")).toHaveTextContent("Fleb");
+    expect(option).toHaveTextContent("/uslugi/flebologia");
+    expect(option).toHaveTextContent("Szkic");
+    expect(screen.getByText("1 wyników")).toBeInTheDocument();
+  });
+
+  it("puts listed groups first and keeps the rest in order", () => {
+    render(<CommandPalette open onOpenChange={() => {}} commands={commands} variant="next" groupOrder={["Strony", "Akcje"]} />);
+
+    const headings = Array.from(document.querySelectorAll("[cmdk-group-heading]")).map((h) => h.textContent);
+    expect(headings).toEqual(["Strony", "Akcje", "Nawigacja"]);
+    expect(screen.getByRole("option", { name: /Nowa strona/ }).querySelector("kbd")).toHaveTextContent("N");
+  });
+
+  it("shows the scope hint and hands Tab to the scope switch", () => {
+    const cycle = vi.fn();
+    render(<CommandPalette open onOpenChange={() => {}} commands={commands} scope="Wszędzie" onScopeCycle={cycle} />);
+
+    expect(screen.getByText("Wszędzie")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Tab" });
+    expect(cycle).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("useCommandPaletteShortcut", () => {
   function Probe({ toggle }: { toggle: () => void }) {
     useCommandPaletteShortcut(toggle);

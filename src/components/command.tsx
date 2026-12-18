@@ -26,17 +26,20 @@ interface CommandDialogProps extends DialogProps {
   title?: string;
   /** Accessible dialog description for screen readers (visually hidden). */
   description?: string;
+  /** Extra classes for the dialog surface, e.g. a wider max width. */
+  contentClassName?: string;
 }
 
 const CommandDialog = ({
   children,
   title = "Paleta poleceń",
   description = "Wyszukaj polecenie lub przejdź do aplikacji",
+  contentClassName,
   ...props
 }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0 shadow-lg !animate-none" overlayClassName="!animate-none">
+      <DialogContent className={cn("overflow-hidden p-0 shadow-lg !animate-none", contentClassName)} overlayClassName="!animate-none">
         {/* Radix requires a Title (and recommends a Description) on every
             DialogContent for screen readers. Visually hidden via `sr-only`. */}
         <DialogTitle className="sr-only">{title}</DialogTitle>
@@ -51,8 +54,8 @@ const CommandDialog = ({
 
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> & { end?: React.ReactNode }
+>(({ className, end, ...props }, ref) => (
   <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
     <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
@@ -63,6 +66,7 @@ const CommandInput = React.forwardRef<
       )}
       {...props}
     />
+    {end ? <span className="ml-2 flex shrink-0 items-center gap-1.5">{end}</span> : null}
   </div>
 ));
 

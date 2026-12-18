@@ -7,6 +7,8 @@ import {
   useCommandPaletteShortcut,
 } from "../../src/components/layout/command-palette";
 import { Button } from "../../src/components/button";
+import { Kbd } from "../../src/components/kbd";
+import { PublishStatus } from "../../src/components/publish-status";
 
 const navCommands: PaletteCommand[] = [
   {
@@ -128,6 +130,58 @@ export const Empty: Story = {
         commands={[]}
         empty="Brak zarejestrowanych poleceń"
       />
+    );
+  },
+};
+
+export const Next: Story = {
+  parameters: { ui: "next" },
+  render: () => {
+    const [open, setOpen] = useState(true);
+    const [scope, setScope] = useState(0);
+    const scopes = ["Wszędzie", "Strony", "Akcje"];
+    const commands: PaletteCommand[] = [
+      ...navCommands,
+      {
+        id: "cms.search",
+        title: "Strony",
+        async provider(query) {
+          return [
+            { id: "page.1", title: "Flebologia", subtitle: "/uslugi/flebologia", group: "Strony", icon: FileText, meta: <PublishStatus status="draft" />, run: () => {} },
+            { id: "ask", title: `Zapytaj asystenta o „${query}”`, group: "Akcje", icon: Plus, shortcut: "⌘ J", run: () => {} },
+          ];
+        },
+      },
+    ];
+
+    return (
+      <div className="text-foreground">
+        <Button onClick={() => setOpen(true)}>Otwórz paletę</Button>
+        <CommandPalette
+          open={open}
+          onOpenChange={setOpen}
+          commands={commands}
+          variant="next"
+          defaultQuery="fleb"
+          groupOrder={["Strony", "Akcje"]}
+          scope={<Kbd>{scopes[scope]}</Kbd>}
+          onScopeCycle={() => setScope((s) => (s + 1) % scopes.length)}
+          footer={(count) => (
+            <>
+              <span>
+                <Kbd>↑</Kbd> <Kbd>↓</Kbd> wybierz
+              </span>
+              <span>
+                <Kbd>↵</Kbd> otwórz
+              </span>
+              <span>
+                <Kbd>Tab</Kbd> zakres
+              </span>
+              <span className="ml-auto">{count} wyników</span>
+            </>
+          )}
+        />
+      </div>
     );
   },
 };
