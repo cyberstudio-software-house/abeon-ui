@@ -37,8 +37,21 @@ export function AppSwitcher({
   onRetry,
 }: AppSwitcherProps) {
   const [open, setOpen] = React.useState(false);
-  const resolvedCategories = categories ?? DEFAULT_CATEGORIES;
+  const knownCategories = categories ?? DEFAULT_CATEGORIES;
+  const listed = new Set(knownCategories.flatMap((cat) => cat.appIds));
+  const otherIds = apps.filter((app) => !listed.has(app.id)).map((app) => app.id);
+  const resolvedCategories =
+    otherIds.length > 0 ? [...knownCategories, { label: "Pozostałe", appIds: otherIds }] : knownCategories;
   const currentApp = apps.find((app) => app.id === currentAppId);
+  const retry = error && onRetry && (
+    <button
+      type="button"
+      onClick={onRetry}
+      className="rounded-sm text-body font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      Spróbuj ponownie
+    </button>
+  );
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -71,15 +84,16 @@ export function AppSwitcher({
           {apps.length === 0 && (
             <div className="px-3 py-6 text-center text-body text-muted-foreground">
               <p>{error ?? "Nie masz dostępu do żadnej innej aplikacji."}</p>
-              {error && onRetry && (
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="mt-2 rounded-sm text-body font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Spróbuj ponownie
-                </button>
-              )}
+              {retry && <div className="mt-2">{retry}</div>}
+            </div>
+          )}
+          {apps.length > 0 && error && (
+            <div
+              role="status"
+              className="mb-3 flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2 text-caption text-muted-foreground"
+            >
+              <p>{error}</p>
+              {retry}
             </div>
           )}
           {resolvedCategories.map((cat) => {

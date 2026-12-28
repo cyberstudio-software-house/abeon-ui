@@ -26,3 +26,12 @@ export const Empty: Story = { args: { apps: [], currentAppId: "" } };
 export const LoadError: Story = {
   args: { apps: [], currentAppId: "", error: "Nie udało się pobrać listy aplikacji.", onRetry: () => {} },
 };
+export const Uncategorised: Story = {
+  args: {
+    apps: [...mockApps, { id: "faktury", name: "Faktury", icon: FileText, description: "Bez kategorii", url: "/faktury" }],
+    currentAppId: "crm",
+  },
+};
+export const LoadErrorWithCachedApps: Story = {
+  args: { apps: mockApps, currentAppId: "crm", error: "Nie udało się odświeżyć listy aplikacji.", onRetry: () => {} },
+};
