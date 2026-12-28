@@ -98,11 +98,16 @@ export function AppSwitcher({
                     return (
                       <a
                         key={app.id}
-                        href={app.url}
-                        {...prefetchHandlers(app.url, prefetchOnHover)}
-                        onClick={() => setOpen(false)}
+                        {...(app.disabled
+                          ? { "aria-disabled": true }
+                          : {
+                              href: app.url,
+                              ...prefetchHandlers(app.url, prefetchOnHover),
+                              onClick: () => setOpen(false),
+                            })}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-muted-hover group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          app.disabled ? "cursor-default opacity-60" : "hover:bg-muted-hover",
                           app.id === currentAppId && "bg-primary-muted ring-1 ring-primary/20"
                         )}
                       >

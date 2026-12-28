@@ -7,6 +7,7 @@ export interface AppManifest {
   description: string;
   url: string;
   category?: string;
+  disabled?: boolean;
 }
 
 export interface AppCategory {

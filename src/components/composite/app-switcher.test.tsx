@@ -20,3 +20,22 @@ describe("AppSwitcher", () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 });
+
+describe("AppSwitcher disabled apps", () => {
+  it("shows an app that is not ready without a link", () => {
+    const Icon = () => null;
+    render(
+      <AppSwitcher
+        apps={[{ id: "crm", name: "CRM", icon: Icon as never, description: "W przygotowaniu", url: "#", disabled: true }]}
+        currentAppId=""
+        categories={[{ label: "Główne", appIds: ["crm"] }]}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Przełącz aplikację" }));
+
+    const tile = screen.getByText("CRM").closest("a")!;
+    expect(tile).not.toHaveAttribute("href");
+    expect(tile).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByText("W przygotowaniu")).toBeInTheDocument();
+  });
+});
