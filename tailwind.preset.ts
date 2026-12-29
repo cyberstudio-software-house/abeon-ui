@@ -26,6 +26,7 @@ const preset: Config = {
       fontFamily: {
         sans: ['"Source Sans 3 Variable"', '"Source Sans 3"', "system-ui", "sans-serif"],
         display: ['"Outfit Variable"', "Outfit", '"Source Sans 3 Variable"', "system-ui", "sans-serif"],
+        serp: ["Arial", '"Liberation Sans"', "Helvetica", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", '"DejaVu Sans Mono"', "monospace"],
       },
       fontSize: {

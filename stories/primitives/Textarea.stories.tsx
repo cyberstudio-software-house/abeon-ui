@@ -53,3 +53,11 @@ export const Rows: Story = {
     </div>
   ),
 };
+
+export const Inline: Story = {
+  render: () => (
+    <div className="w-80">
+      <Textarea variant="inline" aria-label="Tytuł" className="font-display text-xl" defaultValue="Bez ramki, dopóki nie najedziesz albo nie klikniesz. Rośnie razem z tekstem." />
+    </div>
+  ),
+};

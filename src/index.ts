@@ -158,6 +158,9 @@ export { SystemNotificationPanel, NotificationProvider, useSystemNotifications, 
 export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "./components/table";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs";
 export { Textarea } from "./components/textarea";
+export type { TextareaProps } from "./components/textarea";
+export { LengthMeter, lengthState, measureTextWidth, polishPlural } from "./components/length-meter";
+export type { LengthMeterLabels, LengthMeterProps, LengthMeterState } from "./components/length-meter";
 export { TimePicker } from "./components/time-picker";
 export type { TimePickerProps } from "./components/time-picker";
 export { Toast, ToastAction, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "./components/toast";
